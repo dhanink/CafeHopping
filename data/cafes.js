@@ -1,24 +1,9 @@
 /**
  * CafeHopping — Data Cafe Pekanbaru & Riau
  * 165 entri — tersebar di 12 kecamatan Pekanbaru.
- *
- * ⚠️ SEED DATA: Dikompilasi dari direktori publik (Ngopidimana, AgentData,
- * Trip.com, dll). Verifikasi sebelum publish — bisa jadi ada yang sudah
- * tutup/pindah. Silakan koreksi via pull request.
- *
- * Field:
- *   nama       (wajib)     Nama cafe
- *   kecamatan  (wajib)     Kecamatan di Pekanbaru
- *   vibe       (wajib)     Array tag vibe
- *   jam        (wajib)     Jam operasional
- *   harga      (wajib)     Kisaran harga
- *   menu       (wajib)     Menu andalan
- *   alamat     (wajib)     Alamat lengkap
- *   maps       (opsional)  Link Google Maps
  */
 
 const CAFES = [
-  const CAFES = [
   { id:1, name:"One Refinery Coffee Shop", area:"Delima", rating:4.6, price:"Rp15k–35k", vibes:["Aesthetic","Nongkrong","Cozy"], emoji:"☕", c1:"#FFD93D", c2:"#FFA94D", open:7, close:22, menu:"Nasi Goreng, Pisang Goreng Coklat Keju, aneka kopi & non-kopi" },
   { id:2, name:"Espaco Coffee and Eatery", area:"Sukajadi", rating:4.6, price:"Rp18k–40k", vibes:["Aesthetic","Nongkrong","Cozy"], emoji:"🍽️", c1:"#A78BFA", c2:"#7C3AED", open:8, close:23, menu:"Tongseng Ayam, Nasi Goreng Kari, Spaghetti Aglio Olio" },
   { id:3, name:"Memory Coffee", area:"Sukajadi", rating:4.8, price:"Rp16k–38k", vibes:["Aesthetic","WFC Friendly","Nongkrong"], emoji:"🧠", c1:"#FF5D8F", c2:"#F43F5E", open:8, close:22, menu:"Chicken Sambal Matah, Choco Banana, Donut, Nasi Goreng" },
