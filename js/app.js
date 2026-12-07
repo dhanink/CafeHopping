@@ -160,7 +160,7 @@ const VIBE_FILTERS = [
   { key:'aesthetic', label:'Aesthetic',        emoji:'✨', test:c=>c.vibes.includes('Aesthetic') },
   { key:'24jam',     label:'24 Jam',           emoji:'🌙', test:c=>c.open === 0 && c.close >= 24 },
   { key:'signature', label:'Signature',        emoji:'⭐', test:c=>SIGNATURE_IDS.has(c.id) },
-  { key:'wfh',       label:'WFH Friendly',     emoji:'💻', test:c=>c.vibes.includes('WFC Friendly') },
+  { key:'wfc',       label:'wfc Friendly',     emoji:'💻', test:c=>c.vibes.includes('WFC Friendly') },
   { key:'kantong',   label:'Ramah di Kantong', emoji:'💸', test:c=>c.vibes.includes('Budget Friendly') || priceMaxK(c.price) <= BUDGET_MAX_K },
 ];
 const VIBE_BY_KEY = Object.fromEntries(VIBE_FILTERS.map(f=>[f.key, f]));
