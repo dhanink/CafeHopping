@@ -165,6 +165,25 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById('cafe-grid').scrollIntoView({ behavior: 'smooth' });
     });
   }
+      // --- FITUR DARK/LIGHT MODE TOGGLE ---
+  const themeToggle = document.getElementById('theme-toggle');
+  const htmlElement = document.documentElement;
+
+  // Cek apakah user pernah pilih mode sebelumnya
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    htmlElement.setAttribute('data-theme', savedTheme);
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      htmlElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+  }
     render();
   });
 
