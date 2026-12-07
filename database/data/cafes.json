@@ -1,0 +1,2992 @@
+[
+  {
+    "name": "One Refinery Coffee Shop",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Aesthetic",
+      "Nongkrong",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FFD93D",
+    "c2": "#FFA94D",
+    "open": 7,
+    "close": 22,
+    "menu": "Nasi Goreng, Pisang Goreng Coklat Keju, aneka kopi & non-kopi",
+    "kelurahan": "Delima"
+  },
+  {
+    "name": "Espaco Coffee and Eatery",
+    "area": "Sukajadi",
+    "rating": 4.6,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Aesthetic",
+      "Nongkrong",
+      "Cozy"
+    ],
+    "emoji": "🍽️",
+    "c1": "#A78BFA",
+    "c2": "#7C3AED",
+    "open": 8,
+    "close": 23,
+    "menu": "Tongseng Ayam, Nasi Goreng Kari, Spaghetti Aglio Olio",
+    "kelurahan": "Sukajadi"
+  },
+  {
+    "name": "Memory Coffee",
+    "area": "Sukajadi",
+    "rating": 4.8,
+    "price": "Rp16k–38k",
+    "vibes": [
+      "Aesthetic",
+      "WFC Friendly",
+      "Nongkrong"
+    ],
+    "emoji": "🧠",
+    "c1": "#FF5D8F",
+    "c2": "#F43F5E",
+    "open": 8,
+    "close": 22,
+    "menu": "Chicken Sambal Matah, Choco Banana, Donut, Nasi Goreng",
+    "kelurahan": "Sukajadi"
+  },
+  {
+    "name": "Samara Coffee & Space",
+    "area": "Tampan",
+    "rating": 4.7,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "WFC Friendly",
+      "Aesthetic",
+      "Cozy"
+    ],
+    "emoji": "🪴",
+    "c1": "#6EE7B7",
+    "c2": "#34D399",
+    "open": 10,
+    "close": 23,
+    "menu": "Butterscotch, Americano, Matcha Latte, Nasi Lada Hitam",
+    "kelurahan": "Tampan"
+  },
+  {
+    "name": "Caleb's Boulangeri & Eatery",
+    "area": "Tampan",
+    "rating": 4.7,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "Outdoor"
+    ],
+    "emoji": "🥐",
+    "c1": "#FDE68A",
+    "c2": "#F59E0B",
+    "open": 9,
+    "close": 22,
+    "menu": "Teice Baked, Paint Aux, Cromboloni, aneka pastry",
+    "kelurahan": "Arengka"
+  },
+  {
+    "name": "Riversip Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp18k–38k",
+    "vibes": [
+      "Outdoor",
+      "Aesthetic",
+      "Sunset View"
+    ],
+    "emoji": "🌅",
+    "c1": "#93C5FD",
+    "c2": "#60A5FA",
+    "open": 10,
+    "close": 23,
+    "menu": "Matcha Latte, Espresso, Latte, Cappuccino",
+    "kelurahan": "Ujung Sudirman"
+  },
+  {
+    "name": "Rustic Market",
+    "area": "Pekanbaru Kota",
+    "rating": 4.7,
+    "price": "Rp20k–42k",
+    "vibes": [
+      "Cozy",
+      "Aesthetic",
+      "Outdoor"
+    ],
+    "emoji": "🌿",
+    "c1": "#86EFAC",
+    "c2": "#22C55E",
+    "open": 10,
+    "close": 22,
+    "menu": "Es Kopi, Cappuccino, camilan ringan",
+    "kelurahan": "Pekanbaru Kota"
+  },
+  {
+    "name": "Sala Del Sol",
+    "area": "Marpoyan Damai",
+    "rating": 4.6,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Aesthetic",
+      "OOTD Spot",
+      "Nongkrong"
+    ],
+    "emoji": "🌞",
+    "c1": "#FBCFE8",
+    "c2": "#EC4899",
+    "open": 10,
+    "close": 22,
+    "menu": "Kopi, Matcha, Kentang Goreng Pedas, Nasi Goreng",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "di.EL Coffee & Space",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp22k–38k",
+    "vibes": [
+      "WFC Friendly",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "💻",
+    "c1": "#C4B5FD",
+    "c2": "#8B5CF6",
+    "open": 9,
+    "close": 23,
+    "menu": "Kopi di Signature, Rice Bowl",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "Bray Kopitiam",
+    "area": "Sukajadi",
+    "rating": 4.5,
+    "price": "Rp7k–25k",
+    "vibes": [
+      "Budget Friendly",
+      "Late Night",
+      "Nongkrong"
+    ],
+    "emoji": "🌙",
+    "c1": "#67E8F9",
+    "c2": "#06B6D4",
+    "open": 0,
+    "close": 24,
+    "menu": "Menu kopitiam modern, tenant makanan",
+    "kelurahan": "Kampung Melayu"
+  },
+  {
+    "name": "Melodi Memori",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "WFC Friendly"
+    ],
+    "emoji": "🎶",
+    "c1": "#FDBA74",
+    "c2": "#FB923C",
+    "open": 9,
+    "close": 22,
+    "menu": "Cappuccino, Latte, Americano, matcha, pastry",
+    "kelurahan": "Panam"
+  },
+  {
+    "name": "Norma Cafe",
+    "area": "Tampan",
+    "rating": 4.5,
+    "price": "Rp35k–90k",
+    "vibes": [
+      "Aesthetic",
+      "WFC Friendly",
+      "Cozy"
+    ],
+    "emoji": "🍚",
+    "c1": "#BEF264",
+    "c2": "#84CC16",
+    "open": 9,
+    "close": 22,
+    "menu": "Rice Chicken Black Pepper, aneka kopi & camilan",
+    "kelurahan": "Panam"
+  },
+  {
+    "name": "Tanama Coffee & Space",
+    "area": "Marpoyan Damai",
+    "rating": 4.7,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "WFC Friendly",
+      "Outdoor",
+      "Cozy"
+    ],
+    "emoji": "🌱",
+    "c1": "#6EE7B7",
+    "c2": "#10B981",
+    "open": 9,
+    "close": 22,
+    "menu": "Matcha Latte, Nasi Goreng Tanama, Rice Chicken Butter",
+    "kelurahan": "Marpoyan"
+  },
+  {
+    "name": "Pairing Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp20k–42k",
+    "vibes": [
+      "Cozy",
+      "Nongkrong",
+      "WFC Friendly"
+    ],
+    "emoji": "🔗",
+    "c1": "#FF5D8F",
+    "c2": "#E11D48",
+    "open": 9,
+    "close": 22,
+    "menu": "Sea Salt Latte, Ice Americano, Churros",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Local Dealer Cafe",
+    "area": "Sukajadi",
+    "rating": 4.7,
+    "price": "Rp25k–40k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Aesthetic"
+    ],
+    "emoji": "🍜",
+    "c1": "#FCA5A5",
+    "c2": "#EF4444",
+    "open": 8,
+    "close": 23,
+    "menu": "Bakmi Spicy Noodle, Beef Rice, Hainan Chicken Rice",
+    "kelurahan": "Sukajadi"
+  },
+  {
+    "name": "Kedai Terang Bintang",
+    "area": "Rumbai",
+    "rating": 4.6,
+    "price": "Rp12k–25k",
+    "vibes": [
+      "Aesthetic",
+      "WFC Friendly",
+      "Cozy"
+    ],
+    "emoji": "⭐",
+    "c1": "#FDE68A",
+    "c2": "#F59E0B",
+    "open": 8,
+    "close": 22,
+    "menu": "Nasi Ayam Geprek Jogja, Nasi Goreng Kecombrang",
+    "kelurahan": "Rumbai"
+  },
+  {
+    "name": "Aqira Space",
+    "area": "Tampan",
+    "rating": 4.7,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Aesthetic",
+      "Outdoor",
+      "City Light",
+      "WFC Friendly"
+    ],
+    "emoji": "🏙️",
+    "c1": "#A5B4FC",
+    "c2": "#6366F1",
+    "open": 10,
+    "close": 23,
+    "menu": "Soto Medan, Chicken Mattah Rice Bowl, Pistachio Latte",
+    "kelurahan": "S. Parman"
+  },
+  {
+    "name": "Monochrome To The Sky",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp18k–60k",
+    "vibes": [
+      "Rooftop",
+      "Sunset View",
+      "Outdoor",
+      "Aesthetic"
+    ],
+    "emoji": "🌆",
+    "c1": "#CBD5E1",
+    "c2": "#64748B",
+    "open": 10,
+    "close": 23,
+    "menu": "Monochrome Milk Coffee, Beef Steak",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "RushBrew Coffee",
+    "area": "Lima Puluh",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Late Night",
+      "Drive Thru",
+      "WFC Friendly"
+    ],
+    "emoji": "🚗",
+    "c1": "#67E8F9",
+    "c2": "#06B6D4",
+    "open": 0,
+    "close": 24,
+    "menu": "Slushy Coffee, Prasmanan",
+    "kelurahan": "Sekip"
+  },
+  {
+    "name": "Amber Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp18k–35k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Late Night"
+    ],
+    "emoji": "🟠",
+    "c1": "#FDBA74",
+    "c2": "#FB923C",
+    "open": 0,
+    "close": 24,
+    "menu": "Latte Art, Matcha Dingin, snack ringan",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Tetra Coffee & Eatery",
+    "area": "Payung Sekaki",
+    "rating": 4.7,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Late Night"
+    ],
+    "emoji": "🍛",
+    "c1": "#86EFAC",
+    "c2": "#22C55E",
+    "open": 0,
+    "close": 24,
+    "menu": "Fish Piccata, Japanese Curry Katsu, Churros",
+    "kelurahan": "Labuh Baru"
+  },
+  {
+    "name": "Tanakala Coffee",
+    "area": "Marpoyan Damai",
+    "rating": 4.6,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "WFC Friendly",
+      "Cozy",
+      "Outdoor"
+    ],
+    "emoji": "🌿",
+    "c1": "#BEF264",
+    "c2": "#84CC16",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi Susu, Manual Brew, Kentang Goreng",
+    "kelurahan": "Wonorejo"
+  },
+  {
+    "name": "Flings Kopitiam",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Budget Friendly",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "🥢",
+    "c1": "#FBCFE8",
+    "c2": "#EC4899",
+    "open": 9,
+    "close": 22,
+    "menu": "Kwetiau Kopitiam, Pisan Santan, Badak Soda",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Brader Kopi Tiam",
+    "area": "Tenayan Raya",
+    "rating": 4.5,
+    "price": "Rp8k–25k",
+    "vibes": [
+      "Budget Friendly",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FCD34D",
+    "c2": "#D97706",
+    "open": 6,
+    "close": 22,
+    "menu": "Kopi, Sarapan, Camilan, Makanan Berat",
+    "kelurahan": "Tenayan Raya"
+  },
+  {
+    "name": "Lacof Coffee",
+    "area": "Rumbai",
+    "rating": 4.6,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Outdoor",
+      "Campus",
+      "Cozy"
+    ],
+    "emoji": "🏞️",
+    "c1": "#93C5FD",
+    "c2": "#3B82F6",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, camilan; view taman & danau",
+    "kelurahan": "Rumbai"
+  },
+  {
+    "name": "Co FFIE Alir",
+    "area": "Pekanbaru Kota",
+    "rating": 4.7,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "River View",
+      "Outdoor",
+      "Aesthetic"
+    ],
+    "emoji": "🎣",
+    "c1": "#67E8F9",
+    "c2": "#0891B2",
+    "open": 10,
+    "close": 23,
+    "menu": "Kopi, Mocktail, camilan; spot mancing",
+    "kelurahan": "Tepian Sungai Siak"
+  },
+  {
+    "name": "Kopi Bono",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Late Night",
+      "Nongkrong",
+      "WFC Friendly"
+    ],
+    "emoji": "🌙",
+    "c1": "#C4B5FD",
+    "c2": "#8B5CF6",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Non-Kopi, snack",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Atagata Cafe and Eatery",
+    "area": "Sukajadi",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "Nongkrong",
+      "Traditional"
+    ],
+    "emoji": "🏠",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 0,
+    "close": 24,
+    "menu": "Nuansa Aceh, Kopi, Makanan Berat",
+    "kelurahan": "Sukajadi"
+  },
+  {
+    "name": "Sanama+ Coffee and Space",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp18k–38k",
+    "vibes": [
+      "WFC Friendly",
+      "Aesthetic",
+      "Nongkrong"
+    ],
+    "emoji": "➕",
+    "c1": "#6EE7B7",
+    "c2": "#10B981",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Non-Kopi, Rice Bowl",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Bhadrika",
+    "area": "Bukit Raya",
+    "rating": 4.6,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Late Night"
+    ],
+    "emoji": "🏔️",
+    "c1": "#C4B5FD",
+    "c2": "#7C3AED",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Manual Brew, snack",
+    "kelurahan": "Bukit Raya"
+  },
+  {
+    "name": "Satu Tuju",
+    "area": "Sail",
+    "rating": 4.4,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Budget Friendly",
+      "Nongkrong",
+      "Late Night"
+    ],
+    "emoji": "🎯",
+    "c1": "#FCA5A5",
+    "c2": "#DC2626",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Teh, Makanan Pendukung",
+    "kelurahan": "Sail"
+  },
+  {
+    "name": "Cemara Osteria",
+    "area": "Pekanbaru Kota",
+    "rating": 4.7,
+    "price": "Rp30k–100k",
+    "vibes": [
+      "Italian",
+      "Fine Dining",
+      "Aesthetic"
+    ],
+    "emoji": "🍝",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 11,
+    "close": 23,
+    "menu": "Pasta, Steak, Wine, Dessert",
+    "kelurahan": "Cemara"
+  },
+  {
+    "name": "Ertha Haus Marpoyan",
+    "area": "Marpoyan Damai",
+    "rating": 4.6,
+    "price": "Rp20k–50k",
+    "vibes": [
+      "Aesthetic",
+      "Outdoor",
+      "Nongkrong",
+      "24 Jam"
+    ],
+    "emoji": "🏡",
+    "c1": "#86EFAC",
+    "c2": "#22C55E",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Non-Kopi, Rice Bowl, spot foto (buka 24 jam)",
+    "kelurahan": "Marpoyan"
+  },
+  {
+    "name": "September Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Vintage",
+      "Aesthetic",
+      "Cozy"
+    ],
+    "emoji": "📻",
+    "c1": "#FBCFE8",
+    "c2": "#BE185D",
+    "open": 10,
+    "close": 22,
+    "menu": "Kopi Klasik, Pastry, Comfort Food",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Sasa Brasserie",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp25k–60k",
+    "vibes": [
+      "Modern",
+      "City Light",
+      "Semi-Indoor"
+    ],
+    "emoji": "🌃",
+    "c1": "#A5B4FC",
+    "c2": "#4338CA",
+    "open": 11,
+    "close": 23,
+    "menu": "Western, Kopi, Mocktail, City Light View",
+    "kelurahan": "Gobah"
+  },
+  {
+    "name": "Sky Garden Lounge & Resto",
+    "area": "Pekanbaru Kota",
+    "rating": 4.7,
+    "price": "Rp30k–80k",
+    "vibes": [
+      "Rooftop",
+      "City View",
+      "Romantic"
+    ],
+    "emoji": "🌌",
+    "c1": "#C4B5FD",
+    "c2": "#6D28D9",
+    "open": 11,
+    "close": 23,
+    "menu": "Kopi Signature, Mocktail, Skyline View",
+    "kelurahan": "Pekanbaru Kota"
+  },
+  {
+    "name": "More Than Miles (MTM)",
+    "area": "Senapelan",
+    "rating": 4.8,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Roastery",
+      "WFC Friendly",
+      "Cozy"
+    ],
+    "emoji": "🏆",
+    "c1": "#FDE68A",
+    "c2": "#D97706",
+    "open": 8,
+    "close": 22,
+    "menu": "Manual Brew, Single Origin, Pastry",
+    "kelurahan": "Jl. Durian"
+  },
+  {
+    "name": "Arenta Domas",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp25k–60k",
+    "vibes": [
+      "Nature",
+      "Outdoor",
+      "Family"
+    ],
+    "emoji": "🌳",
+    "c1": "#86EFAC",
+    "c2": "#15803D",
+    "open": 10,
+    "close": 22,
+    "menu": "Kopi, Jus Segar, Makanan Berat, Saung Tematik Riau",
+    "kelurahan": "Arengka II"
+  },
+  {
+    "name": "Kopi Kita Rooftop",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Rooftop",
+      "Industrial",
+      "Budget Friendly"
+    ],
+    "emoji": "🏗️",
+    "c1": "#CBD5E1",
+    "c2": "#475569",
+    "open": 10,
+    "close": 23,
+    "menu": "Kopi, Non-Kopi, Snack, View Jalanan Kota",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "The Peak Rooftop Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp25k–55k",
+    "vibes": [
+      "Rooftop",
+      "Romantic",
+      "City View"
+    ],
+    "emoji": "⛰️",
+    "c1": "#FCD34D",
+    "c2": "#B45309",
+    "open": 11,
+    "close": 23,
+    "menu": "Kopi, Dinner, Dessert, Semi Outdoor",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Level Up Sky Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Rooftop",
+      "Live Music",
+      "Nongkrong"
+    ],
+    "emoji": "🎮",
+    "c1": "#A5B4FC",
+    "c2": "#4F46E5",
+    "open": 11,
+    "close": 23,
+    "menu": "Kopi Susu, Makanan Berat, Live Music",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Altitude Rooftop Bistro",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp25k–55k",
+    "vibes": [
+      "Rooftop",
+      "Aesthetic",
+      "City View"
+    ],
+    "emoji": "🛫",
+    "c1": "#93C5FD",
+    "c2": "#1D4ED8",
+    "open": 11,
+    "close": 23,
+    "menu": "Kopi, Bistro Food, Lampu Dekoratif",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Cloud Nine Rooftop",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Rooftop",
+      "Sunset View",
+      "Cozy"
+    ],
+    "emoji": "☁️",
+    "c1": "#FBCFE8",
+    "c2": "#DB2777",
+    "open": 11,
+    "close": 23,
+    "menu": "Kopi Specialty, Dessert, Makanan Ringan",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "RAKKEN Coffee",
+    "area": "Tampan",
+    "rating": 4.7,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Japanese",
+      "Aesthetic",
+      "Community"
+    ],
+    "emoji": "🗾",
+    "c1": "#FCA5A5",
+    "c2": "#B91C1C",
+    "open": 8,
+    "close": 22,
+    "menu": "RAKKEN House Blend, Japanese-Inspired Coffee",
+    "kelurahan": "Simpang Baru"
+  },
+  {
+    "name": "Laksamana Muda Coffee & Live Space",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Live Music",
+      "Cozy",
+      "Family"
+    ],
+    "emoji": "🎤",
+    "c1": "#FDBA74",
+    "c2": "#C2410C",
+    "open": 10,
+    "close": 24,
+    "menu": "Kopi, Makanan, Live Band & DJ",
+    "kelurahan": "Soekarno-Hatta"
+  },
+  {
+    "name": "Pillar Coffee",
+    "area": "Senapelan",
+    "rating": 4.5,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "24 Jam",
+      "Live Music",
+      "Nongkrong"
+    ],
+    "emoji": "🕛",
+    "c1": "#67E8F9",
+    "c2": "#0E7490",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Makanan, Live Music, Promo Malam",
+    "kelurahan": "Jl. Durian"
+  },
+  {
+    "name": "Noa Life Spot",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Live Music",
+      "Airport View",
+      "Outdoor"
+    ],
+    "emoji": "✈️",
+    "c1": "#93C5FD",
+    "c2": "#2563EB",
+    "open": 10,
+    "close": 24,
+    "menu": "Kopi, Makanan, Live Music Batak Jumat",
+    "kelurahan": "Arifin Ahmad"
+  },
+  {
+    "name": "Re Caffe Platinum",
+    "area": "Rumbai",
+    "rating": 4.6,
+    "price": "Rp25k–55k",
+    "vibes": [
+      "Live Music",
+      "Elegant",
+      "Night"
+    ],
+    "emoji": "🎸",
+    "c1": "#C4B5FD",
+    "c2": "#5B21B6",
+    "open": 10,
+    "close": 24,
+    "menu": "Kopi, Makanan, Sound System Terbaik",
+    "kelurahan": "Mustika"
+  },
+  {
+    "name": "Setia Kawan Kopi Kita Sama",
+    "area": "Rumbai",
+    "rating": 4.4,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Live Music",
+      "Karaoke",
+      "Budget Friendly"
+    ],
+    "emoji": "🎤",
+    "c1": "#FDE68A",
+    "c2": "#A16207",
+    "open": 10,
+    "close": 24,
+    "menu": "Kopi, Makanan, Karaoke & Live Music",
+    "kelurahan": "Rumbai"
+  },
+  {
+    "name": "Zuhz Coffee Bar",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp18k–38k",
+    "vibes": [
+      "Live Music",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "🎵",
+    "c1": "#FBCFE8",
+    "c2": "#9D174D",
+    "open": 10,
+    "close": 23,
+    "menu": "Kopi, Mocktail, Live Music",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Selatan House",
+    "area": "Marpoyan Damai",
+    "rating": 4.7,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Hidden Gem",
+      "Cozy",
+      "Aesthetic",
+      "24 Jam"
+    ],
+    "emoji": "🏚️",
+    "c1": "#86EFAC",
+    "c2": "#166534",
+    "open": 0,
+    "close": 24,
+    "menu": "Nasi Goreng Katsu, Mie Goreng, Lychee Tea, Kopi",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "RCRD Coffee",
+    "area": "Sail",
+    "rating": 4.5,
+    "price": "Rp15k–45k",
+    "vibes": [
+      "Sunset View",
+      "Semi Outdoor",
+      "Aesthetic"
+    ],
+    "emoji": "🌇",
+    "c1": "#FDBA74",
+    "c2": "#EA580C",
+    "open": 11,
+    "close": 23,
+    "menu": "Espresso, Himalaya, Chicken Creamy Mushroom",
+    "kelurahan": "Sail"
+  },
+  {
+    "name": "ANGETIN",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Healthy",
+      "Unique",
+      "Cozy"
+    ],
+    "emoji": "🌿",
+    "c1": "#BEF264",
+    "c2": "#4D7C0F",
+    "open": 9,
+    "close": 22,
+    "menu": "Jamu Modern, Gula Stevia",
+    "kelurahan": "Arifin Ahmad"
+  },
+  {
+    "name": "Senusa Pekanbaru",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "24 Jam",
+      "Aesthetic",
+      "Cozy"
+    ],
+    "emoji": "🪴",
+    "c1": "#6EE7B7",
+    "c2": "#047857",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Non-Kopi, Banyak Tanaman & Kursi Aesthetic",
+    "kelurahan": "Panam"
+  },
+  {
+    "name": "Kedai Kopi Indah Ria",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Budget Friendly",
+      "Traditional",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FCD34D",
+    "c2": "#B45309",
+    "open": 7,
+    "close": 22,
+    "menu": "Kopi, Sarapan, Makanan Berat",
+    "kelurahan": "Pekanbaru Kota"
+  },
+  {
+    "name": "Er Coffee",
+    "area": "Marpoyan Damai",
+    "rating": 4.6,
+    "price": "Rp10k–30k",
+    "vibes": [
+      "Coffee Lover",
+      "Manual Brew",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#D97706",
+    "open": 9,
+    "close": 24,
+    "menu": "Robusta, Arabika, Liberika, Manual Brew, Mi Aceh",
+    "kelurahan": "Arifin Ahmad"
+  },
+  {
+    "name": "Chogan Food Station",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Food",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "🍽️",
+    "c1": "#FCA5A5",
+    "c2": "#DC2626",
+    "open": 10,
+    "close": 22,
+    "menu": "Aneka makanan & minuman",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "GRENMA COFFEE",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Aesthetic"
+    ],
+    "emoji": "☕",
+    "c1": "#C4B5FD",
+    "c2": "#7C3AED",
+    "open": 13,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "The Ubuds Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Balinese",
+      "Aesthetic",
+      "Cozy"
+    ],
+    "emoji": "🌴",
+    "c1": "#86EFAC",
+    "c2": "#15803D",
+    "open": 10,
+    "close": 19,
+    "menu": "Kopi, Makanan, Dessert",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Rumah Flamboyan",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "Outdoor",
+      "Family"
+    ],
+    "emoji": "🌺",
+    "c1": "#FBCFE8",
+    "c2": "#BE185D",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi, Makanan, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Re Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Aesthetic",
+      "Nongkrong",
+      "Live Music"
+    ],
+    "emoji": "🎶",
+    "c1": "#FDBA74",
+    "c2": "#EA580C",
+    "open": 10,
+    "close": 21,
+    "menu": "Kopi, Makanan, Live Music",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Coffeetoo",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Asian",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "🍜",
+    "c1": "#FCA5A5",
+    "c2": "#B91C1C",
+    "open": 8,
+    "close": 22,
+    "menu": "Asian cuisine, Kopi",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Chinoss Coffeespace",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Aesthetic",
+      "WFC Friendly",
+      "Cozy"
+    ],
+    "emoji": "🪴",
+    "c1": "#6EE7B7",
+    "c2": "#10B981",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Teras Kopi Sumatera",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Traditional",
+      "Cozy",
+      "Budget Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi Sumatera, Makanan Khas",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Kopi Singgah Pekanbaru",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Budget Friendly",
+      "Nongkrong",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FCD34D",
+    "c2": "#D97706",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Erber Coffee Nodal",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Aesthetic"
+    ],
+    "emoji": "☕",
+    "c1": "#A5B4FC",
+    "c2": "#4F46E5",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Manual Brew, Pastry",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Atlas Coffee & Bike",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Bike Theme",
+      "Aesthetic",
+      "Nongkrong"
+    ],
+    "emoji": "🚲",
+    "c1": "#CBD5E1",
+    "c2": "#475569",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Makanan, Bike Community",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Chillicothe Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "Nongkrong",
+      "WFC Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#FBCFE8",
+    "c2": "#9D174D",
+    "open": 10,
+    "close": 23,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Kaloka Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "WFC Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#86EFAC",
+    "c2": "#22C55E",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Manual Brew, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Bandar Kupie Aceh",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Aceh Style",
+      "Traditional",
+      "Budget Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#D97706",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi Aceh, Mie Aceh, Roti Canai",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "NENG DEPOK KOPITIAM",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Kopitiam",
+      "Budget Friendly",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FCA5A5",
+    "c2": "#DC2626",
+    "open": 7,
+    "close": 22,
+    "menu": "Kopi, Sarapan, Camilan",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Warkop 777",
+    "area": "Pekanbaru Kota",
+    "rating": 4.3,
+    "price": "Rp8k–20k",
+    "vibes": [
+      "Warkop",
+      "Budget Friendly",
+      "Late Night",
+      "24 Jam"
+    ],
+    "emoji": "☕",
+    "c1": "#FCD34D",
+    "c2": "#A16207",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Mie Instan, Rokok",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Gaul Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Nongkrong",
+      "Cozy",
+      "Live Music"
+    ],
+    "emoji": "🎤",
+    "c1": "#C4B5FD",
+    "c2": "#5B21B6",
+    "open": 10,
+    "close": 24,
+    "menu": "Kopi, Makanan, Live Music",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Kumbara",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "🏺",
+    "c1": "#FDBA74",
+    "c2": "#C2410C",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Kabanos coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Budget Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#6EE7B7",
+    "c2": "#047857",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Bananaqu house",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "🍌",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 10,
+    "close": 22,
+    "menu": "Kopi, Banana-based drinks, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Sudut coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Cozy",
+      "Budget Friendly",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FBCFE8",
+    "c2": "#BE185D",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Daily Coffee and Tea",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Budget Friendly",
+      "Daily",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#A5B4FC",
+    "c2": "#4338CA",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi, Teh, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Zoel Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Aesthetic",
+      "WFC Friendly",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FCA5A5",
+    "c2": "#B91C1C",
+    "open": 9,
+    "close": 23,
+    "menu": "Kopi, Non-Kopi, Makanan",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Warung Kopi Om Yon Jadul",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp8k–20k",
+    "vibes": [
+      "Vintage",
+      "Traditional",
+      "Budget Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#CBD5E1",
+    "c2": "#64748B",
+    "open": 7,
+    "close": 22,
+    "menu": "Kopi Jadul, Sarapan, Camilan",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Karambia Cafe & Hangout",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp20k–40k",
+    "vibes": [
+      "Semi Outdoor",
+      "Aesthetic",
+      "Night View"
+    ],
+    "emoji": "🥥",
+    "c1": "#86EFAC",
+    "c2": "#15803D",
+    "open": 9,
+    "close": 24,
+    "menu": "Mi Goreng, Nasi Goreng dalam tempurung, Kopi",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Kopitiam Sameja",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Kopitiam",
+      "Community",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#D97706",
+    "open": 6,
+    "close": 21,
+    "menu": "Kopi, Roti Bakar, Makanan Berat",
+    "kelurahan": "Tuah Karya"
+  },
+  {
+    "name": "Kopi Kopan Chapter 2",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Modern",
+      "Melayu",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FDBA74",
+    "c2": "#C2410C",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi Pesisir Riau, Roti Jala, Makanan Melayu",
+    "kelurahan": "Soekarno Hatta"
+  },
+  {
+    "name": "Ruang Bersua",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Community",
+      "Family",
+      "Cozy"
+    ],
+    "emoji": "🤝",
+    "c1": "#6EE7B7",
+    "c2": "#10B981",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Makanan, Ruang Meeting, PS4",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "Humi Coffee Eatery",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Aesthetic",
+      "WFC Friendly",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#A5B4FC",
+    "c2": "#6366F1",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Eatery, Rice Bowl",
+    "kelurahan": "Delima"
+  },
+  {
+    "name": "NOOK COFFEE & EATERY",
+    "area": "Payung Sekaki",
+    "rating": 4.9,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "WFC Friendly"
+    ],
+    "emoji": "🌿",
+    "c1": "#86EFAC",
+    "c2": "#22C55E",
+    "open": 7,
+    "close": 22,
+    "menu": "Kopi, Eatery, Brunch",
+    "kelurahan": "Simpang Empat"
+  },
+  {
+    "name": "Ruang Setara",
+    "area": "Pekanbaru Kota",
+    "rating": 4.7,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Inclusive",
+      "Unique",
+      "Cozy"
+    ],
+    "emoji": "🤟",
+    "c1": "#FBCFE8",
+    "c2": "#EC4899",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, sign language friendly",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Fore Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp20k–40k",
+    "vibes": [
+      "Modern",
+      "Aesthetic",
+      "WFC Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 8,
+    "close": 22,
+    "menu": "Iced Pandan Latte, Kopi Susu, Croissant",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Starbucks Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.7,
+    "price": "Rp30k–65k",
+    "vibes": [
+      "Modern",
+      "Aesthetic",
+      "WFC Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#86EFAC",
+    "c2": "#15803D",
+    "open": 7,
+    "close": 23,
+    "menu": "Caffe Latte, Caramel Macchiato, Frappuccino",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Starbucks SKA Mall",
+    "area": "Tampan",
+    "rating": 4.7,
+    "price": "Rp30k–65k",
+    "vibes": [
+      "Modern",
+      "Aesthetic",
+      "Family"
+    ],
+    "emoji": "☕",
+    "c1": "#86EFAC",
+    "c2": "#166534",
+    "open": 9,
+    "close": 22,
+    "menu": "Iced Shaken Espresso, Matcha Frappuccino, Sandwich",
+    "kelurahan": "SKA Mall"
+  },
+  {
+    "name": "Janji Jiwa Panam",
+    "area": "Tampan",
+    "rating": 4.5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Budget Friendly",
+      "Modern",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi Susu Gula Aren, Es Kopi Pandan",
+    "kelurahan": "Panam"
+  },
+  {
+    "name": "Janji Jiwa Arengka",
+    "area": "Tampan",
+    "rating": 4.5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Budget Friendly",
+      "Modern",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#92400E",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi Susu Gula Aren, Es Kopi Pandan",
+    "kelurahan": "Arengka"
+  },
+  {
+    "name": "Kopi Kenangan SKA",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp18k–32k",
+    "vibes": [
+      "Modern",
+      "Budget Friendly",
+      "Aesthetic"
+    ],
+    "emoji": "☕",
+    "c1": "#FCD34D",
+    "c2": "#D97706",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi Kenangan Mantan, Latte, Avocado Coffee",
+    "kelurahan": "SKA Mall"
+  },
+  {
+    "name": "CROCO by Monsieur Spoon",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp25k–60k",
+    "vibes": [
+      "Modern",
+      "Colorful",
+      "Cozy",
+      "Family",
+      "Brunch"
+    ],
+    "emoji": "🥐",
+    "c1": "#FCA5A5",
+    "c2": "#EF4444",
+    "open": 7,
+    "close": 22,
+    "menu": "Butter Croissant, Iced Crocoffee Aren, English Breakfast, CROCOchino",
+    "kelurahan": "Soekarno-Hatta"
+  },
+  {
+    "name": "Tomoro Coffee Sudirman",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Modern",
+      "Aesthetic",
+      "WFC Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#A5B4FC",
+    "c2": "#4338CA",
+    "open": 8,
+    "close": 22,
+    "menu": "Es Kopi Susu, Butterscotch Latte, Croissant",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Tomoro Coffee Rumbai",
+    "area": "Rumbai",
+    "rating": 4.5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Modern",
+      "Aesthetic",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#A5B4FC",
+    "c2": "#4F46E5",
+    "open": 8,
+    "close": 22,
+    "menu": "Es Kopi Susu, Butterscotch Latte, Croissant",
+    "kelurahan": "Rumbai"
+  },
+  {
+    "name": "Kopi Kulo Panam",
+    "area": "Tampan",
+    "rating": 4.4,
+    "price": "Rp10k–22k",
+    "vibes": [
+      "Budget Friendly",
+      "Nongkrong",
+      "Modern"
+    ],
+    "emoji": "☕",
+    "c1": "#FBCFE8",
+    "c2": "#BE185D",
+    "open": 8,
+    "close": 23,
+    "menu": "Es Kopi Susu, Es Teh, Cokelat",
+    "kelurahan": "Panam"
+  },
+  {
+    "name": "Kopi Kulo Sudirman",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp10k–22k",
+    "vibes": [
+      "Budget Friendly",
+      "Nongkrong",
+      "Modern"
+    ],
+    "emoji": "☕",
+    "c1": "#FBCFE8",
+    "c2": "#9D174D",
+    "open": 8,
+    "close": 23,
+    "menu": "Es Kopi Susu, Es Teh, Cokelat",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Kopi Soe Panam",
+    "area": "Tampan",
+    "rating": 4.5,
+    "price": "Rp18k–35k",
+    "vibes": [
+      "Modern",
+      "Aesthetic",
+      "WFC Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#FDBA74",
+    "c2": "#C2410C",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi Susu Soe, Es Kopi Aren, Roti Bakar",
+    "kelurahan": "Panam"
+  },
+  {
+    "name": "Maxx Coffee",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp22k–45k",
+    "vibes": [
+      "Modern",
+      "Aesthetic",
+      "WFC Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#A16207",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi Susu, Cappuccino, Pastry, Rice Bowl",
+    "kelurahan": "SKA Mall"
+  },
+  {
+    "name": "The Coffee Bean & Tea Leaf",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp25k–50k",
+    "vibes": [
+      "Modern",
+      "Aesthetic",
+      "Family"
+    ],
+    "emoji": "☕",
+    "c1": "#86EFAC",
+    "c2": "#15803D",
+    "open": 9,
+    "close": 22,
+    "menu": "The Original Ice Blended, Latte, Choco Muffin",
+    "kelurahan": "SKA Mall"
+  },
+  {
+    "name": "Haus Panam",
+    "area": "Tampan",
+    "rating": 4.4,
+    "price": "Rp12k–25k",
+    "vibes": [
+      "Budget Friendly",
+      "Modern",
+      "Nongkrong"
+    ],
+    "emoji": "🥤",
+    "c1": "#FBCFE8",
+    "c2": "#EC4899",
+    "open": 9,
+    "close": 23,
+    "menu": "Thai Tea, Boba Series, Susu Gula Aren",
+    "kelurahan": "Panam"
+  },
+  {
+    "name": "Kilo Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.6,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Aesthetic",
+      "Roastery",
+      "WFC Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#CBD5E1",
+    "c2": "#334155",
+    "open": 8,
+    "close": 22,
+    "menu": "Manual Brew, Espresso, Signature Latte, Pastry",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Kedai Kopi Apek",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp8k–20k",
+    "vibes": [
+      "Traditional",
+      "Budget Friendly",
+      "Vintage"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 6,
+    "close": 22,
+    "menu": "Kopi O, Roti Bakar, Telur Setengah Matang",
+    "kelurahan": "Pasar Bawah"
+  },
+  {
+    "name": "Koffie Bus",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Unique",
+      "Aesthetic",
+      "Nongkrong"
+    ],
+    "emoji": "🚌",
+    "c1": "#67E8F9",
+    "c2": "#0891B2",
+    "open": 10,
+    "close": 23,
+    "menu": "Kopi, Non-Kopi, Snack (konsep bus cafe)",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Aurora Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "WFC Friendly"
+    ],
+    "emoji": "🌌",
+    "c1": "#C4B5FD",
+    "c2": "#6D28D9",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Rice Bowl",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Rumah Kopi Pekanbaru",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "Traditional",
+      "Budget Friendly"
+    ],
+    "emoji": "🏠",
+    "c1": "#FDE68A",
+    "c2": "#A16207",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi, Snack, Makanan Berat",
+    "kelurahan": "Marpoyan"
+  },
+  {
+    "name": "Nona Coffee",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FBCFE8",
+    "c2": "#BE185D",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Pastry",
+    "kelurahan": "Marpoyan"
+  },
+  {
+    "name": "Titik Kumpul",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Community",
+      "Nongkrong",
+      "Cozy"
+    ],
+    "emoji": "📍",
+    "c1": "#6EE7B7",
+    "c2": "#047857",
+    "open": 9,
+    "close": 23,
+    "menu": "Kopi, Makanan, Ruang Komunitas",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "Roemah Kopi Cemara",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "Vintage",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#A5B4FC",
+    "c2": "#4F46E5",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Cemara"
+  },
+  {
+    "name": "Seduh Wangi",
+    "area": "Sukajadi",
+    "rating": 4.5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "Budget Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi Susu, Pisang Goreng, Nasi Goreng",
+    "kelurahan": "Sukajadi"
+  },
+  {
+    "name": "Oasi Coffee",
+    "area": "Bukit Raya",
+    "rating": 4.5,
+    "price": "Rp20k–35k",
+    "vibes": [
+      "Cozy",
+      "Outdoor",
+      "Nongkrong"
+    ],
+    "emoji": "🌴",
+    "c1": "#86EFAC",
+    "c2": "#15803D",
+    "open": 14,
+    "close": 23,
+    "menu": "Oasi Signature, Black Coffee, Mocktail",
+    "kelurahan": "Bukit Raya"
+  },
+  {
+    "name": "NEMU Coffee & Eatry",
+    "area": "Bukit Raya",
+    "rating": 4.8,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Budget Friendly",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "🍽️",
+    "c1": "#FCA5A5",
+    "c2": "#DC2626",
+    "open": 9,
+    "close": 22,
+    "menu": "Coffee, Eatry, Makanan",
+    "kelurahan": "Bukit Raya"
+  },
+  {
+    "name": "kopi paus",
+    "area": "Payung Sekaki",
+    "rating": 4.4,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Aceh Style",
+      "Traditional",
+      "Budget Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#FCD34D",
+    "c2": "#B45309",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi Aceh, Mie Aceh",
+    "kelurahan": "Paus"
+  },
+  {
+    "name": "Dlief Coffee",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp20k–40k",
+    "vibes": [
+      "Outdoor",
+      "Cozy",
+      "Chinese"
+    ],
+    "emoji": "🥟",
+    "c1": "#CBD5E1",
+    "c2": "#475569",
+    "open": 11,
+    "close": 22,
+    "menu": "Chinese Food, Coffee, Asian",
+    "kelurahan": "Beringin"
+  },
+  {
+    "name": "Coffee Toffee",
+    "area": "Lima Puluh",
+    "rating": 4.4,
+    "price": "Rp25k–50k",
+    "vibes": [
+      "Modern",
+      "Aesthetic",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#D97706",
+    "open": 10,
+    "close": 24,
+    "menu": "Cappuccino, Coffee Toffee Signature, Pastry",
+    "kelurahan": "Lima Puluh"
+  },
+  {
+    "name": "Venti Resto",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Karaoke",
+      "Family",
+      "Cozy"
+    ],
+    "emoji": "🎤",
+    "c1": "#C4B5FD",
+    "c2": "#7C3AED",
+    "open": 10,
+    "close": 23,
+    "menu": "Kopi, Makanan, Karaoke",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Bius Kopi",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Late Night",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#67E8F9",
+    "c2": "#0891B2",
+    "open": 9,
+    "close": 24,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "Nun Coffee",
+    "area": "Rumbai Barat",
+    "rating": 4.6,
+    "price": "Rp20k–40k",
+    "vibes": [
+      "WFC Friendly",
+      "Cozy",
+      "Aesthetic"
+    ],
+    "emoji": "☕",
+    "c1": "#6EE7B7",
+    "c2": "#10B981",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Cheesecake, Donat Kentang, Pastry",
+    "kelurahan": "Rumbai Pesisir"
+  },
+  {
+    "name": "Leng Coffee Panam",
+    "area": "Tampan",
+    "rating": 4.6,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Aceh Style",
+      "Modern",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FDBA74",
+    "c2": "#C2410C",
+    "open": 9,
+    "close": 23,
+    "menu": "Kopi Aceh, Sate, Makanan Khas Aceh",
+    "kelurahan": "Panam"
+  },
+  {
+    "name": "Bel Kopi",
+    "area": "Marpoyan Damai",
+    "rating": 4.6,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "WFC Friendly",
+      "Cozy",
+      "Aesthetic"
+    ],
+    "emoji": "☕",
+    "c1": "#A5B4FC",
+    "c2": "#6366F1",
+    "open": 8,
+    "close": 22,
+    "menu": "Coffee, Eatery, Capcay, Kentang Goreng",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "Teko Kopi Arifin Ahmad",
+    "area": "Marpoyan Damai",
+    "rating": 4.9,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Family",
+      "Cozy",
+      "Aesthetic"
+    ],
+    "emoji": "🍵",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 7,
+    "close": 22,
+    "menu": "Es Teler, Vietnamese Drip, Kopi, Makanan",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "Kala Bumi Coffee",
+    "area": "Sail",
+    "rating": 4.5,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Industrial",
+      "Modern",
+      "Nongkrong"
+    ],
+    "emoji": "🏭",
+    "c1": "#CBD5E1",
+    "c2": "#334155",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Signature, Non-Kopi",
+    "kelurahan": "Sail"
+  },
+  {
+    "name": "Major House Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp20k–45k",
+    "vibes": [
+      "Breakfast",
+      "Brunch",
+      "Aesthetic"
+    ],
+    "emoji": "🥐",
+    "c1": "#FDE68A",
+    "c2": "#D97706",
+    "open": 8,
+    "close": 22,
+    "menu": "Breakfast, Brunch, Croissant, Coffee",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Baturusa Coffee",
+    "area": "Payung Sekaki",
+    "rating": 4.4,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Warkop",
+      "Budget Friendly",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FCD34D",
+    "c2": "#A16207",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi, Warkop, Makanan Ringan",
+    "kelurahan": "Paus"
+  },
+  {
+    "name": "Pemuda City Walk",
+    "area": "Tampan",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "City Walk",
+      "Outdoor",
+      "Family"
+    ],
+    "emoji": "🚶",
+    "c1": "#86EFAC",
+    "c2": "#22C55E",
+    "open": 10,
+    "close": 22,
+    "menu": "Kopi, Makanan, Tenant",
+    "kelurahan": "Tampan"
+  },
+  {
+    "name": "Manans Little Space",
+    "area": "Bukit Raya",
+    "rating": 4.5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Cozy",
+      "Aesthetic",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FBCFE8",
+    "c2": "#BE185D",
+    "open": 7,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Tengku Bey"
+  },
+  {
+    "name": "Kopi Oey Pekanbaru",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Budget Friendly",
+      "Nongkrong",
+      "Modern"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#92400E",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Rumah Juice",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Healthy",
+      "Cozy",
+      "Family"
+    ],
+    "emoji": "🥤",
+    "c1": "#BEF264",
+    "c2": "#4D7C0F",
+    "open": 9,
+    "close": 22,
+    "menu": "Juice, Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Chocolate Changer Gerai Delima",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Chocolate",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "🍫",
+    "c1": "#FCA5A5",
+    "c2": "#B91C1C",
+    "open": 10,
+    "close": 22,
+    "menu": "Chocolate, Coffee, Dessert",
+    "kelurahan": "Delima"
+  },
+  {
+    "name": "RR Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "Budget Friendly",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#A5B4FC",
+    "c2": "#4F46E5",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Makanan, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Warung Kopi HOKI",
+    "area": "Pekanbaru Kota",
+    "rating": 4.3,
+    "price": "Rp8k–20k",
+    "vibes": [
+      "Warkop",
+      "Budget Friendly",
+      "Traditional"
+    ],
+    "emoji": "☕",
+    "c1": "#FCD34D",
+    "c2": "#B45309",
+    "open": 7,
+    "close": 23,
+    "menu": "Kopi, Mie Instan, Sarapan",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Warung Kopi Nira Aren",
+    "area": "Pekanbaru Kota",
+    "rating": 4.3,
+    "price": "Rp8k–20k",
+    "vibes": [
+      "Traditional",
+      "Budget Friendly",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#A16207",
+    "open": 7,
+    "close": 22,
+    "menu": "Kopi Nira, Sarapan",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Kedai Kopi Nusantara",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp12k–28k",
+    "vibes": [
+      "Traditional",
+      "Cozy",
+      "Budget Friendly"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#D97706",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi Nusantara, Makanan Khas",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "dr.coffe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Cozy",
+      "Modern",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#6EE7B7",
+    "c2": "#047857",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Owl Ways Coffee",
+    "area": "Lima Puluh",
+    "rating": 4.5,
+    "price": "Rp18k–38k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "WFC Friendly"
+    ],
+    "emoji": "🦉",
+    "c1": "#C4B5FD",
+    "c2": "#5B21B6",
+    "open": 9,
+    "close": 23,
+    "menu": "Kopi, Manual Brew, Pastry",
+    "kelurahan": "Sekip"
+  },
+  {
+    "name": "Boco Kopi",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Budget Friendly",
+      "Nongkrong",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FBCFE8",
+    "c2": "#9D174D",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Point Coffee",
+    "area": "Bukit Raya",
+    "rating": 4.1,
+    "price": "Rp18k–25k",
+    "vibes": [
+      "Modern",
+      "Budget Friendly",
+      "WFC Friendly",
+      "Late Night",
+      "24 Jam"
+    ],
+    "emoji": "📍",
+    "c1": "#FCD34D",
+    "c2": "#B45309",
+    "open": 0,
+    "close": 24,
+    "menu": "Hot Latte, Kopi Pandan, aneka kopi & non-kopi",
+    "kelurahan": "Simpang Tiga"
+  },
+  {
+    "name": "Trove Coffee",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp18k–35k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Nongkrong",
+      "Late Night",
+      "24 Jam"
+    ],
+    "emoji": "🪙",
+    "c1": "#A5B4FC",
+    "c2": "#4F46E5",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Non-Kopi, snack (IG @trovecoffee.id)",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "Warkop Agam Pakwa",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp12k–45k",
+    "vibes": [
+      "Warkop",
+      "Budget Friendly",
+      "Nongkrong",
+      "Late Night",
+      "24 Jam"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#A16207",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Mie Instan, Sarapan, Makanan Berat (free wifi & colokan)",
+    "kelurahan": "Kota Baru"
+  },
+  {
+    "name": "Warkop Agus",
+    "area": "Tampan",
+    "rating": 4.8,
+    "price": "Rp8k–25k",
+    "vibes": [
+      "Warkop",
+      "Budget Friendly",
+      "Late Night",
+      "24 Jam"
+    ],
+    "emoji": "☕",
+    "c1": "#FCD34D",
+    "c2": "#D97706",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Mie Instan, Camilan (cash only)",
+    "kelurahan": "Tuah Karya"
+  },
+  {
+    "name": "Pade Kuphi Durian",
+    "area": "Senapelan",
+    "rating": 4.5,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "Nongkrong",
+      "Late Night",
+      "Community",
+      "24 Jam"
+    ],
+    "emoji": "🫓",
+    "c1": "#FDBA74",
+    "c2": "#C2410C",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Makanan, TVRI Creative Hub",
+    "kelurahan": "Jl. Durian"
+  },
+  {
+    "name": "Leton Coffee Chapter 3",
+    "area": "Bukit Raya",
+    "rating": 4.5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Budget Friendly",
+      "Late Night",
+      "24 Jam"
+    ],
+    "emoji": "🎯",
+    "c1": "#6EE7B7",
+    "c2": "#047857",
+    "open": 0,
+    "close": 24,
+    "menu": "Kopi, Matcha, Tea, free WiFi, AC",
+    "kelurahan": "Simpang Tiga"
+  },
+  {
+    "name": "Kopi Kopan",
+    "area": "Sail",
+    "rating": 4.5,
+    "price": "Rp10k–30k",
+    "vibes": [
+      "Traditional",
+      "Pesisir Riau",
+      "Cozy",
+      "Family"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#B45309",
+    "open": 8,
+    "close": 23,
+    "menu": "Bubur Kopan, Lempeng Sagu, Mie Kuah Udang, Kopi Kopan",
+    "kelurahan": "Sail"
+  },
+  {
+    "name": "Taman Labuai Citywalk",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp10k–30k",
+    "vibes": [
+      "Outdoor",
+      "Live Music",
+      "City Walk",
+      "Family"
+    ],
+    "emoji": "🎶",
+    "c1": "#86EFAC",
+    "c2": "#22C55E",
+    "open": 10,
+    "close": 23,
+    "menu": "Aneka kuliner tenant, Live Music tiap malam",
+    "kelurahan": "Pekanbaru Kota"
+  },
+  {
+    "name": "Dhapu Coffee & Space",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Live Music",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "🎵",
+    "c1": "#A5B4FC",
+    "c2": "#4F46E5",
+    "open": 9,
+    "close": 24,
+    "menu": "Kopi, Non-Kopi, Makanan, Live Music",
+    "kelurahan": "Sudirman"
+  },
+  {
+    "name": "KEDAI KOPI KITA (KTIGA)",
+    "area": "Lima Puluh",
+    "rating": 5,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Live Music",
+      "Brunch",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#D97706",
+    "open": 7,
+    "close": 24,
+    "menu": "Kopi, Brunch, Makanan, Live Music Minggu malam",
+    "kelurahan": "Sekip"
+  },
+  {
+    "name": "Bandrek House 46",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp10k–30k",
+    "vibes": [
+      "Live Music",
+      "Traditional",
+      "Family"
+    ],
+    "emoji": "🍵",
+    "c1": "#FCD34D",
+    "c2": "#A16207",
+    "open": 9,
+    "close": 24,
+    "menu": "Bandrek Hangat, Kopi, Makanan, Live Music",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "De Meetra Coffee",
+    "area": "Tampan",
+    "rating": 5,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Hidden Gem",
+      "Cozy",
+      "Minimalist"
+    ],
+    "emoji": "☕",
+    "c1": "#6EE7B7",
+    "c2": "#047857",
+    "open": 8,
+    "close": 22,
+    "menu": "De Fresco (Americano fruity), Kopi Creamy",
+    "kelurahan": "Tampan"
+  },
+  {
+    "name": "Liddera.Coffee",
+    "area": "Payung Sekaki",
+    "rating": 4.4,
+    "price": "Rp10k–22k",
+    "vibes": [
+      "Budget Friendly",
+      "Cozy",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FBCFE8",
+    "c2": "#BE185D",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi Susu Gula Aren, Es Kopi Liddera",
+    "kelurahan": "Simpang Empat"
+  },
+  {
+    "name": "UMRI Coffee",
+    "area": "Rumbai",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Sunset View",
+      "Outdoor",
+      "Campus"
+    ],
+    "emoji": "🌅",
+    "c1": "#FDBA74",
+    "c2": "#EA580C",
+    "open": 10,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Snack, Sunset View",
+    "kelurahan": "Rumbai"
+  },
+  {
+    "name": "Willton Cafe & Resto",
+    "area": "Tampan",
+    "rating": 4.5,
+    "price": "Rp25k–60k",
+    "vibes": [
+      "Family",
+      "Cozy",
+      "Aesthetic"
+    ],
+    "emoji": "🍽️",
+    "c1": "#A5B4FC",
+    "c2": "#4338CA",
+    "open": 10,
+    "close": 22,
+    "menu": "Western, Asian, Kopi, Dessert",
+    "kelurahan": "Soekarno-Hatta"
+  },
+  {
+    "name": "Soeka Rasa Kopitiam",
+    "area": "Marpoyan Damai",
+    "rating": 4.5,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Family",
+      "Budget Friendly",
+      "Aesthetic"
+    ],
+    "emoji": "☕",
+    "c1": "#86EFAC",
+    "c2": "#15803D",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Makanan, Snack",
+    "kelurahan": "Marpoyan Damai"
+  },
+  {
+    "name": "FIM Cafe",
+    "area": "Tampan",
+    "rating": 4.4,
+    "price": "Rp18k–35k",
+    "vibes": [
+      "Aesthetic",
+      "OOTD Spot",
+      "WFC Friendly"
+    ],
+    "emoji": "💗",
+    "c1": "#FBCFE8",
+    "c2": "#EC4899",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Cake, Dessert (interior serba pink)",
+    "kelurahan": "SKA Mall"
+  },
+  {
+    "name": "Er two cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Aesthetic",
+      "Cozy",
+      "Instagramable"
+    ],
+    "emoji": "☕",
+    "c1": "#FCA5A5",
+    "c2": "#B91C1C",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Matcha, Cakes, Dessert",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Tanjak Coffee and Resto",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "Community",
+      "Nongkrong"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#A16207",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Makanan, Resto",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Zah Cafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–30k",
+    "vibes": [
+      "Cozy",
+      "Warm",
+      "Social"
+    ],
+    "emoji": "☕",
+    "c1": "#C4B5FD",
+    "c2": "#7C3AED",
+    "open": 9,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Kedai Kopi Savasana",
+    "area": "Lima Puluh",
+    "rating": 4.4,
+    "price": "Rp12k–30k",
+    "vibes": [
+      "Outdoor",
+      "Family",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#BEF264",
+    "c2": "#4D7C0F",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi, Makanan, Brunch",
+    "kelurahan": "Sekip"
+  },
+  {
+    "name": "Good Krema Koffie",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp18k–35k",
+    "vibes": [
+      "Brunch",
+      "Modern",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#FDE68A",
+    "c2": "#D97706",
+    "open": 8,
+    "close": 23,
+    "menu": "Kopi, Brunch, Dessert",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Forestre Coffee Lounge",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Cozy",
+      "WFC Friendly",
+      "Coffee Lover"
+    ],
+    "emoji": "🌲",
+    "c1": "#86EFAC",
+    "c2": "#22C55E",
+    "open": 6,
+    "close": 18,
+    "menu": "Kopi, Manual Brew, Pastry",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Mr.Brewok Cafe & Resto",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp18k–40k",
+    "vibes": [
+      "Cozy",
+      "Nongkrong",
+      "Food"
+    ],
+    "emoji": "☕",
+    "c1": "#FDBA74",
+    "c2": "#C2410C",
+    "open": 10,
+    "close": 22,
+    "menu": "Kopi, Makanan, Resto",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Kangen co coffee bar and kafe",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "Cozy",
+      "Nongkrong",
+      "Modern"
+    ],
+    "emoji": "☕",
+    "c1": "#A5B4FC",
+    "c2": "#6366F1",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi, Non-Kopi, Snack",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Kedai Kopi KimTeng",
+    "area": "Pekanbaru Kota",
+    "rating": 4.5,
+    "price": "Rp10k–25k",
+    "vibes": [
+      "Asian",
+      "Kopitiam",
+      "Family"
+    ],
+    "emoji": "🍜",
+    "c1": "#FCA5A5",
+    "c2": "#DC2626",
+    "open": 7,
+    "close": 22,
+    "menu": "Asian Cuisine, Kopi, Kopitiam",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Mit Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp15k–35k",
+    "vibes": [
+      "WFC Friendly",
+      "Meeting Room",
+      "Cozy"
+    ],
+    "emoji": "☕",
+    "c1": "#6EE7B7",
+    "c2": "#047857",
+    "open": 8,
+    "close": 22,
+    "menu": "Kopi, Asian Taste, Snack, Private Meeting Room",
+    "kelurahan": "Pekanbaru"
+  },
+  {
+    "name": "Whiz Prime Gamers Coffee",
+    "area": "Pekanbaru Kota",
+    "rating": 4.4,
+    "price": "Rp20k–40k",
+    "vibes": [
+      "Unique",
+      "Gamers",
+      "Modern"
+    ],
+    "emoji": "🎮",
+    "c1": "#C4B5FD",
+    "c2": "#5B21B6",
+    "open": 7,
+    "close": 22,
+    "menu": "Kopi Tema Gamers (Mobile Legends), Non-Kopi, Snack",
+    "kelurahan": "Sudirman"
+  }
+]
