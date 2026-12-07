@@ -169,6 +169,7 @@ const CAFES = [
   { id:163, name:"Kedai Kopi KimTeng", area:"Pekanbaru", rating:4.5, price:"Rp10k–25k", vibes:["Asian","Kopitiam","Family"], emoji:"🍜", c1:"#FCA5A5", c2:"#DC2626", open:7, close:22, menu:"Asian Cuisine, Kopi, Kopitiam" },
   { id:164, name:"Mit Coffee", area:"Pekanbaru", rating:4.4, price:"Rp15k–35k", vibes:["WFC Friendly","Meeting Room","Cozy"], emoji:"☕", c1:"#6EE7B7", c2:"#047857", open:8, close:22, menu:"Kopi, Asian Taste, Snack, Private Meeting Room" },
   { id:165, name:"Whiz Prime Gamers Coffee", area:"Sudirman", rating:4.4, price:"Rp20k–40k", vibes:["Unique","Gamers","Modern"], emoji:"🎮", c1:"#C4B5FD", c2:"#5B21B6", open:7, close:22, menu:"Kopi Tema Gamers (Mobile Legends), Non-Kopi, Snack" }
+  { id:166, name:"Symphony Coffee bar 2", area:"Marpoyan Damai", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makan" },
 ];
 
 const AREA_TO_KECAMATAN = {
