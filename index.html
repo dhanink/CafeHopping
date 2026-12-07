@@ -1,99 +1,97 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CafeHopping — Direktori Cafe Pekanbaru & Riau</title>
-    <meta
-      name="description"
-      content="Temukan cafe terbaik di Pekanbaru dan Riau. Filter berdasarkan kecamatan dan vibe: WFC, nongkrong, estetik, ramah dompet, dan lainnya."
-    />
-    <meta name="theme-color" content="#b5651d" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngopi Yok! — Cafe Hopping Pekanbaru</title>
+  <meta name="description" content="Kumpulan spot nongkrong paling aesthetic, WFH friendly, sampai yang ramah di kantong di Pekanbaru." />
+  
+  <!-- Google Fonts: Pakai font tebal & membulat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="CafeHopping — Direktori Cafe Pekanbaru & Riau"
-    />
-    <meta
-      property="og:description"
-      content="Cafe hopping anti-bingung buat anak Pekanbaru & Riau."
-    />
-    <meta property="og:url" content="https://dhanink.github.io/CafeHopping/" />
-
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container">
-        <a class="brand" href="#">☕ Cafe<span>Hopping</span></a>
-        <p class="tagline">
-          Cafe hopping anti-bingung buat anak Pekanbaru &amp; Riau.
-        </p>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">🟣 Ngopi Yok!</a>
+      <div class="header-actions">
+        <button class="btn-nav btn-yellow" id="btn-random">🎲 Random</button>
+        <button class="btn-nav btn-pink" id="btn-jelajahi">Jelajahi</button>
+        <button class="btn-nav btn-dark" aria-label="Toggle Dark Mode">🌙</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="container">
-      <section class="hero">
-        <h1>Temukan cafe yang pas buat <em>mood</em> kamu hari ini.</h1>
-        <p>
-          Mau WFC, nongkrong bareng, atau nyari spot estetik yang ramah dompet?
-          Semua ada di sini.
-        </p>
-      </section>
+  <main class="container">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="badge-location">📍 Pekanbaru & sekitarnya</div>
+      <h1>Cafe hopping?<br>
+        <span class="highlight-pink">Gas,</span> 
+        <span class="highlight-yellow">bro.</span> ☕
+      </h1>
+      <p class="hero-subtitle">
+        Kumpulan spot nongkrong paling <strong>aesthetic</strong>, <strong>WFH friendly</strong>, sampai yang <strong>ramah di kantong</strong> di Pekanbaru. Tinggal pilih, geser, langsung meluncur. 🚀
+      </p>
 
-      <section class="stats" aria-label="Statistik">
-        <div class="stat">
-          <span id="stat-cafe">0</span><small>Cafe terdaftar</small>
-        </div>
-        <div class="stat">
-          <span id="stat-kecamatan">0</span><small>Kecamatan</small>
-        </div>
-      </section>
+      <!-- SEARCH BAR -->
+      <div class="search-wrapper">
+        <input type="search" id="search" placeholder="Cari nama cafe, kecamatan, atau menu..." aria-label="Cari cafe" />
+        <button class="search-btn" aria-label="Cari">🔍</button>
+      </div>
 
-      <section class="filters">
-        <input
-          type="search"
-          id="search"
-          placeholder="Cari nama cafe, menu, atau alamat..."
-          aria-label="Cari cafe"
-        />
+      <!-- STATS -->
+      <div class="stats-row">
+        <div class="stat-pill"><span id="stat-cafe" class="text-pink">0</span> cafe terkurasi</div>
+        <div class="stat-pill"><span id="stat-kecamatan" class="text-pink">0</span> kecamatan</div>
+        <div class="stat-pill"><span class="text-pink">100%</span> anak senja approved</div>
+      </div>
+    </section>
+
+    <!-- FILTER SECTION -->
+    <section class="filter-box">
+      <div class="filter-header">
+        <span>Filter cafe</span>
+      </div>
+      <div class="filters">
         <select id="filter-kecamatan" aria-label="Filter kecamatan">
           <option value="">Semua kecamatan</option>
         </select>
         <select id="filter-vibe" aria-label="Filter vibe">
           <option value="">Semua vibe</option>
         </select>
-        <button type="button" id="reset-filter" class="btn-ghost">Reset</button>
-      </section>
-
-      <section id="cafe-grid" class="grid" aria-live="polite"></section>
-      <p id="empty-state" class="empty" hidden>
-        😕 Belum ada cafe yang cocok. Coba ubah filter atau kata kunci.
-      </p>
-    </main>
-
-    <footer class="site-footer">
-      <div class="container">
-        <p>Dibuat dengan ☕ untuk para pencari sudut tenang.</p>
-        <p class="muted">
-          Punya rekomendasi cafe? Buka pull request di GitHub.
-        </p>
+        <button type="button" id="reset-filter" class="btn-reset">Reset</button>
       </div>
-    </footer>
+    </section>
 
-    <dialog id="cafe-modal" class="modal">
-      <article>
-        <header class="modal__header">
-          <h2 id="modal-title">Detail Cafe</h2>
-          <button class="modal__close" aria-label="Tutup">✕</button>
-        </header>
-        <div id="modal-body" class="modal__body"></div>
-      </article>
-    </dialog>
+    <!-- GRID CARDS -->
+    <section id="cafe-grid" class="grid" aria-live="polite"></section>
+    <p id="empty-state" class="empty" hidden>😕 Belum ada cafe yang cocok. Coba ubah filter atau kata kunci.</p>
+  </main>
 
-    <script src="data/cafes.js" defer></script>
-    <script src="js/app.js" defer></script>
-  </body>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Dibuat dengan ☕ untuk para pencari sudut tenang.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <dialog id="cafe-modal" class="modal">
+    <article>
+      <header class="modal__header">
+        <h2 id="modal-title">Detail Cafe</h2>
+        <button class="modal__close" aria-label="Tutup">✕</button>
+      </header>
+      <div id="modal-body" class="modal__body"></div>
+    </article>
+  </dialog>
+
+  <script src="data/cafes.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
 </html>
