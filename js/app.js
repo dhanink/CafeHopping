@@ -1,654 +1,443 @@
 // File ini ngambil data dari data/cafes.js yang di-load duluan di index.html
 
-function syncNavHeight() {
-  const nav = document.getElementById("navbar");
-  if (!nav) return;
-  document.documentElement.style.setProperty(
-    "--nav-h",
-    nav.offsetHeight + "px"
-  );
+function syncNavHeight(){
+  const nav = document.getElementById('navbar');
+  if(!nav) return;
+  document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
 }
-window.addEventListener("load", syncNavHeight);
-window.addEventListener("resize", syncNavHeight);
+window.addEventListener('load', syncNavHeight);
+window.addEventListener('resize', syncNavHeight);
 syncNavHeight();
 
-function scrollToCafes() {
-  const grid = document.getElementById("cafes");
-  if (!grid) return;
-  const navH = document.getElementById("navbar").offsetHeight;
+function scrollToCafes(){
+  const grid = document.getElementById('cafes');
+  if(!grid) return;
+  const navH = document.getElementById('navbar').offsetHeight;
   const top = grid.getBoundingClientRect().top + window.pageYOffset - navH - 22;
-  window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+  window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
 }
 
-(function initTheme() {
+(function initTheme(){
   let saved = null;
-  try {
-    saved = localStorage.getItem("ngopiyok_theme");
-  } catch (e) {}
-  if (saved) {
-    document.documentElement.dataset.theme = saved;
-  } else if (
-    window.matchMedia &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-  ) {
-    document.documentElement.dataset.theme = "dark";
-  } else {
-    document.documentElement.dataset.theme = "light";
-  }
+  try{ saved = localStorage.getItem('ngopiyok_theme'); }catch(e){}
+  if(saved){ document.documentElement.dataset.theme = saved; }
+  else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ document.documentElement.dataset.theme = 'dark'; }
+  else { document.documentElement.dataset.theme = 'light'; }
   updateKnob();
 })();
-function updateKnob() {
-  const isDark = document.documentElement.dataset.theme === "dark";
-  const icon = document.getElementById("knobIcon");
-  if (icon) icon.textContent = isDark ? "🌙" : "☀️";
+function updateKnob(){
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  const icon = document.getElementById('knobIcon');
+  if(icon) icon.textContent = isDark ? '🌙' : '☀️';
 }
-document.getElementById("themeToggle").addEventListener("click", () => {
+document.getElementById('themeToggle').addEventListener('click', ()=>{
   const cur = document.documentElement.dataset.theme;
-  const next = cur === "dark" ? "light" : "dark";
+  const next = cur === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
-  try {
-    localStorage.setItem("ngopiyok_theme", next);
-  } catch (e) {}
-  updateKnob();
-  syncNavHeight();
-  toast(next === "dark" ? "Mode gelap aktif 🌙" : "Mode terang aktif ☀️");
+  try{ localStorage.setItem('ngopiyok_theme', next); }catch(e){}
+  updateKnob(); syncNavHeight();
+  toast(next === 'dark' ? 'Mode gelap aktif 🌙' : 'Mode terang aktif ☀️');
 });
 
-function toggleFilter() {
-  const card = document.getElementById("filterCard");
-  const body = document.getElementById("filterBody");
-  const cta = document.getElementById("filterToggleCta");
-  const isOpen = !body.classList.contains("open");
-  body.classList.toggle("open", isOpen);
-  cta.classList.toggle("open", isOpen);
-  card.classList.toggle("is-open", isOpen);
-  try {
-    localStorage.setItem("ngopiyok_filter_open", isOpen ? "1" : "0");
-  } catch (e) {}
-  setTimeout(() => {
-    updateScrollIndicators();
-    refreshChipsNav();
-  }, 450);
+function toggleFilter(){
+  const card = document.getElementById('filterCard');
+  const body = document.getElementById('filterBody');
+  const cta  = document.getElementById('filterToggleCta');
+  const isOpen = !body.classList.contains('open');
+  body.classList.toggle('open', isOpen);
+  cta.classList.toggle('open', isOpen);
+  card.classList.toggle('is-open', isOpen);
+  try{ localStorage.setItem('ngopiyok_filter_open', isOpen ? '1' : '0'); }catch(e){}
+  setTimeout(()=>{ updateScrollIndicators(); refreshChipsNav(); }, 450);
 }
-document.getElementById("filterHead").addEventListener("click", toggleFilter);
+document.getElementById('filterHead').addEventListener('click', toggleFilter);
 
-function initFilterState() {
+function initFilterState(){
   let saved = null;
-  try {
-    saved = localStorage.getItem("ngopiyok_filter_open");
-  } catch (e) {}
+  try{ saved = localStorage.getItem('ngopiyok_filter_open'); }catch(e){}
   const isMobile = window.innerWidth < 700;
-  const shouldOpen = saved !== null ? saved === "1" : !isMobile;
-  if (shouldOpen) {
-    document.getElementById("filterBody").classList.add("open");
-    document.getElementById("filterToggleCta").classList.add("open");
-    document.getElementById("filterCard").classList.add("is-open");
+  const shouldOpen = saved !== null ? saved === '1' : !isMobile;
+  if(shouldOpen){
+    document.getElementById('filterBody').classList.add('open');
+    document.getElementById('filterToggleCta').classList.add('open');
+    document.getElementById('filterCard').classList.add('is-open');
   }
 }
 
-const dragState = {
-  active: false,
-  moved: false,
-  startX: 0,
-  startScroll: 0,
-  scroller: null,
-};
-function setupChipsScroll() {
-  ["areaChips", "vibeChips"].forEach((id) => {
+const dragState = { active:false, moved:false, startX:0, startScroll:0, scroller:null };
+function setupChipsScroll(){
+  ['areaChips','vibeChips'].forEach(id=>{
     const scroller = document.getElementById(id);
-    if (!scroller || scroller.dataset.wired === "1") return;
-    scroller.dataset.wired = "1";
-    scroller.addEventListener(
-      "wheel",
-      (e) => {
-        const max = scroller.scrollWidth - scroller.clientWidth;
-        if (max <= 0) return;
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) return;
-        const dir = e.deltaY;
-        const atLeft = scroller.scrollLeft <= 0 && dir < 0;
-        const atRight = scroller.scrollLeft >= max - 1 && dir > 0;
-        if (atLeft || atRight) return;
-        e.preventDefault();
-        scroller.scrollLeft += dir;
-      },
-      { passive: false }
-    );
-    scroller.addEventListener("mousedown", (e) => {
-      if (e.button !== 0) return;
-      dragState.active = true;
-      dragState.moved = false;
-      dragState.startX = e.pageX;
-      dragState.startScroll = scroller.scrollLeft;
+    if(!scroller || scroller.dataset.wired === '1') return;
+    scroller.dataset.wired = '1';
+    scroller.addEventListener('wheel', (e)=>{
+      const max = scroller.scrollWidth - scroller.clientWidth;
+      if(max <= 0) return;
+      if(Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) return;
+      const dir = e.deltaY;
+      const atLeft = scroller.scrollLeft <= 0 && dir < 0;
+      const atRight = scroller.scrollLeft >= max - 1 && dir > 0;
+      if(atLeft || atRight) return;
+      e.preventDefault();
+      scroller.scrollLeft += dir;
+    }, { passive:false });
+    scroller.addEventListener('mousedown', (e)=>{
+      if(e.button !== 0) return;
+      dragState.active = true; dragState.moved = false;
+      dragState.startX = e.pageX; dragState.startScroll = scroller.scrollLeft;
       dragState.scroller = scroller;
     });
-    window.addEventListener("mousemove", (e) => {
-      if (!dragState.active || dragState.scroller !== scroller) return;
+    window.addEventListener('mousemove', (e)=>{
+      if(!dragState.active || dragState.scroller !== scroller) return;
       const dx = e.pageX - dragState.startX;
-      if (!dragState.moved && Math.abs(dx) > 5) {
+      if(!dragState.moved && Math.abs(dx) > 5){
         dragState.moved = true;
-        scroller.classList.add("dragging");
+        scroller.classList.add('dragging');
       }
-      if (dragState.moved) {
-        scroller.scrollLeft = dragState.startScroll - dx;
-      }
+      if(dragState.moved){ scroller.scrollLeft = dragState.startScroll - dx; }
     });
-    window.addEventListener("mouseup", () => {
-      if (!dragState.active || dragState.scroller !== scroller) return;
-      dragState.active = false;
-      dragState.scroller = null;
-      scroller.classList.remove("dragging");
-      setTimeout(() => {
-        dragState.moved = false;
-      }, 30);
+    window.addEventListener('mouseup', ()=>{
+      if(!dragState.active || dragState.scroller !== scroller) return;
+      dragState.active = false; dragState.scroller = null;
+      scroller.classList.remove('dragging');
+      setTimeout(()=>{ dragState.moved = false; }, 30);
     });
-    scroller.addEventListener(
-      "click",
-      (e) => {
-        if (dragState.moved) {
-          e.stopPropagation();
-          e.preventDefault();
-          dragState.moved = false;
-        }
-      },
-      true
-    );
-    scroller.addEventListener("scroll", () => {
-      updateScrollIndicators();
-      refreshChipsNav();
-    });
+    scroller.addEventListener('click', (e)=>{
+      if(dragState.moved){ e.stopPropagation(); e.preventDefault(); dragState.moved = false; }
+    }, true);
+    scroller.addEventListener('scroll', ()=>{ updateScrollIndicators(); refreshChipsNav(); });
   });
-  document.querySelectorAll(".chips-nav").forEach((btn) => {
-    if (btn.dataset.wired === "1") return;
-    btn.dataset.wired = "1";
-    btn.addEventListener("click", (e) => {
+  document.querySelectorAll('.chips-nav').forEach(btn=>{
+    if(btn.dataset.wired === '1') return;
+    btn.dataset.wired = '1';
+    btn.addEventListener('click', (e)=>{
       e.stopPropagation();
       const targetId = btn.dataset.scroll;
       const dir = parseInt(btn.dataset.dir, 10);
       const scroller = document.getElementById(targetId);
-      if (!scroller) return;
+      if(!scroller) return;
       const step = Math.max(200, scroller.clientWidth * 0.6);
-      scroller.scrollBy({ left: dir * step, behavior: "smooth" });
+      scroller.scrollBy({ left: dir * step, behavior: 'smooth' });
     });
   });
 }
-function refreshChipsNav() {
-  ["areaChips", "vibeChips"].forEach((id) => {
+function refreshChipsNav(){
+  ['areaChips','vibeChips'].forEach(id=>{
     const scroller = document.getElementById(id);
-    if (!scroller) return;
-    const wrap = scroller.closest(".chips-wrap");
-    if (!wrap) return;
-    const prev = wrap.querySelector(".chips-nav.prev");
-    const next = wrap.querySelector(".chips-nav.next");
-    if (!prev || !next) return;
+    if(!scroller) return;
+    const wrap = scroller.closest('.chips-wrap');
+    if(!wrap) return;
+    const prev = wrap.querySelector('.chips-nav.prev');
+    const next = wrap.querySelector('.chips-nav.next');
+    if(!prev || !next) return;
     const max = scroller.scrollWidth - scroller.clientWidth;
     prev.disabled = scroller.scrollLeft <= 2;
     next.disabled = max <= 2 || scroller.scrollLeft >= max - 2;
   });
 }
-function updateScrollIndicators() {
-  ["areaWrap", "vibeWrap"].forEach((id) => {
+function updateScrollIndicators(){
+  ['areaWrap','vibeWrap'].forEach(id=>{
     const wrap = document.getElementById(id);
-    if (!wrap) return;
-    const scroll = wrap.querySelector(".chips-scroll");
-    if (!scroll) return;
+    if(!wrap) return;
+    const scroll = wrap.querySelector('.chips-scroll');
+    if(!scroll) return;
     const isScrollable = scroll.scrollWidth > scroll.clientWidth + 5;
-    const atEnd =
-      scroll.scrollLeft + scroll.clientWidth >= scroll.scrollWidth - 5;
-    wrap.classList.toggle("scrollable", isScrollable && !atEnd);
+    const atEnd = scroll.scrollLeft + scroll.clientWidth >= scroll.scrollWidth - 5;
+    wrap.classList.toggle('scrollable', isScrollable && !atEnd);
   });
 }
-window.addEventListener("resize", () => {
-  setTimeout(() => {
-    updateScrollIndicators();
-    refreshChipsNav();
-  }, 100);
-});
+window.addEventListener('resize', ()=>{ setTimeout(()=>{ updateScrollIndicators(); refreshChipsNav(); }, 100); });
 
-const SIGNATURE_IDS = new Set([
-  9, 13, 18, 36, 44, 81, 103, 112, 116, 123, 144, 149,
-]);
+const SIGNATURE_IDS = new Set([9, 13, 18, 36, 44, 81, 103, 112, 116, 123, 144, 149]);
 const BUDGET_MAX_K = 30;
 
-function priceMaxK(p) {
-  const n = [...String(p).matchAll(/(\d+)\s*k/gi)].map((m) => +m[1]);
+function priceMaxK(p){
+  const n = [...String(p).matchAll(/(\d+)\s*k/gi)].map(m=>+m[1]);
   return n.length ? Math.max(...n) : Infinity;
 }
 
 const VIBE_FILTERS = [
-  {
-    key: "aesthetic",
-    label: "Aesthetic",
-    emoji: "✨",
-    test: (c) => c.vibes.includes("Aesthetic"),
-  },
-  {
-    key: "24jam",
-    label: "24 Jam",
-    emoji: "🌙",
-    test: (c) => c.open === 0 && c.close >= 24,
-  },
-  {
-    key: "signature",
-    label: "Signature",
-    emoji: "⭐",
-    test: (c) => SIGNATURE_IDS.has(c.id),
-  },
-  {
-    key: "wfh",
-    label: "WFH Friendly",
-    emoji: "💻",
-    test: (c) => c.vibes.includes("WFC Friendly"),
-  },
-  {
-    key: "kantong",
-    label: "Ramah di Kantong",
-    emoji: "💸",
-    test: (c) =>
-      c.vibes.includes("Budget Friendly") || priceMaxK(c.price) <= BUDGET_MAX_K,
-  },
+  { key:'aesthetic', label:'Aesthetic',        emoji:'✨', test:c=>c.vibes.includes('Aesthetic') },
+  { key:'24jam',     label:'24 Jam',           emoji:'🌙', test:c=>c.open === 0 && c.close >= 24 },
+  { key:'signature', label:'Signature',        emoji:'⭐', test:c=>SIGNATURE_IDS.has(c.id) },
+  { key:'wfh',       label:'WFH Friendly',     emoji:'💻', test:c=>c.vibes.includes('WFC Friendly') },
+  { key:'kantong',   label:'Ramah di Kantong', emoji:'💸', test:c=>c.vibes.includes('Budget Friendly') || priceMaxK(c.price) <= BUDGET_MAX_K },
 ];
-const VIBE_BY_KEY = Object.fromEntries(VIBE_FILTERS.map((f) => [f.key, f]));
-function vibeLabel(key) {
-  return VIBE_BY_KEY[key] ? VIBE_BY_KEY[key].label : "Semua";
-}
-function escapeHtml(s) {
-  return String(s).replace(
-    /[&<>"']/g,
-    (ch) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[
-        ch
-      ])
-  );
+const VIBE_BY_KEY = Object.fromEntries(VIBE_FILTERS.map(f=>[f.key, f]));
+function vibeLabel(key){ return VIBE_BY_KEY[key] ? VIBE_BY_KEY[key].label : 'Semua'; }
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
-let state = { area: "Semua", vibe: "Semua", q: "", favs: loadFavs() };
+let state = { area:"Semua", vibe:"Semua", q:"", favs: loadFavs() };
 
-function loadFavs() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem("ngopiyok_favs") || "[]"));
-  } catch (e) {
-    return new Set();
-  }
-}
-function saveFavs() {
-  try {
-    localStorage.setItem("ngopiyok_favs", JSON.stringify([...state.favs]));
-  } catch (e) {}
-}
+function loadFavs(){ try{ return new Set(JSON.parse(localStorage.getItem('ngopiyok_favs')||"[]")); }catch(e){ return new Set(); } }
+function saveFavs(){ try{ localStorage.setItem('ngopiyok_favs', JSON.stringify([...state.favs])); }catch(e){} }
 
-function buildChips() {
-  document.getElementById("areaChips").innerHTML = AREAS.map(
-    (a) =>
-      `<button class="chip ${
-        state.area === a ? "active" : ""
-      }" onclick="setArea('${a.replace(/'/g, "\\'")}')">${a}</button>`
-  ).join("");
-  document.getElementById("vibeChips").innerHTML = [
-    { key: "Semua", label: "Semua", emoji: "" },
-    ...VIBE_FILTERS,
-  ]
-    .map(
-      (v) =>
-        `<button class="chip ${
-          state.vibe === v.key ? "active" : ""
-        }" data-key="${v.key}" onclick="setVibe('${v.key}')">${
-          v.emoji ? v.emoji + " " : ""
-        }${v.label}</button>`
-    )
-    .join("");
+function buildChips(){
+  document.getElementById('areaChips').innerHTML = AREAS.map(a=>
+    `<button class="chip ${state.area===a?'active':''}" onclick="setArea('${a.replace(/'/g,"\\'")}')">${a}</button>`
+  ).join('');
+  document.getElementById('vibeChips').innerHTML = [{ key:'Semua', label:'Semua', emoji:'' }, ...VIBE_FILTERS].map(v=>
+    `<button class="chip ${state.vibe===v.key?'active':''}" data-key="${v.key}" onclick="setVibe('${v.key}')">${v.emoji ? v.emoji+' ' : ''}${v.label}</button>`
+  ).join('');
   setupChipsScroll();
-  requestAnimationFrame(() => {
-    updateScrollIndicators();
-    refreshChipsNav();
-  });
+  requestAnimationFrame(()=>{ updateScrollIndicators(); refreshChipsNav(); });
   updateFilterCount();
 }
-function setArea(a) {
-  state.area = a;
-  buildChips();
-  render();
-  scrollChipIntoView("areaChips", a);
-}
-function setVibe(v) {
-  state.vibe = v;
-  buildChips();
-  render();
-  scrollChipIntoView("vibeChips", v);
-}
-function scrollChipIntoView(containerId, label) {
+function setArea(a){ state.area = a; buildChips(); render(); scrollChipIntoView('areaChips', a); }
+function setVibe(v){ state.vibe = v; buildChips(); render(); scrollChipIntoView('vibeChips', v); }
+function scrollChipIntoView(containerId, label){
   const container = document.getElementById(containerId);
-  if (!container) return;
-  container.querySelectorAll(".chip").forEach((chip) => {
-    if (chip.dataset.key === label || chip.textContent === label) {
-      chip.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    }
+  if(!container) return;
+  container.querySelectorAll('.chip').forEach(chip=>{
+    if(chip.dataset.key === label || chip.textContent === label){ chip.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'}); }
   });
 }
 
-function updateFilterCount() {
+function updateFilterCount(){
   let count = 0;
-  if (state.area !== "Semua") count++;
-  if (state.vibe !== "Semua") count++;
-  const badge = document.getElementById("filterCount");
+  if(state.area !== 'Semua') count++;
+  if(state.vibe !== 'Semua') count++;
+  const badge = document.getElementById('filterCount');
   badge.textContent = count;
-  badge.classList.toggle("show", count > 0);
+  badge.classList.toggle('show', count > 0);
   updateFilterSub();
 }
-function updateFilterSub() {
-  const sub = document.getElementById("filterSub");
-  if (!sub) return;
+function updateFilterSub(){
+  const sub = document.getElementById('filterSub');
+  if(!sub) return;
   const parts = [];
-  parts.push(state.area !== "Semua" ? state.area : "Semua kecamatan");
-  parts.push(state.vibe !== "Semua" ? vibeLabel(state.vibe) : "Semua vibe");
-  sub.textContent = parts.join(" · ");
+  parts.push(state.area !== 'Semua' ? state.area : 'Semua kecamatan');
+  parts.push(state.vibe !== 'Semua' ? vibeLabel(state.vibe) : 'Semua vibe');
+  sub.textContent = parts.join(' · ');
 }
 
-function renderActiveFilters() {
-  const wrap = document.getElementById("activeFilters");
+function renderActiveFilters(){
+  const wrap = document.getElementById('activeFilters');
   const items = [];
-  if (state.area !== "Semua")
-    items.push({ label: "📍 " + escapeHtml(state.area), type: "area" });
-  if (state.vibe !== "Semua")
-    items.push({
-      label: "✨ " + escapeHtml(vibeLabel(state.vibe)),
-      type: "vibe",
-    });
-  if (state.q)
-    items.push({ label: '🔍 "' + escapeHtml(state.q) + '"', type: "q" });
+  if(state.area !== 'Semua') items.push({label:'📍 '+escapeHtml(state.area), type:'area'});
+  if(state.vibe !== 'Semua') items.push({label:'✨ '+escapeHtml(vibeLabel(state.vibe)), type:'vibe'});
+  if(state.q) items.push({label:'🔍 "'+escapeHtml(state.q)+'"', type:'q'});
 
-  if (items.length === 0) {
-    wrap.innerHTML = "";
-    wrap.classList.remove("has-items");
-    return;
-  }
-  wrap.classList.add("has-items");
-  wrap.innerHTML =
-    items
-      .map(
-        (it) =>
-          `<span class="active-pill">${it.label}<button onclick="clearFilter('${it.type}')" aria-label="Hapus filter">✕</button></span>`
-      )
-      .join("") +
-    (items.length > 1
-      ? `<button class="clear-all" onclick="clearAllFilters()">Reset semua</button>`
-      : "");
+  if(items.length === 0){ wrap.innerHTML = ''; wrap.classList.remove('has-items'); return; }
+  wrap.classList.add('has-items');
+  wrap.innerHTML = items.map(it =>
+    `<span class="active-pill">${it.label}<button onclick="clearFilter('${it.type}')" aria-label="Hapus filter">✕</button></span>`
+  ).join('') + (items.length > 1 ? `<button class="clear-all" onclick="clearAllFilters()">Reset semua</button>` : '');
 }
 
-function clearFilter(type) {
-  if (type === "area") state.area = "Semua";
-  if (type === "vibe") state.vibe = "Semua";
-  if (type === "q") {
-    state.q = "";
-    document.getElementById("search").value = "";
-  }
-  buildChips();
-  render();
+function clearFilter(type){
+  if(type === 'area') state.area = 'Semua';
+  if(type === 'vibe') state.vibe = 'Semua';
+  if(type === 'q'){ state.q = ''; document.getElementById('search').value = ''; }
+  buildChips(); render();
 }
-function clearAllFilters() {
-  state.area = "Semua";
-  state.vibe = "Semua";
-  state.q = "";
-  document.getElementById("search").value = "";
-  buildChips();
-  render();
+function clearAllFilters(){
+  state.area = 'Semua'; state.vibe = 'Semua'; state.q = '';
+  document.getElementById('search').value = '';
+  buildChips(); render();
   toast("Filter direset 🧹");
 }
 
-function getMapUrl(cafe) {
-  if (cafe.lat && cafe.lng) {
+function getMapUrl(cafe){
+  if(cafe.lat && cafe.lng){
     return `https://www.google.com/maps/search/?api=1&query=${cafe.lat},${cafe.lng}`;
   }
-  const kel = (cafe.kelurahan || "").trim();
-  const area = (cafe.area || "").trim();
+  const kel = (cafe.kelurahan || '').trim();
+  const area = (cafe.area || '').trim();
   const loc = kel || area;
   const query = `${cafe.name} ${loc} Pekanbaru`;
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    query
-  )}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-function currentHourWIB() {
-  try {
-    const h = new Intl.DateTimeFormat("en-GB", {
-      hour: "numeric",
-      hourCycle: "h23",
-      timeZone: "Asia/Jakarta",
-    }).format(new Date());
+function currentHourWIB(){
+  try{
+    const h = new Intl.DateTimeFormat('en-GB', { hour:'numeric', hourCycle:'h23', timeZone:'Asia/Jakarta' }).format(new Date());
     return parseInt(h, 10) % 24;
-  } catch (e) {
-    return new Date().getHours();
-  }
+  }catch(e){ return new Date().getHours(); }
 }
-function isOpen(cafe) {
+function isOpen(cafe){
   const h = currentHourWIB();
-  if (cafe.open === 0 && cafe.close >= 24) return true;
-  if (cafe.close > cafe.open) return h >= cafe.open && h < cafe.close;
+  if(cafe.open === 0 && cafe.close >= 24) return true;
+  if(cafe.close > cafe.open) return h >= cafe.open && h < cafe.close;
   return h >= cafe.open || h < cafe.close;
 }
-function formatHours(c) {
-  if (c.open === 0 && c.close >= 24) return "🕐 24 Jam";
+function formatHours(c){
+  if(c.open === 0 && c.close >= 24) return "🕐 24 Jam";
   return `🕐 ${pad(c.open)}.00–${pad(c.close % 24)}.00`;
 }
-function pad(n) {
-  return String(n).padStart(2, "0");
-}
+function pad(n){ return String(n).padStart(2,'0'); }
 
-function render() {
-  const grid = document.getElementById("cafes");
+function render(){
+  const grid = document.getElementById('cafes');
   const q = state.q.toLowerCase().trim();
-  const list = CAFES.filter((c) => {
+  const list = CAFES.filter(c=>{
     const okArea = state.area === "Semua" || c.area === state.area;
-    const okVibe =
-      state.vibe === "Semua" ||
-      (VIBE_BY_KEY[state.vibe] ? VIBE_BY_KEY[state.vibe].test(c) : true);
-    const okQ =
-      !q ||
-      c.name.toLowerCase().includes(q) ||
-      c.area.toLowerCase().includes(q) ||
-      (c.kelurahan && c.kelurahan.toLowerCase().includes(q)) ||
-      c.menu.toLowerCase().includes(q) ||
-      c.vibes.some((v) => v.toLowerCase().includes(q)) ||
-      VIBE_FILTERS.some((f) => f.label.toLowerCase().includes(q) && f.test(c));
+    const okVibe = state.vibe === "Semua" || (VIBE_BY_KEY[state.vibe] ? VIBE_BY_KEY[state.vibe].test(c) : true);
+    const okQ = !q || c.name.toLowerCase().includes(q)
+                     || c.area.toLowerCase().includes(q)
+                     || (c.kelurahan && c.kelurahan.toLowerCase().includes(q))
+                     || c.menu.toLowerCase().includes(q)
+                     || c.vibes.some(v=>v.toLowerCase().includes(q))
+                     || VIBE_FILTERS.some(f=>f.label.toLowerCase().includes(q) && f.test(c));
     return okArea && okVibe && okQ;
   });
 
-  document.getElementById("countCafe").textContent = CAFES.length;
-  document.getElementById("countArea").textContent = AREAS.length - 1;
+  document.getElementById('countCafe').textContent = CAFES.length;
+  document.getElementById('countArea').textContent = AREAS.length - 1;
   renderActiveFilters();
 
-  if (!list.length) {
+  if(!list.length){
     grid.innerHTML = `<div class="empty"><h3>Yah, kosong 😭</h3><p>Coba ubah filter atau kata kunci pencarianmu, bro.</p></div>`;
     return;
   }
 
-  grid.innerHTML = list
-    .map((c, i) => {
-      const open = isOpen(c);
-      const fav = state.favs.has(c.id);
-      return `
-      <article class="card" style="animation-delay:${
-        Math.min(i, 20) * 35
-      }ms" data-id="${c.id}" onclick="openModal(${c.id})">
-        <div class="card-top" style="background:linear-gradient(135deg,${
-          c.c1
-        },${c.c2})">
-          <span class="badge area">📍 ${c.area}</span>
-          <span class="badge rate">⭐ ${c.rating}</span>
-          <span class="emoji">${c.emoji}</span>
+  grid.innerHTML = list.map((c,i)=>{
+    const open = isOpen(c);
+    const fav = state.favs.has(c.id);
+    return `
+    <article class="card" style="animation-delay:${Math.min(i,20)*35}ms" data-id="${c.id}" onclick="openModal(${c.id})">
+      <div class="card-top" style="background:linear-gradient(135deg,${c.c1},${c.c2})">
+        <span class="badge area">📍 ${c.area}</span>
+        <span class="badge rate">⭐ ${c.rating}</span>
+        <span class="emoji">${c.emoji}</span>
+      </div>
+      <div class="card-body">
+        <h3>${c.name}</h3>
+        <div class="meta">
+          <span class="price">${c.price}</span>
+          <span>${formatHours(c)}</span>
         </div>
-        <div class="card-body">
-          <h3>${c.name}</h3>
-          <div class="meta">
-            <span class="price">${c.price}</span>
-            <span>${formatHours(c)}</span>
+        <div class="vibes">${c.vibes.map(v=>`<span class="vibe">${v}</span>`).join('')}</div>
+        <div class="card-foot">
+          <div class="open-status ${open?'open':'closed'}">
+            <span class="dotstatus"></span>${open?'Buka sekarang':'Tutup'}
           </div>
-          <div class="vibes">${c.vibes
-            .map((v) => `<span class="vibe">${v}</span>`)
-            .join("")}</div>
-          <div class="card-foot">
-            <div class="open-status ${open ? "open" : "closed"}">
-              <span class="dotstatus"></span>${open ? "Buka sekarang" : "Tutup"}
-            </div>
-            <div class="card-actions">
-              <a class="map-btn" href="${getMapUrl(
-                c
-              )}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Lihat di Peta" aria-label="Lihat ${
-        c.name
-      } di peta">🗺️</a>
-              <button class="fav ${fav ? "on" : ""}" onclick="toggleFav(event,${
-        c.id
-      })" title="Simpan ke favorit">${fav ? "❤️" : "🤍"}</button>
-            </div>
+          <div class="card-actions">
+            <a class="map-btn" href="${getMapUrl(c)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Lihat di Peta" aria-label="Lihat ${c.name} di peta">🗺️</a>
+            <button class="fav ${fav?'on':''}" onclick="toggleFav(event,${c.id})" title="Simpan ke favorit">${fav?'❤️':'🤍'}</button>
           </div>
         </div>
-      </article>`;
-    })
-    .join("");
+      </div>
+    </article>`;
+  }).join('');
 }
 
-function toggleFav(e, id) {
+function toggleFav(e, id){
   e.stopPropagation();
-  if (state.favs.has(id)) {
-    state.favs.delete(id);
-    toast("Dihapus dari favorit 🗑️");
-  } else {
-    state.favs.add(id);
-    toast("Disimpan ke favorit ❤️");
-  }
-  saveFavs();
-  render();
+  if(state.favs.has(id)){ state.favs.delete(id); toast("Dihapus dari favorit 🗑️"); }
+  else { state.favs.add(id); toast("Disimpan ke favorit ❤️"); }
+  saveFavs(); render();
 }
 
-function randomPick() {
-  const cards = [...document.querySelectorAll(".card")];
-  if (!cards.length) {
-    toast("Filter dulu dong 😅");
-    return;
-  }
-  const pick = cards[Math.floor(Math.random() * cards.length)];
-  pick.scrollIntoView({ behavior: "smooth", block: "center" });
-  pick.classList.remove("pulse");
+function randomPick(){
+  const cards = [...document.querySelectorAll('.card')];
+  if(!cards.length){ toast("Filter dulu dong 😅"); return; }
+  const pick = cards[Math.floor(Math.random()*cards.length)];
+  pick.scrollIntoView({behavior:'smooth', block:'center'});
+  pick.classList.remove('pulse');
   void pick.offsetWidth;
-  pick.classList.add("pulse");
+  pick.classList.add('pulse');
   toast("Spot pilihan hari ini! 🎲");
 }
 
 let toastTimer;
-function toast(msg) {
-  const t = document.getElementById("toast");
+function toast(msg){
+  const t = document.getElementById('toast');
   t.textContent = msg;
-  t.classList.add("show");
+  t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
 }
 
 let currentModalCafeId = null;
 
-function openModal(id) {
-  const cafe = CAFES.find((c) => c.id === id);
-  if (!cafe) return;
+function openModal(id){
+  const cafe = CAFES.find(c=>c.id === id);
+  if(!cafe) return;
   currentModalCafeId = id;
 
   const open = isOpen(cafe);
   const fav = state.favs.has(cafe.id);
 
-  document.getElementById(
-    "modalHero"
-  ).style.background = `linear-gradient(135deg,${cafe.c1},${cafe.c2})`;
-  document.getElementById("modalEmoji").textContent = cafe.emoji;
-  document.getElementById("modalTitle").textContent = cafe.name;
+  document.getElementById('modalHero').style.background = `linear-gradient(135deg,${cafe.c1},${cafe.c2})`;
+  document.getElementById('modalEmoji').textContent = cafe.emoji;
+  document.getElementById('modalTitle').textContent = cafe.name;
 
-  document.getElementById("modalMeta").innerHTML = `
-      <span class="pill">📍 ${cafe.area}</span>
-      <span class="pill rate">⭐ ${cafe.rating}</span>
-      <span class="pill price">${cafe.price}</span>
-      <span class="pill ${open ? "open" : "closed"}">${
-    open ? "● Buka" : "● Tutup"
-  }</span>
-    `;
+  document.getElementById('modalMeta').innerHTML = `
+    <span class="pill">📍 ${cafe.area}</span>
+    <span class="pill rate">⭐ ${cafe.rating}</span>
+    <span class="pill price">${cafe.price}</span>
+    <span class="pill ${open?'open':'closed'}">${open?'● Buka':'● Tutup'}</span>
+  `;
 
-  document.getElementById("modalVibes").innerHTML = cafe.vibes
-    .map((v) => `<span class="v">${v}</span>`)
-    .join("");
-  document.getElementById("modalHours").textContent = formatHours(cafe);
-  document.getElementById("modalPrice").textContent = cafe.price;
-  document.getElementById("modalMenu").textContent = cafe.menu;
+  document.getElementById('modalVibes').innerHTML = cafe.vibes.map(v=>`<span class="v">${v}</span>`).join('');
+  document.getElementById('modalHours').textContent = formatHours(cafe);
+  document.getElementById('modalPrice').textContent = cafe.price;
+  document.getElementById('modalMenu').textContent = cafe.menu;
 
   let locHtml = `Kecamatan ${cafe.area}`;
-  if (cafe.kelurahan && cafe.kelurahan !== cafe.area)
-    locHtml += `<small>Kelurahan/Jalan: ${cafe.kelurahan}</small>`;
-  if (cafe.lat && cafe.lng)
-    locHtml += `<small>Koordinat: ${cafe.lat}, ${cafe.lng}</small>`;
-  document.getElementById("modalLocation").innerHTML = locHtml;
+  if(cafe.kelurahan && cafe.kelurahan !== cafe.area) locHtml += `<small>Kelurahan/Jalan: ${cafe.kelurahan}</small>`;
+  if(cafe.lat && cafe.lng) locHtml += `<small>Koordinat: ${cafe.lat}, ${cafe.lng}</small>`;
+  document.getElementById('modalLocation').innerHTML = locHtml;
 
-  const mapBtn = document.getElementById("modalMapBtn");
+  const mapBtn = document.getElementById('modalMapBtn');
   mapBtn.href = getMapUrl(cafe);
 
-  const favBtn = document.getElementById("modalFavBtn");
-  favBtn.classList.toggle("on", fav);
-  favBtn.innerHTML = fav ? "❤️ Tersimpan" : "🤍 Favorit";
-  favBtn.onclick = (e) => {
+  const favBtn = document.getElementById('modalFavBtn');
+  favBtn.classList.toggle('on', fav);
+  favBtn.innerHTML = fav ? '❤️ Tersimpan' : '🤍 Favorit';
+  favBtn.onclick = (e)=>{
     e.stopPropagation();
     toggleFav(e, cafe.id);
     const nowFav = state.favs.has(cafe.id);
-    favBtn.classList.toggle("on", nowFav);
-    favBtn.innerHTML = nowFav ? "❤️ Tersimpan" : "🤍 Favorit";
+    favBtn.classList.toggle('on', nowFav);
+    favBtn.innerHTML = nowFav ? '❤️ Tersimpan' : '🤍 Favorit';
   };
 
-  const backdrop = document.getElementById("modalBackdrop");
-  backdrop.classList.add("open");
-  backdrop.setAttribute("aria-hidden", "false");
-  document.body.classList.add("modal-open");
-  setTimeout(() => {
-    backdrop.querySelector(".modal").scrollTop = 0;
-  }, 50);
+  const backdrop = document.getElementById('modalBackdrop');
+  backdrop.classList.add('open');
+  backdrop.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('modal-open');
+  setTimeout(()=>{ backdrop.querySelector('.modal').scrollTop = 0; }, 50);
 }
 
-function closeModal() {
-  const backdrop = document.getElementById("modalBackdrop");
-  backdrop.classList.remove("open");
-  backdrop.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("modal-open");
+function closeModal(){
+  const backdrop = document.getElementById('modalBackdrop');
+  backdrop.classList.remove('open');
+  backdrop.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('modal-open');
   currentModalCafeId = null;
 }
 
-document.getElementById("modalBackdrop").addEventListener("click", (e) => {
-  if (e.target.id === "modalBackdrop") closeModal();
+document.getElementById('modalBackdrop').addEventListener('click', (e)=>{
+  if(e.target.id === 'modalBackdrop') closeModal();
 });
-document.addEventListener("keydown", (e) => {
-  if (
-    e.key === "Escape" &&
-    document.getElementById("modalBackdrop").classList.contains("open")
-  ) {
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape' && document.getElementById('modalBackdrop').classList.contains('open')){
     closeModal();
   }
 });
 
-const searchInput = document.getElementById("search");
-const searchBtn = document.getElementById("searchBtn");
+const searchInput = document.getElementById('search');
+const searchBtn = document.getElementById('searchBtn');
 
-searchInput.addEventListener("input", (e) => {
+searchInput.addEventListener('input', e=>{
   state.q = e.target.value;
   render();
 });
 
-function doSearchAndScroll() {
+function doSearchAndScroll(){
   state.q = searchInput.value;
   render();
   scrollToCafes();
   searchInput.blur();
 }
 
-searchBtn.addEventListener("click", doSearchAndScroll);
-searchInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    doSearchAndScroll();
-  }
+searchBtn.addEventListener('click', doSearchAndScroll);
+searchInput.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter'){ e.preventDefault(); doSearchAndScroll(); }
 });
 
 initFilterState();
