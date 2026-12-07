@@ -623,20 +623,20 @@ header.hero {
   cursor: not-allowed;
 }
 .chips-nav.prev {
-  left: -4px;
+  left: 0px;
 }
 .chips-nav.next {
-  right: -4px;
+  right: 0px;
 }
 @media (hover: hover) and (pointer: fine) {
   .chips-nav {
     display: flex;
   }
   .chips-wrap {
-    padding: 0 38px;
+    padding: 0 42px;
   }
   .chips-wrap::after {
-    right: 38px;
+    right: 42px;
   }
 }
 .chip {
