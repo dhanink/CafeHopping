@@ -147,6 +147,24 @@ document.addEventListener("DOMContentLoaded", () => {
     search.value = "";
     kecSelect.value = "";
     vibeSelect.value = "";
+
+      // --- FITUR TOMBOL RANDOM & JELAJAHI ---
+  const btnRandom = document.getElementById('btn-random');
+  const btnJelajahi = document.getElementById('btn-jelajahi');
+
+  if (btnRandom) {
+    btnRandom.addEventListener('click', () => {
+      if (cafes.length === 0) return;
+      const randomIndex = Math.floor(Math.random() * cafes.length);
+      openModal(cafes[randomIndex]);
+    });
+  }
+
+  if (btnJelajahi) {
+    btnJelajahi.addEventListener('click', () => {
+      document.getElementById('cafe-grid').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
     render();
   });
 
