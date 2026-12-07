@@ -1,72 +1,99 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CafeHopping — Direktori Cafe Pekanbaru & Riau</title>
-  <meta name="description" content="Temukan cafe terbaik di Pekanbaru dan Riau. Filter berdasarkan kecamatan dan vibe: WFC, nongkrong, estetik, ramah dompet, dan lainnya." />
-  <meta name="theme-color" content="#b5651d" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CafeHopping — Direktori Cafe Pekanbaru & Riau</title>
+    <meta
+      name="description"
+      content="Temukan cafe terbaik di Pekanbaru dan Riau. Filter berdasarkan kecamatan dan vibe: WFC, nongkrong, estetik, ramah dompet, dan lainnya."
+    />
+    <meta name="theme-color" content="#b5651d" />
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="CafeHopping — Direktori Cafe Pekanbaru & Riau" />
-  <meta property="og:description" content="Cafe hopping anti-bingung buat anak Pekanbaru & Riau." />
-  <meta property="og:url" content="https://dhanink.github.io/CafeHopping/" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="CafeHopping — Direktori Cafe Pekanbaru & Riau"
+    />
+    <meta
+      property="og:description"
+      content="Cafe hopping anti-bingung buat anak Pekanbaru & Riau."
+    />
+    <meta property="og:url" content="https://dhanink.github.io/CafeHopping/" />
 
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="#">☕ Cafe<span>Hopping</span></a>
-      <p class="tagline">Cafe hopping anti-bingung buat anak Pekanbaru &amp; Riau.</p>
-    </div>
-  </header>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="#">☕ Cafe<span>Hopping</span></a>
+        <p class="tagline">
+          Cafe hopping anti-bingung buat anak Pekanbaru &amp; Riau.
+        </p>
+      </div>
+    </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Temukan cafe yang pas buat <em>mood</em> kamu hari ini.</h1>
-      <p>Mau WFC, nongkrong bareng, atau nyari spot estetik yang ramah dompet? Semua ada di sini.</p>
-    </section>
+    <main class="container">
+      <section class="hero">
+        <h1>Temukan cafe yang pas buat <em>mood</em> kamu hari ini.</h1>
+        <p>
+          Mau WFC, nongkrong bareng, atau nyari spot estetik yang ramah dompet?
+          Semua ada di sini.
+        </p>
+      </section>
 
-    <section class="stats" aria-label="Statistik">
-      <div class="stat"><span id="stat-cafe">0</span><small>Cafe terdaftar</small></div>
-      <div class="stat"><span id="stat-kecamatan">0</span><small>Kecamatan</small></div>
-    </section>
+      <section class="stats" aria-label="Statistik">
+        <div class="stat">
+          <span id="stat-cafe">0</span><small>Cafe terdaftar</small>
+        </div>
+        <div class="stat">
+          <span id="stat-kecamatan">0</span><small>Kecamatan</small>
+        </div>
+      </section>
 
-    <section class="filters">
-      <input type="search" id="search" placeholder="Cari nama cafe, menu, atau alamat..." aria-label="Cari cafe" />
-      <select id="filter-kecamatan" aria-label="Filter kecamatan">
-        <option value="">Semua kecamatan</option>
-      </select>
-      <select id="filter-vibe" aria-label="Filter vibe">
-        <option value="">Semua vibe</option>
-      </select>
-      <button type="button" id="reset-filter" class="btn-ghost">Reset</button>
-    </section>
+      <section class="filters">
+        <input
+          type="search"
+          id="search"
+          placeholder="Cari nama cafe, menu, atau alamat..."
+          aria-label="Cari cafe"
+        />
+        <select id="filter-kecamatan" aria-label="Filter kecamatan">
+          <option value="">Semua kecamatan</option>
+        </select>
+        <select id="filter-vibe" aria-label="Filter vibe">
+          <option value="">Semua vibe</option>
+        </select>
+        <button type="button" id="reset-filter" class="btn-ghost">Reset</button>
+      </section>
 
-    <section id="cafe-grid" class="grid" aria-live="polite"></section>
-    <p id="empty-state" class="empty" hidden>😕 Belum ada cafe yang cocok. Coba ubah filter atau kata kunci.</p>
-  </main>
+      <section id="cafe-grid" class="grid" aria-live="polite"></section>
+      <p id="empty-state" class="empty" hidden>
+        😕 Belum ada cafe yang cocok. Coba ubah filter atau kata kunci.
+      </p>
+    </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>Dibuat dengan ☕ untuk para pencari sudut tenang.</p>
-      <p class="muted">Punya rekomendasi cafe? Buka pull request di GitHub.</p>
-    </div>
-  </footer>
+    <footer class="site-footer">
+      <div class="container">
+        <p>Dibuat dengan ☕ untuk para pencari sudut tenang.</p>
+        <p class="muted">
+          Punya rekomendasi cafe? Buka pull request di GitHub.
+        </p>
+      </div>
+    </footer>
 
-  <dialog id="cafe-modal" class="modal">
-    <article>
-      <header class="modal__header">
-        <h2 id="modal-title">Detail Cafe</h2>
-        <button class="modal__close" aria-label="Tutup">✕</button>
-      </header>
-      <div id="modal-body" class="modal__body"></div>
-    </article>
-  </dialog>
+    <dialog id="cafe-modal" class="modal">
+      <article>
+        <header class="modal__header">
+          <h2 id="modal-title">Detail Cafe</h2>
+          <button class="modal__close" aria-label="Tutup">✕</button>
+        </header>
+        <div id="modal-body" class="modal__body"></div>
+      </article>
+    </dialog>
 
-  <script src="data/cafes.js" defer></script>
-  <script src="js/app.js" defer></script>
-</body>
+    <script src="data/cafes.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
 </html>
