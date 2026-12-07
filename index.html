@@ -6,10 +6,9 @@
   <title>Ngopi Yok! — Cafe Hopping Pekanbaru</title>
   <meta name="description" content="Kumpulan spot nongkrong paling aesthetic, WFH friendly, sampai yang ramah di kantong di Pekanbaru." />
   
-  <!-- Google Fonts: Pakai font tebal & membulat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -18,11 +17,15 @@
   <!-- HEADER -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#">🟣 Ngopi Yok!</a>
+      <a class="brand" href="#">
+        <span class="brand-dot"></span> Ngopi Yok!
+      </a>
       <div class="header-actions">
         <button class="btn-nav btn-yellow" id="btn-random">🎲 Random</button>
         <button class="btn-nav btn-pink" id="btn-jelajahi">Jelajahi</button>
-        <button class="btn-nav btn-dark" aria-label="Toggle Dark Mode">🌙</button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Mode">
+          <div class="toggle-knob"></div>
+        </button>
       </div>
     </div>
   </header>
