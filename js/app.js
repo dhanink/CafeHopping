@@ -148,7 +148,7 @@ function updateScrollIndicators(){
 }
 window.addEventListener('resize', ()=>{ setTimeout(()=>{ updateScrollIndicators(); refreshChipsNav(); }, 100); });
 
-const SIGNATURE_IDS = new Set([9, 13, 18, 44, 81, 112, 116, 123, 144, 149]);
+const SIGNATURE_IDS = new Set([9, 13, 18, 36, 44, 81, 103, 112, 116, 123, 144, 149]);
 const BUDGET_MAX_K = 30;
 
 function priceMaxK(p){
