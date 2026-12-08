@@ -1,211 +1,88 @@
 #!/usr/bin/env node
 /**
  * CafeHopping — Validasi data/cafes.js
- *
- * Jalankan:
- *   node scripts/validate-cafes.js
- *
- * Exit code:
- *   0 = semua valid (mungkin ada warning, tapi tetap lolos)
- *   1 = ada error → commit/PR harus diperbaiki dulu
+ * Jalankan: node scripts/validate-cafes.js
+ * Exit code: 0 = lolos (boleh ada peringatan), 1 = ada error
  */
-
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
-const CAFES_FILE = path.join(__dirname, "..", "data", "cafes.js");
+const FILE = path.join(__dirname, "..", "data", "cafes.js");
 
-const KECAMATAN_ALLOWED = [
-  "Pekanbaru Kota",
-  "Sukajadi",
-  "Sail",
-  "Lima Puluh",
-  "Senapelan",
-  "Bukit Raya",
-  "Marpoyan Damai",
-  "Tampan",
-  "Payung Sekaki",
-  "Rumbai",
-  "Rumbai Pesisir",
-  "Tenayan Raya",
-  "Kulim",
-  "Binawidya",
+// 15 kecamatan (Perda Kota Pekanbaru No. 2/2020)
+const KECAMATAN = [
+  "Pekanbaru Kota", "Sukajadi", "Sail", "Lima Puluh", "Senapelan",
+  "Bukit Raya", "Marpoyan Damai", "Payung Sekaki", "Tenayan Raya", "Kulim",
+  "Binawidya", "Tuah Madani", "Rumbai", "Rumbai Barat", "Rumbai Timur",
 ];
 
-const VIBE_ALLOWED = [
-  "WFC",
-  "Nongkrong",
-  "Estetik",
-  "Outdoor",
-  "Ramah Dompet",
-  "Live Music",
-  "Tenang",
-];
-
-const REQUIRED_FIELDS = [
-  "nama",
-  "kecamatan",
-  "vibe",
-  "jam",
-  "harga",
-  "menu",
-  "alamat",
-];
-
-function isValidJam(jam) {
-  if (/^24\s*Jam$/i.test(jam.trim())) return true;
-  const m = jam.trim().match(/^(\d{2}):(\d{2})\s*-\s*(\d{2}):(\d{2})$/);
-  if (!m) return false;
-  const [h1, m1, h2, m2] = [
-    Number(m[1]),
-    Number(m[2]),
-    Number(m[3]),
-    Number(m[4]),
-  ];
-  return h1 <= 23 && h2 <= 23 && m1 <= 59 && m2 <= 59;
+const errors = [];
+const warnings = [];
+let cafes, mapping;
+try {
+  const box = {};
+  vm.createContext(box);
+  vm.runInContext(
+    fs.readFileSync(FILE, "utf8") + "\n;this.C = CAFES; this.M = AREA_TO_KECAMATAN;",
+    box
+  );
+  cafes = box.C;
+  mapping = box.M;
+} catch (err) {
+  console.error(`❌ Gagal memuat file: ${err.message}`);
+  process.exit(1);
 }
 
-function loadCafes(file) {
-  const code = fs.readFileSync(file, "utf8");
-  const sandbox = { window: {} };
-  vm.createContext(sandbox);
-  vm.runInContext(code, sandbox, { filename: "cafes.js" });
-  if (!Array.isArray(sandbox.window.CAFES)) {
-    throw new Error("window.CAFES bukan array — cek format file");
+const ids = new Set();
+const names = new Set();
+const text = (v) => typeof v === "string" && v.trim() !== "";
+
+cafes.forEach((c, i) => {
+  const label = `[id ${c.id ?? "?"}] ${c.name ?? `entri ke-${i + 1}`}`;
+  const err = (m) => errors.push(`${label}: ${m}`);
+
+  if (!Number.isInteger(c.id)) err("'id' harus angka bulat");
+  else if (ids.has(c.id)) err("'id' duplikat");
+  ids.add(c.id);
+
+  ["name", "area", "price", "emoji", "menu"].forEach((f) => {
+    if (!text(c[f])) err(`'${f}' kosong`);
+  });
+  if (text(c.name)) {
+    const key = c.name.trim().toLowerCase();
+    if (names.has(key)) err("nama duplikat");
+    names.add(key);
   }
-  return sandbox.window.CAFES;
-}
 
-function validate(cafes) {
-  const errors = [];
-  const warnings = [];
-  const seenNames = new Map();
+  if (!(c.rating >= 1 && c.rating <= 5)) err("'rating' harus 1–5");
 
-  cafes.forEach((cafe, i) => {
-    const label =
-      cafe && cafe.nama ? `[${i}] ${cafe.nama}` : `[${i}] (tanpa nama)`;
+  const p = /^Rp(\d+)k–(\d+)k$/.exec(c.price || "");
+  if (!p) err(`format 'price' salah: ${c.price}`);
+  else if (Number(p[1]) > Number(p[2])) err("harga minimum lebih besar dari maksimum");
 
-    if (typeof cafe !== "object" || cafe === null) {
-      errors.push(`${label}: entri bukan objek`);
-      return;
-    }
+  if (!(Number.isInteger(c.open) && Number.isInteger(c.close) &&
+        c.open >= 0 && c.open <= 23 && c.close >= 1 && c.close <= 24 && c.open !== c.close))
+    err(`jam tidak valid: ${c.open}–${c.close}`);
 
-    // Required fields
-    REQUIRED_FIELDS.forEach((field) => {
-      const val = cafe[field];
-      if (val === undefined || val === null || val === "") {
-        errors.push(`${label}: field '${field}' kosong atau tidak ada`);
-      }
-    });
+  if (!Array.isArray(c.vibes) || c.vibes.length === 0) err("'vibes' harus array berisi");
+  else if (c.vibes.includes("24 Jam") !== (c.open === 0 && c.close === 24))
+    err("tag '24 Jam' tidak cocok dengan jam buka");
 
-    // Nama
-    if (typeof cafe.nama === "string") {
-      if (cafe.nama.trim().length < 2) {
-        errors.push(`${label}: nama terlalu pendek (min 2 karakter)`);
-      }
-      const key = cafe.nama.trim().toLowerCase();
-      if (seenNames.has(key)) {
-        errors.push(
-          `${label}: nama duplikat dengan entri [${seenNames.get(key)}]`
-        );
-      } else {
-        seenNames.set(key, i);
-      }
-      if (/\(.+\)$/.test(cafe.nama)) {
-        warnings.push(
-          `${label}: nama berakhiran "(...)" — pastikan ini bukan disambiguasi duplikat`
-        );
-      }
-    }
-
-    // Kecamatan
-    if (cafe.kecamatan && !KECAMATAN_ALLOWED.includes(cafe.kecamatan)) {
-      errors.push(
-        `${label}: kecamatan '${
-          cafe.kecamatan
-        }' tidak dikenali. Pilihan: ${KECAMATAN_ALLOWED.join(", ")}`
-      );
-    }
-
-    // Vibe
-    if (cafe.vibe !== undefined) {
-      if (!Array.isArray(cafe.vibe)) {
-        errors.push(`${label}: 'vibe' harus berupa array`);
-      } else if (cafe.vibe.length === 0) {
-        errors.push(`${label}: 'vibe' tidak boleh array kosong`);
-      } else {
-        cafe.vibe.forEach((v) => {
-          if (!VIBE_ALLOWED.includes(v)) {
-            warnings.push(
-              `${label}: vibe '${v}' tidak dikenali (boleh, tapi tidak muncul di dropdown filter)`
-            );
-          }
-        });
-      }
-    }
-
-    // Jam
-    if (cafe.jam && !isValidJam(cafe.jam)) {
-      errors.push(
-        `${label}: format 'jam' tidak valid ('${cafe.jam}'). Gunakan "HH:MM - HH:MM" atau "24 Jam"`
-      );
-    }
-
-    // Harga (warning saja)
-    if (cafe.harga && !/^Rp/i.test(cafe.harga)) {
-      warnings.push(
-        `${label}: 'harga' sebaiknya diawali "Rp" (contoh: "Rp15.000 - Rp35.000")`
-      );
-    }
-
-    // Maps (opsional)
-    if (cafe.maps !== undefined) {
-      if (typeof cafe.maps !== "string" || !/^https?:\/\//.test(cafe.maps)) {
-        errors.push(`${label}: 'maps' harus URL http(s)`);
-      } else if (!/google\.com\/maps|maps\.app\.goo\.gl/.test(cafe.maps)) {
-        warnings.push(`${label}: 'maps' bukan link Google Maps`);
-      }
-    }
+  ["c1", "c2"].forEach((f) => {
+    if (!/^#[0-9a-f]{6}$/i.test(c[f] || "")) err(`'${f}' bukan warna hex`);
   });
 
-  return { errors, warnings };
-}
+  if (!(c.kelurahan in mapping)) err(`area '${c.kelurahan}' belum ada di AREA_TO_KECAMATAN`);
+  else if (c.area !== "Belum Dicek" && !KECAMATAN.includes(c.area))
+    err(`kecamatan tidak dikenal: ${c.area}`);
+});
 
-function main() {
-  console.log("🔍 Validasi data/cafes.js...\n");
+const unknown = cafes.filter((c) => c.area === "Belum Dicek").length;
+if (unknown) warnings.push(`${unknown} cafe kecamatannya masih "Belum Dicek"`);
 
-  let cafes;
-  try {
-    cafes = loadCafes(CAFES_FILE);
-  } catch (err) {
-    console.error(`❌ Gagal memuat file: ${err.message}`);
-    process.exit(1);
-  }
-
-  console.log(`📊 Total entri: ${cafes.length}`);
-  const uniqKec = new Set(cafes.map((c) => c.kecamatan).filter(Boolean));
-  console.log(
-    `📍 Kecamatan terpakai: ${uniqKec.size} dari ${KECAMATAN_ALLOWED.length}\n`
-  );
-
-  const { errors, warnings } = validate(cafes);
-
-  if (warnings.length > 0) {
-    console.log(`⚠️  ${warnings.length} peringatan:`);
-    warnings.forEach((w) => console.log(`   - ${w}`));
-    console.log("");
-  }
-
-  if (errors.length > 0) {
-    console.log(`❌ ${errors.length} error:`);
-    errors.forEach((e) => console.log(`   - ${e}`));
-    console.log("\nValidasi GAGAL. Perbaiki error di atas sebelum commit.");
-    process.exit(1);
-  }
-
-  console.log("✅ Semua entri valid!");
-  process.exit(0);
-}
-
-main();
+console.log(`📊 Total entri: ${cafes.length}`);
+warnings.forEach((w) => console.log(`⚠️  ${w}`));
+errors.forEach((e) => console.log(`❌ ${e}`));
+console.log(errors.length ? `\nGAGAL: ${errors.length} error` : "✅ Lolos validasi");
+process.exit(errors.length ? 1 : 0);

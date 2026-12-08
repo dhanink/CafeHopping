@@ -285,7 +285,7 @@ function render(){
   });
 
   document.getElementById('countCafe').textContent = CAFES.length;
-  document.getElementById('countArea').textContent = AREAS.length - 1;
+  document.getElementById('countArea').textContent = AREAS.filter(x=>x !== 'Semua' && x !== 'Belum Dicek').length;
   renderActiveFilters();
 
   if(!list.length){
@@ -377,7 +377,7 @@ function openModal(id){
   document.getElementById('modalPrice').textContent = cafe.price;
   document.getElementById('modalMenu').textContent = cafe.menu;
 
-  let locHtml = `Kecamatan ${cafe.area}`;
+  let locHtml = cafe.area === 'Belum Dicek' ? 'Kecamatan belum dicek' : `Kecamatan ${cafe.area}`;
   if(cafe.kelurahan && cafe.kelurahan !== cafe.area) locHtml += `<small>Kelurahan/Jalan: ${cafe.kelurahan}</small>`;
   if(cafe.lat && cafe.lng) locHtml += `<small>Koordinat: ${cafe.lat}, ${cafe.lng}</small>`;
   document.getElementById('modalLocation').innerHTML = locHtml;

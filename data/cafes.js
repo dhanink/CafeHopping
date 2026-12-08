@@ -1,6 +1,7 @@
 /**
  * CafeHopping — Data Cafe Pekanbaru & Riau
- * 165 entri — tersebar di 12 kecamatan Pekanbaru.
+ * Kecamatan mengikuti Perda Kota Pekanbaru No. 2/2020.
+ * "Belum Dicek" = alamat belum cukup jelas untuk menentukan kecamatan.
  */
 
 const CAFES = [
@@ -13,7 +14,7 @@ const CAFES = [
   { id:7, name:"Rustic Market", area:"Pekanbaru Kota", rating:4.7, price:"Rp20k–42k", vibes:["Cozy","Aesthetic","Outdoor"], emoji:"🌿", c1:"#86EFAC", c2:"#22C55E", open:10, close:22, menu:"Es Kopi, Cappuccino, camilan ringan" },
   { id:8, name:"Sala Del Sol", area:"Marpoyan Damai", rating:4.6, price:"Rp20k–45k", vibes:["Aesthetic","OOTD Spot","Nongkrong"], emoji:"🌞", c1:"#FBCFE8", c2:"#EC4899", open:10, close:22, menu:"Kopi, Matcha, Kentang Goreng Pedas, Nasi Goreng" },
   { id:9, name:"di.EL Coffee & Space", area:"Marpoyan Damai", rating:4.5, price:"Rp22k–38k", vibes:["WFC Friendly","Cozy","Nongkrong"], emoji:"💻", c1:"#C4B5FD", c2:"#8B5CF6", open:9, close:23, menu:"Kopi di Signature, Rice Bowl" },
-  { id:10, name:"Bray Kopitiam", area:"Kampung Melayu", rating:4.5, price:"Rp7k–25k", vibes:["Budget Friendly","Late Night","Nongkrong"], emoji:"🌙", c1:"#67E8F9", c2:"#06B6D4", open:0, close:24, menu:"Menu kopitiam modern, tenant makanan" },
+  { id:10, name:"Bray Kopitiam", area:"Kampung Melayu", rating:4.5, price:"Rp7k–25k", vibes:["Budget Friendly","Late Night","Nongkrong","24 Jam"], emoji:"🌙", c1:"#67E8F9", c2:"#06B6D4", open:0, close:24, menu:"Menu kopitiam modern, tenant makanan" },
   { id:11, name:"Melodi Memori", area:"Panam", rating:4.6, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","WFC Friendly"], emoji:"🎶", c1:"#FDBA74", c2:"#FB923C", open:9, close:22, menu:"Cappuccino, Latte, Americano, matcha, pastry" },
   { id:12, name:"Norma Cafe", area:"Panam", rating:4.5, price:"Rp35k–90k", vibes:["Aesthetic","WFC Friendly","Cozy"], emoji:"🍚", c1:"#BEF264", c2:"#84CC16", open:9, close:22, menu:"Rice Chicken Black Pepper, aneka kopi & camilan" },
   { id:13, name:"Tanama Coffee & Space", area:"Marpoyan", rating:4.7, price:"Rp18k–40k", vibes:["WFC Friendly","Outdoor","Cozy"], emoji:"🌱", c1:"#6EE7B7", c2:"#10B981", open:9, close:22, menu:"Matcha Latte, Nasi Goreng Tanama, Rice Chicken Butter" },
@@ -21,23 +22,23 @@ const CAFES = [
   { id:15, name:"Local Dealer Cafe", area:"Sukajadi", rating:4.7, price:"Rp25k–40k", vibes:["Cozy","WFC Friendly","Aesthetic"], emoji:"🍜", c1:"#FCA5A5", c2:"#EF4444", open:8, close:23, menu:"Bakmi Spicy Noodle, Beef Rice, Hainan Chicken Rice" },
   { id:16, name:"Kedai Terang Bintang", area:"Rumbai", rating:4.6, price:"Rp12k–25k", vibes:["Aesthetic","WFC Friendly","Cozy"], emoji:"⭐", c1:"#FDE68A", c2:"#F59E0B", open:8, close:22, menu:"Nasi Ayam Geprek Jogja, Nasi Goreng Kecombrang" },
   { id:17, name:"Aqira Space", area:"S. Parman", rating:4.7, price:"Rp20k–45k", vibes:["Aesthetic","Outdoor","City Light","WFC Friendly"], emoji:"🏙️", c1:"#A5B4FC", c2:"#6366F1", open:10, close:23, menu:"Soto Medan, Chicken Mattah Rice Bowl, Pistachio Latte" },
-  { id:18, name:"Monochrome To The Sky", area:"Pekanbaru", rating:4.6, price:"Rp18k–60k", vibes:["Rooftop","Sunset View","Outdoor","Aesthetic"], emoji:"🌆", c1:"#CBD5E1", c2:"#64748B", open:10, close:23, menu:"Monochrome Milk Coffee, Beef Steak" },
-  { id:19, name:"RushBrew Coffee", area:"Sekip", rating:4.5, price:"Rp15k–35k", vibes:["Late Night","Drive Thru","WFC Friendly"], emoji:"🚗", c1:"#67E8F9", c2:"#06B6D4", open:0, close:24, menu:"Slushy Coffee, Prasmanan" },
-  { id:20, name:"Amber Coffee", area:"Pekanbaru", rating:4.6, price:"Rp18k–35k", vibes:["Cozy","WFC Friendly","Late Night"], emoji:"🟠", c1:"#FDBA74", c2:"#FB923C", open:0, close:24, menu:"Latte Art, Matcha Dingin, snack ringan" },
-  { id:21, name:"Tetra Coffee & Eatery", area:"Labuh Baru", rating:4.7, price:"Rp20k–45k", vibes:["Cozy","WFC Friendly","Late Night"], emoji:"🍛", c1:"#86EFAC", c2:"#22C55E", open:0, close:24, menu:"Fish Piccata, Japanese Curry Katsu, Churros" },
-  { id:22, name:"Tanakala Coffee", area:"Wonorejo", rating:4.6, price:"Rp18k–40k", vibes:["WFC Friendly","Cozy","Outdoor"], emoji:"🌿", c1:"#BEF264", c2:"#84CC16", open:0, close:24, menu:"Kopi Susu, Manual Brew, Kentang Goreng" },
+  { id:18, name:"Monochrome To The Sky", area:"Lembah Sari", rating:4.6, price:"Rp18k–60k", vibes:["Rooftop","Sunset View","Outdoor","Aesthetic"], emoji:"🌆", c1:"#CBD5E1", c2:"#64748B", open:10, close:23, menu:"Monochrome Milk Coffee, Beef Steak" },
+  { id:19, name:"RushBrew Coffee", area:"Sekip", rating:4.5, price:"Rp15k–35k", vibes:["Late Night","Drive Thru","WFC Friendly","24 Jam"], emoji:"🚗", c1:"#67E8F9", c2:"#06B6D4", open:0, close:24, menu:"Slushy Coffee, Prasmanan" },
+  { id:20, name:"Amber Coffee", area:"Pekanbaru", rating:4.6, price:"Rp18k–35k", vibes:["Cozy","WFC Friendly","Late Night","24 Jam"], emoji:"🟠", c1:"#FDBA74", c2:"#FB923C", open:0, close:24, menu:"Latte Art, Matcha Dingin, snack ringan" },
+  { id:21, name:"Tetra Coffee & Eatery", area:"Labuh Baru", rating:4.7, price:"Rp20k–45k", vibes:["Cozy","WFC Friendly","Late Night","24 Jam"], emoji:"🍛", c1:"#86EFAC", c2:"#22C55E", open:0, close:24, menu:"Fish Piccata, Japanese Curry Katsu, Churros" },
+  { id:22, name:"Tanakala Coffee", area:"Wonorejo", rating:4.6, price:"Rp18k–40k", vibes:["WFC Friendly","Cozy","Outdoor","24 Jam"], emoji:"🌿", c1:"#BEF264", c2:"#84CC16", open:0, close:24, menu:"Kopi Susu, Manual Brew, Kentang Goreng" },
   { id:23, name:"Flings Kopitiam", area:"Pekanbaru", rating:4.5, price:"Rp10k–25k", vibes:["Budget Friendly","Cozy","Nongkrong"], emoji:"🥢", c1:"#FBCFE8", c2:"#EC4899", open:9, close:22, menu:"Kwetiau Kopitiam, Pisan Santan, Badak Soda" },
   { id:24, name:"Brader Kopi Tiam", area:"Tenayan Raya", rating:4.5, price:"Rp8k–25k", vibes:["Budget Friendly","Cozy","Nongkrong"], emoji:"☕", c1:"#FCD34D", c2:"#D97706", open:6, close:22, menu:"Kopi, Sarapan, Camilan, Makanan Berat" },
   { id:25, name:"Lacof Coffee", area:"Rumbai", rating:4.6, price:"Rp15k–30k", vibes:["Outdoor","Campus","Cozy"], emoji:"🏞️", c1:"#93C5FD", c2:"#3B82F6", open:8, close:22, menu:"Kopi, Non-Kopi, camilan; view taman & danau" },
   { id:26, name:"Co FFIE Alir", area:"Tepian Sungai Siak", rating:4.7, price:"Rp18k–40k", vibes:["River View","Outdoor","Aesthetic"], emoji:"🎣", c1:"#67E8F9", c2:"#0891B2", open:10, close:23, menu:"Kopi, Mocktail, camilan; spot mancing" },
-  { id:27, name:"Kopi Bono", area:"Sudirman", rating:4.5, price:"Rp12k–30k", vibes:["Late Night","Nongkrong","WFC Friendly"], emoji:"🌙", c1:"#C4B5FD", c2:"#8B5CF6", open:0, close:24, menu:"Kopi, Non-Kopi, snack" },
-  { id:28, name:"Atagata Cafe and Eatery", area:"Sukajadi", rating:4.5, price:"Rp15k–35k", vibes:["Cozy","Nongkrong","Traditional"], emoji:"🏠", c1:"#FDE68A", c2:"#B45309", open:0, close:24, menu:"Nuansa Aceh, Kopi, Makanan Berat" },
-  { id:29, name:"Sanama+ Coffee and Space", area:"Pekanbaru", rating:4.6, price:"Rp18k–38k", vibes:["WFC Friendly","Aesthetic","Nongkrong"], emoji:"➕", c1:"#6EE7B7", c2:"#10B981", open:0, close:24, menu:"Kopi, Non-Kopi, Rice Bowl" },
-  { id:30, name:"Bhadrika", area:"Bukit Raya", rating:4.6, price:"Rp15k–35k", vibes:["Cozy","WFC Friendly","Late Night"], emoji:"🏔️", c1:"#C4B5FD", c2:"#7C3AED", open:0, close:24, menu:"Kopi, Manual Brew, snack" },
-  { id:31, name:"Satu Tuju", area:"Sail", rating:4.4, price:"Rp12k–30k", vibes:["Budget Friendly","Nongkrong","Late Night"], emoji:"🎯", c1:"#FCA5A5", c2:"#DC2626", open:0, close:24, menu:"Kopi, Teh, Makanan Pendukung" },
+  { id:27, name:"Kopi Bono", area:"Sudirman", rating:4.5, price:"Rp12k–30k", vibes:["Late Night","Nongkrong","WFC Friendly","24 Jam"], emoji:"🌙", c1:"#C4B5FD", c2:"#8B5CF6", open:0, close:24, menu:"Kopi, Non-Kopi, snack" },
+  { id:28, name:"Atagata Cafe and Eatery", area:"Sukajadi", rating:4.5, price:"Rp15k–35k", vibes:["Cozy","Nongkrong","Traditional","24 Jam"], emoji:"🏠", c1:"#FDE68A", c2:"#B45309", open:0, close:24, menu:"Nuansa Aceh, Kopi, Makanan Berat" },
+  { id:29, name:"Sanama+ Coffee and Space", area:"Pekanbaru", rating:4.6, price:"Rp18k–38k", vibes:["WFC Friendly","Aesthetic","Nongkrong","24 Jam"], emoji:"➕", c1:"#6EE7B7", c2:"#10B981", open:0, close:24, menu:"Kopi, Non-Kopi, Rice Bowl" },
+  { id:30, name:"Bhadrika", area:"Bukit Raya", rating:4.6, price:"Rp15k–35k", vibes:["Cozy","WFC Friendly","Late Night","24 Jam"], emoji:"🏔️", c1:"#C4B5FD", c2:"#7C3AED", open:0, close:24, menu:"Kopi, Manual Brew, snack" },
+  { id:31, name:"Satu Tuju", area:"Sail", rating:4.4, price:"Rp12k–30k", vibes:["Budget Friendly","Nongkrong","Late Night","24 Jam"], emoji:"🎯", c1:"#FCA5A5", c2:"#DC2626", open:0, close:24, menu:"Kopi, Teh, Makanan Pendukung" },
   { id:32, name:"Cemara Osteria", area:"Cemara", rating:4.7, price:"Rp30k–100k", vibes:["Italian","Fine Dining","Aesthetic"], emoji:"🍝", c1:"#FDE68A", c2:"#B45309", open:11, close:23, menu:"Pasta, Steak, Wine, Dessert" },
   { id:33, name:"Ertha Haus Marpoyan", area:"Marpoyan", rating:4.6, price:"Rp20k–50k", vibes:["Aesthetic","Outdoor","Nongkrong","24 Jam"], emoji:"🏡", c1:"#86EFAC", c2:"#22C55E", open:0, close:24, menu:"Kopi, Non-Kopi, Rice Bowl, spot foto (buka 24 jam)" },
-  { id:34, name:"September Cafe", area:"Pekanbaru", rating:4.6, price:"Rp20k–45k", vibes:["Vintage","Aesthetic","Cozy"], emoji:"📻", c1:"#FBCFE8", c2:"#BE185D", open:10, close:22, menu:"Kopi Klasik, Pastry, Comfort Food" },
+  { id:34, name:"September Cafe", area:"Tangkerang Selatan", rating:4.6, price:"Rp20k–45k", vibes:["Vintage","Aesthetic","Cozy"], emoji:"📻", c1:"#FBCFE8", c2:"#BE185D", open:10, close:22, menu:"Kopi Klasik, Pastry, Comfort Food" },
   { id:35, name:"Sasa Brasserie", area:"Gobah", rating:4.5, price:"Rp25k–60k", vibes:["Modern","City Light","Semi-Indoor"], emoji:"🌃", c1:"#A5B4FC", c2:"#4338CA", open:11, close:23, menu:"Western, Kopi, Mocktail, City Light View" },
   { id:36, name:"Sky Garden Lounge & Resto", area:"Pekanbaru Kota", rating:4.7, price:"Rp30k–80k", vibes:["Rooftop","City View","Romantic"], emoji:"🌌", c1:"#C4B5FD", c2:"#6D28D9", open:11, close:23, menu:"Kopi Signature, Mocktail, Skyline View" },
   { id:37, name:"More Than Miles (MTM)", area:"Jl. Durian", rating:4.8, price:"Rp20k–45k", vibes:["Roastery","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:22, menu:"Manual Brew, Single Origin, Pastry" },
@@ -166,14 +167,14 @@ const CAFES = [
   { id:160, name:"Forestre Coffee Lounge", area:"Pekanbaru", rating:4.5, price:"Rp18k–40k", vibes:["Cozy","WFC Friendly","Coffee Lover"], emoji:"🌲", c1:"#86EFAC", c2:"#22C55E", open:6, close:18, menu:"Kopi, Manual Brew, Pastry" },
   { id:161, name:"Mr.Brewok Cafe & Resto", area:"Pekanbaru", rating:4.4, price:"Rp18k–40k", vibes:["Cozy","Nongkrong","Food"], emoji:"☕", c1:"#FDBA74", c2:"#C2410C", open:10, close:22, menu:"Kopi, Makanan, Resto" },
   { id:162, name:"Kangen co coffee bar and kafe", area:"Pekanbaru", rating:4.4, price:"Rp15k–35k", vibes:["Cozy","Nongkrong","Modern"], emoji:"☕", c1:"#A5B4FC", c2:"#6366F1", open:8, close:22, menu:"Kopi, Non-Kopi, Snack" },
-  { id:163, name:"Kedai Kopi KimTeng", area:"Pekanbaru", rating:4.5, price:"Rp10k–25k", vibes:["Asian","Kopitiam","Family"], emoji:"🍜", c1:"#FCA5A5", c2:"#DC2626", open:7, close:22, menu:"Asian Cuisine, Kopi, Kopitiam" },
+  { id:163, name:"Kedai Kopi KimTeng", area:"Kampung Bandar", rating:4.5, price:"Rp10k–25k", vibes:["Asian","Kopitiam","Family"], emoji:"🍜", c1:"#FCA5A5", c2:"#DC2626", open:7, close:22, menu:"Asian Cuisine, Kopi, Kopitiam" },
   { id:164, name:"Mit Coffee", area:"Pekanbaru", rating:4.4, price:"Rp15k–35k", vibes:["WFC Friendly","Meeting Room","Cozy"], emoji:"☕", c1:"#6EE7B7", c2:"#047857", open:8, close:22, menu:"Kopi, Asian Taste, Snack, Private Meeting Room" },
   { id:165, name:"Whiz Prime Gamers Coffee", area:"Sudirman", rating:4.4, price:"Rp20k–40k", vibes:["Unique","Gamers","Modern"], emoji:"🎮", c1:"#C4B5FD", c2:"#5B21B6", open:7, close:22, menu:"Kopi Tema Gamers (Mobile Legends), Non-Kopi, Snack" },
   { id:166, name:"Symphony Coffee bar 2", area:"Marpoyan Damai", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" }
 ];
 
 const AREA_TO_KECAMATAN = {
-  "Pekanbaru":           "Pekanbaru Kota",
+  "Pekanbaru":           "Belum Dicek",
   "Pekanbaru Kota":      "Pekanbaru Kota",
   "Delima":              "Binawidya",
   "Sudirman":            "Pekanbaru Kota",
@@ -184,16 +185,16 @@ const AREA_TO_KECAMATAN = {
   "Tepian Sungai Siak":  "Pekanbaru Kota",
   "Sukajadi":            "Sukajadi",
   "Kampung Melayu":      "Sukajadi",
-  "Tampan":              "Tampan",
-  "Panam":               "Tampan",
-  "Arengka":             "Tampan",
-  "Arengka II":          "Tampan",
-  "S. Parman":           "Tampan",
-  "Soekarno-Hatta":      "Tampan",
-  "Soekarno Hatta":      "Tampan",
-  "SKA Mall":            "Tampan",
-  "Tuah Karya":          "Tampan",
-  "Simpang Baru":        "Tampan",
+  "Tampan":              "Belum Dicek",
+  "Panam":               "Belum Dicek",
+  "Arengka":             "Belum Dicek",
+  "Arengka II":          "Belum Dicek",
+  "S. Parman":           "Belum Dicek",
+  "Soekarno-Hatta":      "Belum Dicek",
+  "Soekarno Hatta":      "Belum Dicek",
+  "SKA Mall":            "Binawidya",
+  "Tuah Karya":          "Tuah Madani",
+  "Simpang Baru":        "Binawidya",
   "Marpoyan":            "Marpoyan Damai",
   "Marpoyan Damai":      "Marpoyan Damai",
   "Wonorejo":            "Marpoyan Damai",
@@ -210,10 +211,13 @@ const AREA_TO_KECAMATAN = {
   "Simpang Empat":       "Payung Sekaki",
   "Rumbai":              "Rumbai",
   "Mustika":             "Rumbai",
-  "Rumbai Pesisir":      "Rumbai Barat",
+  "Rumbai Pesisir":      "Rumbai",
   "Sail":                "Sail",
-  "Jl. Durian":          "Senapelan",
+  "Jl. Durian":          "Belum Dicek",
   "Tenayan Raya":        "Tenayan Raya",
+  "Lembah Sari":         "Rumbai Timur",
+  "Tangkerang Selatan":  "Bukit Raya",
+  "Kampung Bandar":      "Senapelan",
 };
 
 CAFES.forEach(c => {
@@ -221,4 +225,5 @@ CAFES.forEach(c => {
   c.area = AREA_TO_KECAMATAN[c.area] || c.area;
 });
 
-const AREAS = ["Semua", ...new Set(CAFES.map(c=>c.area))];
+const AREAS = ["Semua", ...[...new Set(CAFES.map(c=>c.area))]
+  .sort((a,b)=>(a==="Belum Dicek")-(b==="Belum Dicek"))];
