@@ -367,6 +367,70 @@ header.hero {
   color: var(--pink);
 }
 
+.events {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5vw 24px;
+}
+.events h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+.event-card {
+  display: flex;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.event-icon {
+  flex: 0 0 84px;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  border-right: 2px solid var(--ink);
+}
+.event-info {
+  padding: 12px 14px;
+  min-width: 0;
+}
+.event-info h3 {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.event-info p {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--muted-2);
+}
+.event-sample {
+  display: inline-block;
+  font-size: 0.58rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--pink);
+  color: #111;
+  vertical-align: 2px;
+}
 .filters {
   max-width: 1200px;
   margin: 0 auto;
@@ -1341,6 +1405,7 @@ body.modal-open {
   header.hero {
     padding: 40px 4vw 30px;
   }
+  .events,
   .filters,
   .grid,
   .active-filters {

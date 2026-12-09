@@ -514,6 +514,33 @@ searchInput.addEventListener('keydown', (e)=>{
   if(e.key === 'Enter'){ e.preventDefault(); doSearchAndScroll(); }
 });
 
+function renderEvents(){
+  // Tanggal hari ini di WIB, format YYYY-MM-DD
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
+  const list = (typeof EVENTS === 'undefined' ? [] : EVENTS)
+    .filter(e=>!e.date || e.date >= today)
+    .sort((a,b)=>(a.date || '9999').localeCompare(b.date || '9999'));
+  document.getElementById('events').hidden = !list.length;
+  document.getElementById('eventList').innerHTML = list.map(e=>{
+    const date = e.date
+      ? new Date(e.date + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })
+      : 'Tanggal menyusul';
+    return `
+    <article class="event-card">
+      <div class="event-icon" style="background:linear-gradient(135deg,${e.c1},${e.c2})">${e.emoji}</div>
+      <div class="event-info">
+        <h3>${escapeHtml(e.title)}${e.sample ? ' <span class="event-sample">Contoh</span>' : ''}</h3>
+        <p>${escapeHtml(e.desc)}</p>
+        <div class="event-meta">
+          <span>📅 ${date}</span>
+          <span>📍 ${escapeHtml(e.place || 'Lokasi menyusul')}</span>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+renderEvents();
 initFilterState();
 buildChips();
 render();
