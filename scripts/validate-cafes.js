@@ -14,7 +14,7 @@ const FILE = path.join(__dirname, "..", "data", "cafes.js");
 const KECAMATAN = [
   "Pekanbaru Kota", "Sukajadi", "Sail", "Lima Puluh", "Senapelan",
   "Bukit Raya", "Marpoyan Damai", "Payung Sekaki", "Tenayan Raya", "Kulim",
-  "Binawidya", "Tuah Madani", "Rumbai", "Rumbai Barat", "Rumbai Timur",
+  "Binawidya", "Tuah Madani", "Rumbai", "Rumbai Barat",
 ];
 
 const errors = [];

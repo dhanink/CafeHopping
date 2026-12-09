@@ -522,18 +522,18 @@ function renderEvents(){
     .sort((a,b)=>(a.date || '9999').localeCompare(b.date || '9999'));
   document.getElementById('events').hidden = !list.length;
   document.getElementById('eventList').innerHTML = list.map(e=>{
-    const date = e.date
-      ? new Date(e.date + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })
-      : 'Tanggal menyusul';
+    // Tanggal dan tempat hanya ditampilkan kalau sudah diisi
+    const info = [];
+    if(e.date) info.push('📅 ' + new Date(e.date + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' }));
+    if(e.place) info.push('📍 ' + escapeHtml(e.place));
     return `
     <article class="event-card">
       <div class="event-icon" style="background:linear-gradient(135deg,${e.c1},${e.c2})">${e.emoji}</div>
       <div class="event-info">
-        <h3>${escapeHtml(e.title)}${e.soon ? ' <span class="event-soon">Coming Soon</span>' : ''}</h3>
-        <p>${escapeHtml(e.desc)}</p>
+        <h3>${escapeHtml(e.title)}</h3>
         <div class="event-meta">
-          <span>📅 ${date}</span>
-          <span>📍 ${escapeHtml(e.place || 'Lokasi menyusul')}</span>
+          ${e.soon ? '<span class="event-soon">Coming Soon</span>' : ''}
+          ${info.map(t=>`<span>${t}</span>`).join('')}
         </div>
       </div>
     </article>`;
