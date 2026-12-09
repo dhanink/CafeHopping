@@ -1,7 +1,7 @@
 /**
  * CafeHopping — Data Cafe Pekanbaru & Riau
- * Kecamatan mengikuti Perda Kota Pekanbaru No. 2/2020.
- * "Belum Dicek" = alamat belum cukup jelas untuk menentukan kecamatan.
+ * Area mengikuti Perda Kota Pekanbaru No. 2/2020.
+ * "Belum Dicek" = alamat belum cukup jelas untuk menentukan area.
  */
 
 // 3 cafe berlabel "Promote" di urutan atas. Ganti angkanya dengan id cafe, urut dari kiri.
@@ -198,7 +198,8 @@ const CAFES = [
   { id:168, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" }
 ];
 
-const AREA_TO_KECAMATAN = {
+// Nama area asal (yang tertulis di data cafe) => nama area resmi
+const AREA_ALIAS = {
   "Pekanbaru":           "Belum Dicek",
   "Pekanbaru Kota":      "Pekanbaru Kota",
   "Delima":              "Binawidya",
@@ -253,7 +254,7 @@ const AREA_TO_KECAMATAN = {
 
 CAFES.forEach(c => {
   c.kelurahan = c.area;
-  c.area = AREA_TO_KECAMATAN[c.area] || c.area;
+  c.area = AREA_ALIAS[c.area] || c.area;
 });
 
 const AREAS = ["Semua", ...[...new Set(CAFES.map(c=>c.area))]

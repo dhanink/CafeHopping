@@ -1683,7 +1683,7 @@ body.modal-open {
   }
 }
 
-/* HP layar sangat kecil: badge diperkecil supaya nama kecamatan muat */
+/* HP layar sangat kecil: badge diperkecil supaya nama area muat */
 @media (max-width: 359px) {
   .badge {
     font-size: 0.5rem;

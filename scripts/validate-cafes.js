@@ -10,8 +10,8 @@ const vm = require("vm");
 
 const FILE = path.join(__dirname, "..", "data", "cafes.js");
 
-// 15 kecamatan (Perda Kota Pekanbaru No. 2/2020)
-const KECAMATAN = [
+// 15 area (Perda Kota Pekanbaru No. 2/2020)
+const AREA_RESMI = [
   "Pekanbaru Kota", "Sukajadi", "Sail", "Lima Puluh", "Senapelan",
   "Bukit Raya", "Marpoyan Damai", "Payung Sekaki", "Tenayan Raya", "Kulim",
   "Binawidya", "Tuah Madani", "Rumbai", "Rumbai Barat",
@@ -24,7 +24,7 @@ try {
   const box = {};
   vm.createContext(box);
   vm.runInContext(
-    fs.readFileSync(FILE, "utf8") + "\n;this.C = CAFES; this.M = AREA_TO_KECAMATAN;",
+    fs.readFileSync(FILE, "utf8") + "\n;this.C = CAFES; this.M = AREA_ALIAS;",
     box
   );
   cafes = box.C;
@@ -73,13 +73,13 @@ cafes.forEach((c, i) => {
     if (!/^#[0-9a-f]{6}$/i.test(c[f] || "")) err(`'${f}' bukan warna hex`);
   });
 
-  if (!(c.kelurahan in mapping)) err(`area '${c.kelurahan}' belum ada di AREA_TO_KECAMATAN`);
-  else if (c.area !== "Belum Dicek" && !KECAMATAN.includes(c.area))
-    err(`kecamatan tidak dikenal: ${c.area}`);
+  if (!(c.kelurahan in mapping)) err(`area '${c.kelurahan}' belum ada di AREA_ALIAS`);
+  else if (c.area !== "Belum Dicek" && !AREA_RESMI.includes(c.area))
+    err(`area tidak dikenal: ${c.area}`);
 });
 
 const unknown = cafes.filter((c) => c.area === "Belum Dicek").length;
-if (unknown) warnings.push(`${unknown} cafe kecamatannya masih "Belum Dicek"`);
+if (unknown) warnings.push(`${unknown} cafe area-nya masih "Belum Dicek"`);
 
 console.log(`📊 Total entri: ${cafes.length}`);
 warnings.forEach((w) => console.log(`⚠️  ${w}`));
