@@ -336,6 +336,11 @@ function fuzzyMatch(text, q){
   return false;
 }
 
+// Data lengkap (lokasi, rating, jam, harga, vibe) hanya tampil untuk cafe New dan Promote.
+// Cafe lain menampilkan "-" (datanya tetap ada di data/cafes.js).
+const HIDDEN = '-';
+const showFull = c => PINNED_IDS.includes(c.id);
+
 function render(){
   const grid = document.getElementById('cafes');
   const q = state.q.toLowerCase().trim();
@@ -366,14 +371,15 @@ function render(){
   }
 
   grid.innerHTML = list.map((c,i)=>{
+    const full = showFull(c);
     const open = isOpen(c);
     const fav = state.favs.has(c.id);
     return `
     <article class="card" style="animation-delay:${Math.min(i,20)*35}ms" data-id="${c.id}" onclick="openModal(${c.id})">
       <div class="card-top" style="background:linear-gradient(135deg,${c.c1},${c.c2})">
         <div class="badge-row">
-          <span class="badge area"><span class="pin">📍 </span>${CARD_AREA_LABEL[c.area] || c.area}</span>
-          <span class="badge rate">${STAR_ICON} ${c.rating}</span>
+          <span class="badge area"><span class="pin">📍 </span>${full ? (CARD_AREA_LABEL[c.area] || c.area) : HIDDEN}</span>
+          <span class="badge rate">${STAR_ICON} ${full ? c.rating : HIDDEN}</span>
         </div>
         <span class="emoji">${c.emoji}</span>
         ${cardLabel(c.id)}
@@ -381,14 +387,14 @@ function render(){
       <div class="card-body">
         <h3>${c.name}</h3>
         <div class="meta">
-          <span class="price">${c.price}</span>
-          <span>${formatHours(c)}</span>
+          <span class="price">${full ? c.price : HIDDEN}</span>
+          <span>${full ? formatHours(c) : HIDDEN}</span>
         </div>
-        <div class="vibes">${c.vibes.map(v=>`<span class="vibe">${v}</span>`).join('')}</div>
+        <div class="vibes">${full ? c.vibes.map(v=>`<span class="vibe">${v}</span>`).join('') : `<span class="vibe">${HIDDEN}</span>`}</div>
         <div class="card-foot">
-          <div class="open-status ${open?'open':'closed'}">
+          ${full ? `<div class="open-status ${open?'open':'closed'}">
             <span class="dotstatus"></span>${open?'Buka':'Tutup'}
-          </div>
+          </div>` : `<div class="open-status">${HIDDEN}</div>`}
           <div class="card-actions">
             <a class="map-btn" href="${getMapUrl(c)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Lihat di Peta" aria-label="Lihat ${c.name} di peta">🗺️</a>
             <button class="fav ${fav?'on':''}" onclick="toggleFav(event,${c.id})" title="Simpan ke favorit">${fav?'❤️':'🤍'}</button>
@@ -470,6 +476,7 @@ function openModal(id, pushHistory = true){
   const cafe = CAFES.find(c=>c.id === id);
   if(!cafe) return;
 
+  const full = showFull(cafe);
   const open = isOpen(cafe);
   const fav = state.favs.has(cafe.id);
 
@@ -478,10 +485,10 @@ function openModal(id, pushHistory = true){
   document.getElementById('modalTitle').textContent = cafe.name;
 
   document.getElementById('modalMeta').innerHTML = `
-    <span class="pill">📍 ${cafe.area}</span>
-    <span class="pill rate">${STAR_ICON} ${cafe.rating}</span>
-    <span class="pill price">${cafe.price}</span>
-    <span class="pill ${open?'open':'closed'}">${open?'● Buka':'● Tutup'}</span>
+    <span class="pill">📍 ${full ? cafe.area : HIDDEN}</span>
+    <span class="pill rate">${STAR_ICON} ${full ? cafe.rating : HIDDEN}</span>
+    <span class="pill price">${full ? cafe.price : HIDDEN}</span>
+    ${full ? `<span class="pill ${open?'open':'closed'}">${open?'● Buka':'● Tutup'}</span>` : `<span class="pill">${HIDDEN}</span>`}
   `;
 
   // Deskripsi hanya untuk cafe New dan Promote
@@ -489,15 +496,15 @@ function openModal(id, pushHistory = true){
   descEl.textContent = PINNED_IDS.includes(cafe.id) ? getDescription(cafe) : '';
   descEl.hidden = !descEl.textContent;
   renderSocial(cafe);
-  document.getElementById('modalVibes').innerHTML = cafe.vibes.map(v=>`<span class="v">${v}</span>`).join('');
-  document.getElementById('modalHours').textContent = formatHours(cafe);
-  document.getElementById('modalPrice').textContent = cafe.price;
+  document.getElementById('modalVibes').innerHTML = full ? cafe.vibes.map(v=>`<span class="v">${v}</span>`).join('') : `<span class="v">${HIDDEN}</span>`;
+  document.getElementById('modalHours').textContent = full ? formatHours(cafe) : HIDDEN;
+  document.getElementById('modalPrice').textContent = full ? cafe.price : HIDDEN;
   document.getElementById('modalMenu').textContent = cafe.menu;
 
   let locHtml = cafe.area === 'Belum Dicek' ? 'Kecamatan belum dicek' : `Kecamatan ${cafe.area}`;
   if(cafe.kelurahan && cafe.kelurahan !== cafe.area) locHtml += `<small>Kelurahan/Jalan: ${cafe.kelurahan}</small>`;
   if(cafe.lat && cafe.lng) locHtml += `<small>Koordinat: ${cafe.lat}, ${cafe.lng}</small>`;
-  document.getElementById('modalLocation').innerHTML = locHtml;
+  document.getElementById('modalLocation').innerHTML = full ? locHtml : HIDDEN;
 
   const mapBtn = document.getElementById('modalMapBtn');
   mapBtn.href = getMapUrl(cafe);
