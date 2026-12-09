@@ -859,6 +859,26 @@ header.hero {
   background: var(--yellow);
   color: #111;
 }
+.card-label {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  color: #111;
+}
+.card-label.new {
+  background: var(--mint);
+}
+.card-label.promote {
+  background: var(--pink);
+}
 .card-body {
   padding: 16px 18px 18px;
   display: flex;
@@ -1369,6 +1389,13 @@ body.modal-open {
     left: 7px;
     right: 7px;
     gap: 4px;
+  }
+  .card-label {
+    left: 7px;
+    bottom: 7px;
+    font-size: 0.54rem;
+    padding: 2px 7px;
+    border-width: 1.5px;
   }
   .badge .pin {
     display: none;

@@ -272,10 +272,34 @@ function pad(n){ return String(n).padStart(2,'0'); }
 // Nama kecamatan yang dipendekkan khusus untuk badge di card
 const CARD_AREA_LABEL = { "Marpoyan Damai": "Marpoyan", "Pekanbaru Kota": "Kota" };
 
+// Urutan card: cafe terbaru, lalu 3 Promote, sisanya diacak setiap halaman dibuka
+const NEW_ID = Math.max(...CAFES.map(c=>c.id));
+const PINNED_IDS = [...new Set([NEW_ID, ...PROMOTE_IDS])];
+
+function shuffle(list){
+  for(let i = list.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+// Diacak sekali saja, supaya urutan tidak berubah saat filter atau favorit
+const ORDERED_CAFES = [
+  ...PINNED_IDS.map(id=>CAFES.find(c=>c.id === id)).filter(Boolean),
+  ...shuffle(CAFES.filter(c=>!PINNED_IDS.includes(c.id)))
+];
+
+function cardLabel(id){
+  if(id === NEW_ID) return '<span class="card-label new">New</span>';
+  if(PROMOTE_IDS.includes(id)) return '<span class="card-label promote">Promote</span>';
+  return '';
+}
+
 function render(){
   const grid = document.getElementById('cafes');
   const q = state.q.toLowerCase().trim();
-  const list = CAFES.filter(c=>{
+  const list = ORDERED_CAFES.filter(c=>{
     const okArea = state.area === "Semua" || c.area === state.area;
     const okVibe = state.vibe === "Semua" || (VIBE_BY_KEY[state.vibe] ? VIBE_BY_KEY[state.vibe].test(c) : true);
     const okQ = !q || c.name.toLowerCase().includes(q)
@@ -307,6 +331,7 @@ function render(){
           <span class="badge rate">⭐ ${c.rating}</span>
         </div>
         <span class="emoji">${c.emoji}</span>
+        ${cardLabel(c.id)}
       </div>
       <div class="card-body">
         <h3>${c.name}</h3>

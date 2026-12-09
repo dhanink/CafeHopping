@@ -4,6 +4,10 @@
  * "Belum Dicek" = alamat belum cukup jelas untuk menentukan kecamatan.
  */
 
+// 3 cafe berlabel "Promote" di urutan atas. Ganti angkanya dengan id cafe, urut dari kiri.
+// Label "New" otomatis ke cafe dengan id paling besar (yang terakhir ditambahkan).
+const PROMOTE_IDS = [9, 13, 18];
+
 const CAFES = [
   { id:1, name:"One Refinery Coffee Shop", area:"Delima", rating:4.6, price:"Rp15k–35k", vibes:["Aesthetic","Nongkrong","Cozy"], emoji:"☕", c1:"#FFD93D", c2:"#FFA94D", open:8, close:22, menu:"Nasi Goreng, Pisang Goreng Coklat Keju, aneka kopi & non-kopi" },
   { id:2, name:"Espaco Coffee and Eatery", area:"Sukajadi", rating:4.6, price:"Rp18k–40k", vibes:["Aesthetic","Nongkrong","Cozy"], emoji:"🍽️", c1:"#A78BFA", c2:"#7C3AED", open:8, close:23, menu:"Tongseng Ayam, Nasi Goreng Kari, Spaghetti Aglio Olio" },
