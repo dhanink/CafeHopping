@@ -863,7 +863,7 @@ header.hero {
   box-shadow: 3px 3px 0 var(--ink);
 }
 .card.pulse {
-  animation: pulseGlow 0.8s ease 2;
+  animation: pulseGlow 0.8s ease 6;
 }
 @keyframes pulseGlow {
   0%,
