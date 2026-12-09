@@ -960,6 +960,12 @@ header.hero {
 .card-label.promote {
   background: var(--pink);
 }
+.card-label.partner {
+  background: #93c5fd;
+}
+.card-label.certified {
+  background: var(--yellow);
+}
 .card-body {
   padding: 16px 18px 18px;
   display: flex;

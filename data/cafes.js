@@ -9,6 +9,13 @@
 // Deskripsi di popup disusun otomatis. Mau tulis sendiri? Tambahkan desc:"..." di data cafenya.
 const PROMOTE_IDS = [21, 20, 5];
 
+// Cafe Partner: diperlakukan seperti Promote (selalu di atas, ada deskripsi dan tombol social),
+// tapi urutannya di bawah Promote. Isi dengan id cafe, urut dari kiri.
+const PARTNER_IDS = [];
+
+// Cafe Certified: hanya mendapat label "Certified", posisinya tetap diacak seperti cafe lain.
+const CERTIFIED_IDS = [];
+
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
 const SOCIALS = {

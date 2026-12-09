@@ -274,7 +274,7 @@ const CARD_AREA_LABEL = { "Marpoyan Damai": "Marpoyan", "Pekanbaru Kota": "Kota"
 
 // Urutan card: cafe terbaru, lalu 3 Promote, sisanya diacak setiap halaman dibuka
 const NEW_ID = Math.max(...CAFES.map(c=>c.id));
-const PINNED_IDS = [...new Set([NEW_ID, ...PROMOTE_IDS])];
+const PINNED_IDS = [...new Set([NEW_ID, ...PROMOTE_IDS, ...PARTNER_IDS])];
 
 function shuffle(list){
   for(let i = list.length - 1; i > 0; i--){
@@ -296,6 +296,8 @@ const STAR_ICON = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><pat
 function cardLabel(id){
   if(id === NEW_ID) return '<span class="card-label new">New</span>';
   if(PROMOTE_IDS.includes(id)) return '<span class="card-label promote">Promote</span>';
+  if(PARTNER_IDS.includes(id)) return '<span class="card-label partner">Partner</span>';
+  if(CERTIFIED_IDS.includes(id)) return '<span class="card-label certified">Certified</span>';
   return '';
 }
 
@@ -454,7 +456,7 @@ function getDescription(cafe){
 // Tombol social media, hanya untuk cafe Promote yang akunnya sudah diisi
 function renderSocial(cafe){
   const box = document.getElementById('modalSocial');
-  const s = (PROMOTE_IDS.includes(cafe.id) && typeof SOCIALS !== 'undefined' && SOCIALS[cafe.id]) || {};
+  const s = ((PROMOTE_IDS.includes(cafe.id) || PARTNER_IDS.includes(cafe.id)) && typeof SOCIALS !== 'undefined' && SOCIALS[cafe.id]) || {};
   const clean = v => String(v || '').trim().replace(/^@/, '');
   const links = [];
   if(clean(s.instagram)) links.push(['Instagram', 'https://www.instagram.com/' + encodeURIComponent(clean(s.instagram))]);
