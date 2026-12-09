@@ -477,6 +477,7 @@ function openModal(id, pushHistory = true){
 
   document.getElementById('modalHero').style.background = `linear-gradient(135deg,${cafe.c1},${cafe.c2})`;
   document.getElementById('modalEmoji').textContent = cafe.emoji;
+  document.getElementById('modalLabel').innerHTML = cardLabel(cafe.id);
   document.getElementById('modalTitle').textContent = cafe.name;
 
   document.getElementById('modalMeta').innerHTML = `
@@ -524,6 +525,7 @@ function openEvent(index, pushHistory = true){
 
   document.getElementById('modalHero').style.background = `linear-gradient(135deg,${event.c1},${event.c2})`;
   document.getElementById('modalEmoji').textContent = event.emoji;
+  document.getElementById('modalLabel').innerHTML = '';
   document.getElementById('modalTitle').textContent = event.title;
   document.getElementById('modalMeta').innerHTML = event.soon ? '<span class="pill price">Coming Soon</span>' : '';
   const descEl = document.getElementById('modalDesc');
@@ -563,6 +565,7 @@ function openInfo(key, pushHistory = true){
 
   document.getElementById('modalHero').style.background = `linear-gradient(135deg,${info.c1},${info.c2})`;
   document.getElementById('modalEmoji').textContent = info.emoji;
+  document.getElementById('modalLabel').innerHTML = '';
   document.getElementById('modalTitle').textContent = info.title;
   document.getElementById('modalMeta').innerHTML = '';
   document.getElementById('modalDesc').hidden = true;
