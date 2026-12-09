@@ -466,7 +466,9 @@ function openEvent(index, pushHistory = true){
   document.getElementById('modalEmoji').textContent = event.emoji;
   document.getElementById('modalTitle').textContent = event.title;
   document.getElementById('modalMeta').innerHTML = event.soon ? '<span class="pill price">Coming Soon</span>' : '';
-  document.getElementById('modalDesc').textContent = event.desc;
+  const descEl = document.getElementById('modalDesc');
+  descEl.textContent = event.desc;
+  descEl.hidden = false;
   document.getElementById('modalEventDate').textContent = event.date ? formatEventDate(event.date, 'long') : 'Menyusul';
   document.getElementById('modalEventPlace').textContent = event.place || 'Menyusul';
 
