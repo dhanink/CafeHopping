@@ -529,7 +529,7 @@ function renderEvents(){
     <article class="event-card">
       <div class="event-icon" style="background:linear-gradient(135deg,${e.c1},${e.c2})">${e.emoji}</div>
       <div class="event-info">
-        <h3>${escapeHtml(e.title)}${e.sample ? ' <span class="event-sample">Contoh</span>' : ''}</h3>
+        <h3>${escapeHtml(e.title)}${e.soon ? ' <span class="event-soon">Coming Soon</span>' : ''}</h3>
         <p>${escapeHtml(e.desc)}</p>
         <div class="event-meta">
           <span>📅 ${date}</span>

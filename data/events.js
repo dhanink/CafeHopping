@@ -1,6 +1,6 @@
 // Daftar event. Kosongkan jadi [] kalau tidak ada event, bagian Event otomatis hilang.
 // date  : format "2026-12-20" (kosongkan "" kalau belum pasti). Event yang sudah lewat otomatis hilang.
-// sample: true menampilkan label "Contoh". Hapus baris itu untuk event asli.
+// soon  : true menampilkan label "Coming Soon". Hapus baris itu kalau pendaftaran/jadwal sudah pasti.
 const EVENTS = [
   {
     title: "Manual Brew Competition",
@@ -10,7 +10,7 @@ const EVENTS = [
     emoji: "🏆",
     c1: "#FDE68A",
     c2: "#F59E0B",
-    sample: true
+    soon: true
   },
   {
     title: "Workshop Barista",
@@ -20,6 +20,6 @@ const EVENTS = [
     emoji: "☕",
     c1: "#C4B5FD",
     c2: "#7C3AED",
-    sample: true
+    soon: true
   }
 ];
