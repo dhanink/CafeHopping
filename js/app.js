@@ -427,7 +427,10 @@ function openModal(id, pushHistory = true){
     <span class="pill ${open?'open':'closed'}">${open?'● Buka':'● Tutup'}</span>
   `;
 
-  document.getElementById('modalDesc').textContent = getDescription(cafe);
+  // Deskripsi hanya untuk cafe New dan Promote
+  const descEl = document.getElementById('modalDesc');
+  descEl.textContent = PINNED_IDS.includes(cafe.id) ? getDescription(cafe) : '';
+  descEl.hidden = !descEl.textContent;
   document.getElementById('modalVibes').innerHTML = cafe.vibes.map(v=>`<span class="v">${v}</span>`).join('');
   document.getElementById('modalHours').textContent = formatHours(cafe);
   document.getElementById('modalPrice').textContent = cafe.price;
