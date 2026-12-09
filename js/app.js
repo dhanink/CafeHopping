@@ -299,8 +299,10 @@ function render(){
     return `
     <article class="card" style="animation-delay:${Math.min(i,20)*35}ms" data-id="${c.id}" onclick="openModal(${c.id})">
       <div class="card-top" style="background:linear-gradient(135deg,${c.c1},${c.c2})">
-        <span class="badge area">📍 ${c.area}</span>
-        <span class="badge rate">⭐ ${c.rating}</span>
+        <div class="badge-row">
+          <span class="badge area">📍 ${c.area}</span>
+          <span class="badge rate">⭐ ${c.rating}</span>
+        </div>
         <span class="emoji">${c.emoji}</span>
       </div>
       <div class="card-body">
@@ -353,7 +355,10 @@ function toast(msg){
 
 let currentModalCafeId = null;
 
-function openModal(id){
+// Buang sisa state popup kalau halaman di-reload saat popup terbuka
+if(history.state && history.state.cafeModal) history.replaceState(null, '');
+
+function openModal(id, pushHistory = true){
   const cafe = CAFES.find(c=>c.id === id);
   if(!cafe) return;
   currentModalCafeId = id;
@@ -400,16 +405,31 @@ function openModal(id){
   backdrop.classList.add('open');
   backdrop.setAttribute('aria-hidden', 'false');
   document.body.classList.add('modal-open');
-  setTimeout(()=>{ backdrop.querySelector('.modal').scrollTop = 0; }, 50);
+  setTimeout(()=>{ backdrop.querySelector('.modal-scroll').scrollTop = 0; }, 50);
+
+  // Tambah entri history supaya tombol back HP menutup popup
+  if(pushHistory) history.pushState({cafeModal: id}, '');
 }
 
-function closeModal(){
+function hideModal(){
   const backdrop = document.getElementById('modalBackdrop');
   backdrop.classList.remove('open');
   backdrop.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
   currentModalCafeId = null;
 }
+
+// Dipakai tombol ✕, tap di luar popup, dan Esc
+function closeModal(){
+  if(currentModalCafeId === null) return;
+  hideModal();
+  if(history.state && history.state.cafeModal) history.back();
+}
+
+window.addEventListener('popstate', (e)=>{
+  if(e.state && e.state.cafeModal) openModal(e.state.cafeModal, false);
+  else hideModal();
+});
 
 document.getElementById('modalBackdrop').addEventListener('click', (e)=>{
   if(e.target.id === 'modalBackdrop') closeModal();
