@@ -5,10 +5,9 @@
  */
 
 // 3 cafe berlabel "Promote" di urutan atas. Ganti angkanya dengan id cafe, urut dari kiri.
-// Label "New": isi dengan id cafe yang mau diberi label. Cafe baru yang ditambahkan tidak otomatis jadi New.
-const NEW_CAFE_ID = 167;
+// Label "New" otomatis ke cafe dengan id paling besar (yang terakhir ditambahkan).
 // Deskripsi di popup disusun otomatis. Mau tulis sendiri? Tambahkan desc:"..." di data cafenya.
-const PROMOTE_IDS = [168, 20, 75];
+const PROMOTE_IDS = [167, 20, 75];
 
 // Cafe Partner: diperlakukan seperti Promote (selalu di atas, ada deskripsi dan tombol social),
 // tapi urutannya di bawah Promote. Isi dengan id cafe, urut dari kiri.
@@ -20,7 +19,7 @@ const CERTIFIED_IDS = [166];
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
 const SOCIALS = {
-  168: { instagram: "beanthere.id", tiktok: "", whatsapp: "" }, // Bean There All Day (Promote)
+  167: { instagram: "beanthere.id", tiktok: "", whatsapp: "" }, // Bean There All Day (Promote)
   21: { instagram: "tetracoffee_", tiktok: "", whatsapp: "" }, // Tetra Coffee & Eatery (tidak lagi Promote)
   20: { instagram: "ambercoffeeroasters", tiktok: "", whatsapp: "" }, // Amber Coffee
   5:  { instagram: "calebsdough", tiktok: "", whatsapp: "" }, // Caleb's Boulangerie & Eatery (Partner)
@@ -70,6 +69,7 @@ const CAFES = [
   { id:39, name:"Kopi Kita Rooftop", area:"Pekanbaru", rating:4.5, price:"Rp15k–35k", vibes:["Rooftop","Industrial","Budget Friendly"], emoji:"🏗️", c1:"#CBD5E1", c2:"#475569", open:10, close:23, menu:"Kopi, Non-Kopi, Snack, View Jalanan Kota" },
   { id:40, name:"The Peak Rooftop Cafe", area:"Pekanbaru", rating:4.6, price:"Rp25k–55k", vibes:["Rooftop","Romantic","City View"], emoji:"⛰️", c1:"#FCD34D", c2:"#B45309", open:11, close:23, menu:"Kopi, Dinner, Dessert, Semi Outdoor" },
   { id:41, name:"Level Up Sky Cafe", area:"Pekanbaru", rating:4.5, price:"Rp20k–45k", vibes:["Rooftop","Live Music","Nongkrong"], emoji:"🎮", c1:"#A5B4FC", c2:"#4F46E5", open:11, close:23, menu:"Kopi Susu, Makanan Berat, Live Music" },
+  { id:42, name:"Kopi Pao", area:"Payung Sekaki", rating:4.3, price:"Rp20k–45k", vibes:["Traditional","Nongkrong","Family","Semi Outdoor"], emoji:"🥐", c1:"#FED7AA", c2:"#EA580C", open:7, close:22, menu:"Kopi, Roti Bakar, Kari, Makanan Berat" },
   { id:43, name:"Cloud Nine Rooftop", area:"Pekanbaru", rating:4.5, price:"Rp20k–45k", vibes:["Rooftop","Sunset View","Cozy"], emoji:"☁️", c1:"#FBCFE8", c2:"#DB2777", open:11, close:23, menu:"Kopi Specialty, Dessert, Makanan Ringan" },
   { id:44, name:"RAKKEN Coffee", area:"Simpang Baru", rating:4.7, price:"Rp20k–45k", vibes:["Japanese","Aesthetic","Community"], emoji:"🗾", c1:"#FCA5A5", c2:"#B91C1C", open:9, close:23, menu:"RAKKEN House Blend, Japanese-Inspired Coffee" },
   { id:45, name:"Laksamana Muda Coffee & Live Space", area:"Payung Sekaki", rating:4.6, price:"Rp20k–45k", vibes:["Live Music","Cozy","Family"], emoji:"🎤", c1:"#FDBA74", c2:"#C2410C", open:10, close:24, menu:"Kopi, Makanan, Live Band & DJ" },
@@ -102,6 +102,7 @@ const CAFES = [
   { id:72, name:"Warkop 777", area:"Pekanbaru", rating:4.3, price:"Rp8k–20k", vibes:["Warkop","Budget Friendly","Late Night","24 Jam"], emoji:"☕", c1:"#FCD34D", c2:"#A16207", open:0, close:24, menu:"Kopi, Mie Instan, Rokok" },
   { id:73, name:"Gaul Cafe", area:"Pekanbaru", rating:4.4, price:"Rp12k–30k", vibes:["Nongkrong","Cozy","Live Music"], emoji:"🎤", c1:"#C4B5FD", c2:"#5B21B6", open:10, close:24, menu:"Kopi, Makanan, Live Music" },
   { id:74, name:"Kumbara", area:"Payung Sekaki", rating:4.5, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","Nongkrong"], emoji:"🏺", c1:"#FDBA74", c2:"#C2410C", open:9, close:22, menu:"Kopi, Non-Kopi, Snack" },
+  { id:75, name:"30Something Coffee", area:"Sukajadi", rating:4.7, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","Instagramable","WFC Friendly"], emoji:"🍂", c1:"#FDBA74", c2:"#C2410C", open:8, close:23, menu:"Kopi, Dirty Latte, Pasta, Mont Blanc" },
   { id:76, name:"Bananaqu house", area:"Pekanbaru", rating:4.5, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","Nongkrong"], emoji:"🍌", c1:"#FDE68A", c2:"#B45309", open:10, close:22, menu:"Kopi, Banana-based drinks, Snack" },
   { id:77, name:"Sudut coffee", area:"Pekanbaru", rating:4.4, price:"Rp12k–30k", vibes:["Cozy","Budget Friendly","Nongkrong"], emoji:"☕", c1:"#FBCFE8", c2:"#BE185D", open:9, close:22, menu:"Kopi, Non-Kopi, Snack" },
   { id:78, name:"Daily Coffee and Tea", area:"Binawidya", rating:4.4, price:"Rp10k–25k", vibes:["Budget Friendly","Daily","Cozy"], emoji:"☕", c1:"#A5B4FC", c2:"#4338CA", open:16, close:22, menu:"Kopi, Teh, Snack" },
@@ -193,10 +194,8 @@ const CAFES = [
   { id:164, name:"Mit Coffee", area:"Pekanbaru Kota", rating:4.4, price:"Rp15k–35k", vibes:["WFC Friendly","Meeting Room","Cozy"], emoji:"☕", c1:"#6EE7B7", c2:"#047857", open:9, close:23, menu:"Kopi, Asian Taste, Snack, Private Meeting Room" },
   { id:165, name:"Whiz Prime Gamers Coffee", area:"Sudirman", rating:4.4, price:"Rp20k–40k", vibes:["Unique","Gamers","Modern"], emoji:"🎮", c1:"#C4B5FD", c2:"#5B21B6", open:7, close:22, menu:"Kopi Tema Gamers (Mobile Legends), Non-Kopi, Snack" },
   { id:166, name:"Mara Coffee Fundining", area:"Marpoyan Damai", rating:4.5, price:"Rp20k–45k", vibes:["Aesthetic","Instagramable","WFC Friendly"], emoji:"🏺", c1:"#FDE68A", c2:"#D97706", open:7, close:23, menu:"Kopi, Non-Kopi, Makanan Berat, Snack" },
-  { id:167, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" },
-  { id:42, name:"Kopi Pao", area:"Payung Sekaki", rating:4.3, price:"Rp20k–45k", vibes:["Traditional","Nongkrong","Family","Semi Outdoor"], emoji:"🥐", c1:"#FED7AA", c2:"#EA580C", open:7, close:22, menu:"Kopi, Roti Bakar, Kari, Makanan Berat" },
-  { id:75, name:"30Something Coffee", area:"Sukajadi", rating:4.7, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","Instagramable","WFC Friendly"], emoji:"🍂", c1:"#FDBA74", c2:"#C2410C", open:8, close:23, menu:"Kopi, Dirty Latte, Pasta, Mont Blanc" },
-  { id:168, name:"Bean There All Day", area:"Payung Sekaki", rating:4.6, price:"Rp25k–55k", vibes:["Cozy","Nongkrong","Aesthetic"], emoji:"🍝", c1:"#BBF7D0", c2:"#16A34A", open:7, close:23, menu:"Kopi, Pasta, Pizza, Chicken Nanban" }
+  { id:167, name:"Bean There All Day", area:"Payung Sekaki", rating:4.6, price:"Rp25k–55k", vibes:["Cozy","Nongkrong","Aesthetic"], emoji:"🍝", c1:"#BBF7D0", c2:"#16A34A", open:7, close:23, menu:"Kopi, Pasta, Pizza, Chicken Nanban" },
+  { id:168, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" }
 ];
 
 const AREA_TO_KECAMATAN = {

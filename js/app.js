@@ -273,7 +273,7 @@ function pad(n){ return String(n).padStart(2,'0'); }
 const CARD_AREA_LABEL = { "Marpoyan Damai": "Marpoyan", "Pekanbaru Kota": "Kota" };
 
 // Urutan card: cafe terbaru, lalu 3 Promote, sisanya diacak setiap halaman dibuka
-const NEW_ID = typeof NEW_CAFE_ID !== 'undefined' ? NEW_CAFE_ID : Math.max(...CAFES.map(c=>c.id));
+const NEW_ID = Math.max(...CAFES.map(c=>c.id));
 const PINNED_IDS = [...new Set([NEW_ID, ...PROMOTE_IDS, ...PARTNER_IDS])];
 
 function shuffle(list){
