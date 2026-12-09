@@ -573,7 +573,12 @@ document.getElementById('modalInfoOnly').addEventListener('click', (e)=>{
   if(!btn) return;
   setArea(btn.dataset.area);
   closeModal();
-  document.querySelector('.filters').scrollIntoView({ behavior:'smooth' });
+  // Tunggu popup tertutup (scroll halaman dikunci selama popup terbuka), lalu geser ke hasil
+  setTimeout(()=>{
+    const target = document.querySelector('#cafes .card') || document.getElementById('cafes');
+    const top = target.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top: Math.max(0, top), behavior:'smooth' });
+  }, 350);
 });
 
 function formatEventDate(date, month){
