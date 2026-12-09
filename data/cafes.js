@@ -5,9 +5,10 @@
  */
 
 // 3 cafe berlabel "Promote" di urutan atas. Ganti angkanya dengan id cafe, urut dari kiri.
-// Label "New" otomatis ke cafe dengan id paling besar (yang terakhir ditambahkan).
+// Label "New": isi dengan id cafe yang mau diberi label. Cafe baru yang ditambahkan tidak otomatis jadi New.
+const NEW_CAFE_ID = 167;
 // Deskripsi di popup disusun otomatis. Mau tulis sendiri? Tambahkan desc:"..." di data cafenya.
-const PROMOTE_IDS = [21, 20, 75];
+const PROMOTE_IDS = [168, 20, 75];
 
 // Cafe Partner: diperlakukan seperti Promote (selalu di atas, ada deskripsi dan tombol social),
 // tapi urutannya di bawah Promote. Isi dengan id cafe, urut dari kiri.
@@ -19,7 +20,8 @@ const CERTIFIED_IDS = [166];
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
 const SOCIALS = {
-  21: { instagram: "tetracoffee_", tiktok: "", whatsapp: "" }, // Tetra Coffee & Eatery
+  168: { instagram: "beanthere.id", tiktok: "", whatsapp: "" }, // Bean There All Day (Promote)
+  21: { instagram: "tetracoffee_", tiktok: "", whatsapp: "" }, // Tetra Coffee & Eatery (tidak lagi Promote)
   20: { instagram: "ambercoffeeroasters", tiktok: "", whatsapp: "" }, // Amber Coffee
   5:  { instagram: "calebsdough", tiktok: "", whatsapp: "" }, // Caleb's Boulangerie & Eatery (Partner)
   42: { instagram: "kopipao", tiktok: "", whatsapp: "" }, // Kopi Pao (Partner)
@@ -193,7 +195,8 @@ const CAFES = [
   { id:166, name:"Mara Coffee Fundining", area:"Marpoyan Damai", rating:4.5, price:"Rp20k–45k", vibes:["Aesthetic","Instagramable","WFC Friendly"], emoji:"🏺", c1:"#FDE68A", c2:"#D97706", open:7, close:23, menu:"Kopi, Non-Kopi, Makanan Berat, Snack" },
   { id:167, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" },
   { id:42, name:"Kopi Pao", area:"Payung Sekaki", rating:4.3, price:"Rp20k–45k", vibes:["Traditional","Nongkrong","Family","Semi Outdoor"], emoji:"🥐", c1:"#FED7AA", c2:"#EA580C", open:7, close:22, menu:"Kopi, Roti Bakar, Kari, Makanan Berat" },
-  { id:75, name:"30Something Coffee", area:"Sukajadi", rating:4.7, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","Instagramable","WFC Friendly"], emoji:"🍂", c1:"#FDBA74", c2:"#C2410C", open:8, close:23, menu:"Kopi, Dirty Latte, Pasta, Mont Blanc" }
+  { id:75, name:"30Something Coffee", area:"Sukajadi", rating:4.7, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","Instagramable","WFC Friendly"], emoji:"🍂", c1:"#FDBA74", c2:"#C2410C", open:8, close:23, menu:"Kopi, Dirty Latte, Pasta, Mont Blanc" },
+  { id:168, name:"Bean There All Day", area:"Payung Sekaki", rating:4.6, price:"Rp25k–55k", vibes:["Cozy","Nongkrong","Aesthetic"], emoji:"🍝", c1:"#BBF7D0", c2:"#16A34A", open:7, close:23, menu:"Kopi, Pasta, Pizza, Chicken Nanban" }
 ];
 
 const AREA_TO_KECAMATAN = {
