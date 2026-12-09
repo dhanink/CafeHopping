@@ -216,34 +216,46 @@
             <h2 id="modalTitle"></h2>
             <div class="modal-meta" id="modalMeta"></div>
             <p class="modal-desc" id="modalDesc"></p>
-            <div class="modal-vibes" id="modalVibes"></div>
-            <div class="modal-section">
-              <div class="modal-section-label">🕐 Jam Operasional</div>
-              <div class="modal-hours" id="modalHours"></div>
+            <div id="modalCafeOnly">
+              <div class="modal-vibes" id="modalVibes"></div>
+              <div class="modal-section">
+                <div class="modal-section-label">🕐 Jam Operasional</div>
+                <div class="modal-hours" id="modalHours"></div>
+              </div>
+              <div class="modal-section">
+                <div class="modal-section-label">💰 Kisaran Harga</div>
+                <div class="modal-price" id="modalPrice"></div>
+              </div>
+              <div class="modal-section">
+                <div class="modal-section-label">🍽️ Menu Andalan</div>
+                <div class="modal-menu" id="modalMenu"></div>
+              </div>
+              <div class="modal-section">
+                <div class="modal-section-label">📍 Lokasi</div>
+                <div class="modal-location" id="modalLocation"></div>
+              </div>
+              <div class="modal-actions">
+                <a
+                  class="modal-btn btn-map"
+                  id="modalMapBtn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >🗺️ Buka di Peta</a
+                >
+                <button class="modal-btn btn-fav" id="modalFavBtn" type="button">
+                  🤍 Favorit
+                </button>
+              </div>
             </div>
-            <div class="modal-section">
-              <div class="modal-section-label">💰 Kisaran Harga</div>
-              <div class="modal-price" id="modalPrice"></div>
-            </div>
-            <div class="modal-section">
-              <div class="modal-section-label">🍽️ Menu Andalan</div>
-              <div class="modal-menu" id="modalMenu"></div>
-            </div>
-            <div class="modal-section">
-              <div class="modal-section-label">📍 Lokasi</div>
-              <div class="modal-location" id="modalLocation"></div>
-            </div>
-            <div class="modal-actions">
-              <a
-                class="modal-btn btn-map"
-                id="modalMapBtn"
-                target="_blank"
-                rel="noopener noreferrer"
-                >🗺️ Buka di Peta</a
-              >
-              <button class="modal-btn btn-fav" id="modalFavBtn" type="button">
-                🤍 Favorit
-              </button>
+            <div id="modalEventOnly" hidden>
+              <div class="modal-section">
+                <div class="modal-section-label">📅 Jadwal</div>
+                <div class="modal-hours" id="modalEventDate"></div>
+              </div>
+              <div class="modal-section">
+                <div class="modal-section-label">📍 Tempat</div>
+                <div class="modal-location" id="modalEventPlace"></div>
+              </div>
             </div>
           </div>
         </div>
