@@ -30,7 +30,7 @@
     />
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=20261210g" />
+    <link rel="stylesheet" href="css/style.css?v=20261210h" />
   </head>
   <body>
     <nav id="navbar">
@@ -67,7 +67,7 @@
         <input
           type="text"
           id="search"
-          placeholder="Cari nama cafe, kecamatan, atau menu..."
+          placeholder="Cari nama cafe, area, atau menu..."
           autocomplete="off"
         />
         <button
@@ -81,7 +81,7 @@
       </div>
       <div class="stats">
         <button class="stat" type="button" onclick="openInfo('cafe')"><span id="countCafe">0</span> cafe terkurasi</button>
-        <button class="stat" type="button" onclick="openInfo('area')"><span id="countArea">0</span> kecamatan</button>
+        <button class="stat" type="button" onclick="openInfo('area')"><span id="countArea">0</span> area</button>
         <button class="stat" type="button" onclick="openInfo('senja')"><span>100%</span> anak senja approved</button>
       </div>
     </header>
@@ -102,7 +102,7 @@
                 <span class="filter-count-badge" id="filterCount">0</span>
               </div>
               <div class="filter-sub" id="filterSub">
-                Ketuk untuk pilih kecamatan &amp; vibe
+                Ketuk untuk pilih area &amp; vibe
               </div>
             </div>
           </div>
@@ -118,7 +118,7 @@
                 <span class="label-badge" style="background: var(--yellow)"
                   >📍</span
                 >
-                <span>Kecamatan</span>
+                <span>Area</span>
               </div>
               <div class="chips-wrap" id="areaWrap">
                 <button
@@ -267,8 +267,8 @@
     <div class="toast" id="toast">Mantap! 🎉</div>
 
     <!-- Load Data lalu Load App -->
-    <script src="data/cafes.js?v=20261210g"></script>
-    <script src="data/events.js?v=20261210g"></script>
-    <script src="js/app.js?v=20261210g"></script>
+    <script src="data/cafes.js?v=20261210h"></script>
+    <script src="data/events.js?v=20261210h"></script>
+    <script src="js/app.js?v=20261210h"></script>
   </body>
 </html>

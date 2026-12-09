@@ -208,7 +208,7 @@ function updateFilterSub(){
   const sub = document.getElementById('filterSub');
   if(!sub) return;
   const parts = [];
-  parts.push(state.area !== 'Semua' ? state.area : 'Semua kecamatan');
+  parts.push(state.area !== 'Semua' ? state.area : 'Semua area');
   parts.push(state.vibe !== 'Semua' ? vibeLabel(state.vibe) : 'Semua vibe');
   sub.textContent = parts.join(' · ');
 }
@@ -269,7 +269,7 @@ function formatHours(c){
 }
 function pad(n){ return String(n).padStart(2,'0'); }
 
-// Nama kecamatan yang dipendekkan khusus untuk badge di card
+// Nama area yang dipendekkan khusus untuk badge di card
 const CARD_AREA_LABEL = { "Marpoyan Damai": "Marpoyan", "Pekanbaru Kota": "Kota" };
 
 // Urutan card: cafe terbaru, lalu 3 Promote, sisanya diacak setiap halaman dibuka
@@ -497,7 +497,7 @@ function openModal(id, pushHistory = true){
   document.getElementById('modalPrice').textContent = cafe.price;
   document.getElementById('modalMenu').textContent = cafe.menu;
 
-  let locHtml = cafe.area === 'Belum Dicek' ? 'Kecamatan belum dicek' : `Kecamatan ${cafe.area}`;
+  let locHtml = cafe.area === 'Belum Dicek' ? 'Area belum dicek' : `Area ${cafe.area}`;
   if(cafe.kelurahan && cafe.kelurahan !== cafe.area) locHtml += `<small>Kelurahan/Jalan: ${cafe.kelurahan}</small>`;
   if(cafe.lat && cafe.lng) locHtml += `<small>Koordinat: ${cafe.lat}, ${cafe.lng}</small>`;
   document.getElementById('modalLocation').innerHTML = locHtml;
@@ -544,12 +544,12 @@ function openInfo(key, pushHistory = true){
   const info = {
     cafe: {
       emoji:'☕', c1:'#FDE68A', c2:'#F59E0B', title:`${CAFES.length} Cafe Terkurasi`,
-      html:`<p class="info-text">Daftar ini dikumpulkan dan dipilih satu per satu oleh tim Ngopi Yok, bukan hasil salin otomatis dari mesin pencari. Data seperti kecamatan, jam buka, dan menu dicocokkan ke Google Maps secara bertahap.</p>
-        <p class="info-text">${belum ? `Saat ini <b>${belum} cafe</b> masih berstatus "Belum Dicek" untuk kecamatannya. ` : ''}Kalau ada data yang keliru atau cafe yang belum masuk, kabari lewat tombol Contact di bawah halaman.</p>`
+      html:`<p class="info-text">Daftar ini dikumpulkan dan dipilih satu per satu oleh tim Ngopi Yok, bukan hasil salin otomatis dari mesin pencari. Data seperti area, jam buka, dan menu dicocokkan ke Google Maps secara bertahap.</p>
+        <p class="info-text">${belum ? `Saat ini <b>${belum} cafe</b> masih berstatus "Belum Dicek" untuk area-nya. ` : ''}Kalau ada data yang keliru atau cafe yang belum masuk, kabari lewat tombol Contact di bawah halaman.</p>`
     },
     area: {
-      emoji:'📍', c1:'#BFDBFE', c2:'#3B82F6', title:`${areas.length} Kecamatan`,
-      html:`<p class="info-text">Tap salah satu kecamatan untuk menampilkan cafe di sana saja.</p>
+      emoji:'📍', c1:'#BFDBFE', c2:'#3B82F6', title:`${areas.length} Area`,
+      html:`<p class="info-text">Tap salah satu area untuk menampilkan cafe di sana saja.</p>
         <div class="info-areas">${areas.map(a=>{
           const n = CAFES.filter(c=>c.area === a).length;
           return `<button type="button" class="info-area" data-area="${escapeHtml(a)}">${escapeHtml(a)} <b>${n}</b></button>`;

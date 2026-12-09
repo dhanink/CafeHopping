@@ -5,7 +5,7 @@ Cafe hopping anti-bingung buat anak Pekanbaru & Riau.
 
 
 # ✨ Fitur
-Filter berdasarkan kecamatan — cari cafe yang deket sama lokasi kamu aja.
+Filter berdasarkan area — cari cafe yang deket sama lokasi kamu aja.
 
 Filter berdasarkan vibe — WFC, nongkrong, estetik, outdoor, ramah dompet, live music, atau tenang.
 
@@ -13,7 +13,7 @@ Pencarian real-time — cari berdasarkan nama cafe, menu andalan, atau alamat.
 
 Modal detail — klik kartu cafe buat lihat jam buka, kisaran harga, menu andalan, alamat lengkap, dan tombol langsung ke Google Maps.
 
-Statistik otomatis — jumlah cafe dan kecamatan yang terdaftar dihitung langsung dari data.
+Statistik otomatis — jumlah cafe dan area yang terdaftar dihitung langsung dari data.
 
 Responsif — enak dipakai di HP maupun desktop.
 
