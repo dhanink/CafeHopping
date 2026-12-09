@@ -299,20 +299,62 @@ function cardLabel(id){
   return '';
 }
 
+// Pencarian toleran typo: dipakai hanya kalau pencarian biasa tidak menemukan apa-apa
+function normalizeText(t){
+  return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+// Jarak edit (huruf keliru, kurang, lebih, atau dua huruf tertukar), berhenti dini kalau melebihi batas
+function editDistance(a, b, max){
+  if(Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2 = null, prev = Array.from({length: b.length + 1}, (_, j)=>j);
+  for(let i = 1; i <= a.length; i++){
+    const cur = [i];
+    let rowMin = i;
+    for(let j = 1; j <= b.length; j++){
+      let v = Math.min(prev[j] + 1, cur[j-1] + 1, prev[j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+      if(prev2 && i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) v = Math.min(v, prev2[j-2] + 1);
+      cur[j] = v;
+      if(v < rowMin) rowMin = v;
+    }
+    if(rowMin > max) return max + 1;
+    prev2 = prev; prev = cur;
+  }
+  return prev[b.length];
+}
+
+// q cocok dengan awal salah satu kata di text, walau ada typo? (minimal 4 huruf)
+function fuzzyMatch(text, q){
+  if(q.length < 4) return false;
+  const max = q.length >= 9 ? 2 : 1;
+  for(let i = 0; i < text.length; i++){
+    if(i > 0 && text[i-1] !== ' ') continue;
+    for(let len = q.length - max; len <= q.length + max; len++){
+      if(i + len <= text.length && editDistance(q, text.slice(i, i + len), max) <= max) return true;
+    }
+  }
+  return false;
+}
+
 function render(){
   const grid = document.getElementById('cafes');
   const q = state.q.toLowerCase().trim();
-  const list = ORDERED_CAFES.filter(c=>{
+  const fq = normalizeText(q);
+  const matches = (c, fuzzy)=>{
     const okArea = state.area === "Semua" || c.area === state.area;
     const okVibe = state.vibe === "Semua" || (VIBE_BY_KEY[state.vibe] ? VIBE_BY_KEY[state.vibe].test(c) : true);
-    const okQ = !q || c.name.toLowerCase().includes(q)
-                     || c.area.toLowerCase().includes(q)
-                     || (c.kelurahan && c.kelurahan.toLowerCase().includes(q))
-                     || c.menu.toLowerCase().includes(q)
-                     || c.vibes.some(v=>v.toLowerCase().includes(q))
-                     || VIBE_FILTERS.some(f=>f.label.toLowerCase().includes(q) && f.test(c));
+    const okQ = !q || (fuzzy
+      ? fuzzyMatch(normalizeText(c.name), fq) || fuzzyMatch(normalizeText(c.area), fq)
+      : c.name.toLowerCase().includes(q)
+        || c.area.toLowerCase().includes(q)
+        || (c.kelurahan && c.kelurahan.toLowerCase().includes(q))
+        || c.menu.toLowerCase().includes(q)
+        || c.vibes.some(v=>v.toLowerCase().includes(q))
+        || VIBE_FILTERS.some(f=>f.label.toLowerCase().includes(q) && f.test(c)));
     return okArea && okVibe && okQ;
-  });
+  };
+  let list = ORDERED_CAFES.filter(c=>matches(c, false));
+  if(!list.length && q) list = ORDERED_CAFES.filter(c=>matches(c, true));
 
   document.getElementById('countCafe').textContent = CAFES.length;
   document.getElementById('countArea').textContent = AREAS.filter(x=>x !== 'Semua' && x !== 'Belum Dicek').length;
