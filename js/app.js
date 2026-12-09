@@ -328,7 +328,7 @@ function render(){
       <div class="card-top" style="background:linear-gradient(135deg,${c.c1},${c.c2})">
         <div class="badge-row">
           <span class="badge area"><span class="pin">📍 </span>${CARD_AREA_LABEL[c.area] || c.area}</span>
-          <span class="badge rate">⭐ ${c.rating}</span>
+          <span class="badge rate">★ ${c.rating}</span>
         </div>
         <span class="emoji">${c.emoji}</span>
         ${cardLabel(c.id)}
@@ -400,7 +400,7 @@ function openModal(id, pushHistory = true){
 
   document.getElementById('modalMeta').innerHTML = `
     <span class="pill">📍 ${cafe.area}</span>
-    <span class="pill rate">⭐ ${cafe.rating}</span>
+    <span class="pill rate">★ ${cafe.rating}</span>
     <span class="pill price">${cafe.price}</span>
     <span class="pill ${open?'open':'closed'}">${open?'● Buka':'● Tutup'}</span>
   `;
