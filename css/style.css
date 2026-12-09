@@ -1174,6 +1174,11 @@ footer .heart {
 .modal-body {
   padding: 20px 22px 24px;
 }
+.modal-desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
 
 .modal-body h2 {
   font-family: "Space Grotesk", sans-serif;

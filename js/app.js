@@ -389,6 +389,28 @@ let currentModalCafeId = null;
 // Buang sisa state popup kalau halaman di-reload saat popup terbuka
 if(history.state && history.state.cafeModal) history.replaceState(null, '');
 
+// Deskripsi singkat popup: disusun dari data cafe, kecuali cafe punya desc sendiri
+const DESC_TRAITS = { "Cozy":"nyaman", "Aesthetic":"estetik", "Modern":"modern", "Minimalist":"minimalis", "Industrial":"bergaya industrial", "Vintage":"vintage", "Traditional":"tradisional", "Elegant":"elegan", "Unique":"unik", "Warm":"hangat", "Colorful":"penuh warna" };
+const DESC_USES = { "WFC Friendly":"kerja atau nugas", "Nongkrong":"nongkrong", "Family":"kumpul keluarga", "Romantic":"nge-date", "OOTD Spot":"foto-foto", "Instagramable":"foto-foto", "Community":"kumpul komunitas" };
+const DESC_FEATURES = { "Outdoor":"area outdoor", "Semi Outdoor":"area semi outdoor", "Rooftop":"rooftop", "Live Music":"live music", "Karaoke":"karaoke", "Meeting Room":"ruang meeting", "Drive Thru":"layanan drive thru", "Sunset View":"view sunset", "City View":"pemandangan kota", "City Light":"pemandangan lampu kota", "River View":"view sungai" };
+
+function joinWords(words){
+  return words.length < 2 ? words.join('') : words.slice(0,-1).join(', ') + ' dan ' + words[words.length-1];
+}
+
+function getDescription(cafe){
+  if(cafe.desc) return cafe.desc;
+  const pick = (map, max)=>[...new Set(cafe.vibes.map(v=>map[v]).filter(Boolean))].slice(0, max);
+  const traits = pick(DESC_TRAITS, 2), uses = pick(DESC_USES, 3), features = pick(DESC_FEATURES, 3);
+  const area = cafe.area === 'Belum Dicek' ? 'Pekanbaru' : cafe.area;
+  const text = [`Tempat ngopi ${traits.length ? joinWords(traits) + ' ' : ''}di ${area}.`];
+  if(uses.length) text.push(`Cocok buat ${joinWords(uses)}.`);
+  if(features.length) text.push(`Ada ${joinWords(features)}.`);
+  if(cafe.open === 0 && cafe.close >= 24) text.push('Buka 24 jam.');
+  if(cafe.vibes.includes('Budget Friendly')) text.push('Harganya ramah di kantong.');
+  return text.join(' ');
+}
+
 function openModal(id, pushHistory = true){
   const cafe = CAFES.find(c=>c.id === id);
   if(!cafe) return;
@@ -408,6 +430,7 @@ function openModal(id, pushHistory = true){
     <span class="pill ${open?'open':'closed'}">${open?'● Buka':'● Tutup'}</span>
   `;
 
+  document.getElementById('modalDesc').textContent = getDescription(cafe);
   document.getElementById('modalVibes').innerHTML = cafe.vibes.map(v=>`<span class="v">${v}</span>`).join('');
   document.getElementById('modalHours').textContent = formatHours(cafe);
   document.getElementById('modalPrice').textContent = cafe.price;
