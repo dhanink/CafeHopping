@@ -851,8 +851,8 @@ header.hero {
 }
 .badge.area {
   min-width: 0;
-  white-space: normal;
-  border-radius: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .badge.rate {
   flex-shrink: 0;
@@ -1370,6 +1370,9 @@ body.modal-open {
     right: 7px;
     gap: 4px;
   }
+  .badge .pin {
+    display: none;
+  }
   .card-body {
     padding: 10px 11px 12px;
   }
@@ -1487,5 +1490,17 @@ body.modal-open {
   .modal-location {
     font-size: 0.8rem;
     padding: 10px 11px;
+  }
+}
+
+/* HP layar sangat kecil: badge diperkecil supaya nama kecamatan muat */
+@media (max-width: 359px) {
+  .badge {
+    font-size: 0.5rem;
+    padding: 3px 5px;
+  }
+  .badge-row {
+    left: 5px;
+    right: 5px;
   }
 }

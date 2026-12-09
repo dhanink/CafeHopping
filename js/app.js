@@ -269,6 +269,9 @@ function formatHours(c){
 }
 function pad(n){ return String(n).padStart(2,'0'); }
 
+// Nama kecamatan yang dipendekkan khusus untuk badge di card
+const CARD_AREA_LABEL = { "Marpoyan Damai": "Marpoyan", "Pekanbaru Kota": "Kota" };
+
 function render(){
   const grid = document.getElementById('cafes');
   const q = state.q.toLowerCase().trim();
@@ -300,7 +303,7 @@ function render(){
     <article class="card" style="animation-delay:${Math.min(i,20)*35}ms" data-id="${c.id}" onclick="openModal(${c.id})">
       <div class="card-top" style="background:linear-gradient(135deg,${c.c1},${c.c2})">
         <div class="badge-row">
-          <span class="badge area">📍 ${c.area}</span>
+          <span class="badge area"><span class="pin">📍 </span>${CARD_AREA_LABEL[c.area] || c.area}</span>
           <span class="badge rate">⭐ ${c.rating}</span>
         </div>
         <span class="emoji">${c.emoji}</span>
