@@ -30,7 +30,7 @@
     />
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=20261209j" />
+    <link rel="stylesheet" href="css/style.css?v=20261209k" />
   </head>
   <body>
     <nav id="navbar">
@@ -80,9 +80,9 @@
         </button>
       </div>
       <div class="stats">
-        <div class="stat"><span id="countCafe">0</span> cafe terkurasi</div>
-        <div class="stat"><span id="countArea">0</span> kecamatan</div>
-        <div class="stat"><span>100%</span> anak senja approved</div>
+        <button class="stat" type="button" onclick="openInfo('cafe')"><span id="countCafe">0</span> cafe terkurasi</button>
+        <button class="stat" type="button" onclick="openInfo('area')"><span id="countArea">0</span> kecamatan</button>
+        <button class="stat" type="button" onclick="openInfo('senja')"><span>100%</span> anak senja approved</button>
       </div>
     </header>
 
@@ -248,6 +248,7 @@
                 </button>
               </div>
             </div>
+            <div id="modalInfoOnly" hidden></div>
             <div id="modalEventOnly" hidden>
               <div class="modal-section">
                 <div class="modal-section-label">📅 Jadwal</div>
@@ -266,8 +267,8 @@
     <div class="toast" id="toast">Mantap! 🎉</div>
 
     <!-- Load Data lalu Load App -->
-    <script src="data/cafes.js?v=20261209j"></script>
-    <script src="data/events.js?v=20261209j"></script>
-    <script src="js/app.js?v=20261209j"></script>
+    <script src="data/cafes.js?v=20261209k"></script>
+    <script src="data/events.js?v=20261209k"></script>
+    <script src="js/app.js?v=20261209k"></script>
   </body>
 </html>

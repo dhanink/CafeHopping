@@ -533,6 +533,49 @@ function openEvent(index, pushHistory = true){
   showModal({type:'event', id:index}, pushHistory);
 }
 
+// Popup info dari tulisan di bawah kolom pencarian
+function openInfo(key, pushHistory = true){
+  const belum = CAFES.filter(c=>c.area === 'Belum Dicek').length;
+  const areas = AREAS.filter(a=>a !== 'Semua' && a !== 'Belum Dicek');
+  const info = {
+    cafe: {
+      emoji:'☕', c1:'#FDE68A', c2:'#F59E0B', title:`${CAFES.length} Cafe Terkurasi`,
+      html:`<p class="info-text">Daftar ini dikumpulkan dan dipilih satu per satu oleh tim Ngopi Yok, bukan hasil salin otomatis dari mesin pencari. Data seperti kecamatan, jam buka, dan menu dicocokkan ke Google Maps secara bertahap.</p>
+        <p class="info-text">${belum ? `Saat ini <b>${belum} cafe</b> masih berstatus "Belum Dicek" untuk kecamatannya. ` : ''}Kalau ada data yang keliru atau cafe yang belum masuk, kabari lewat tombol Contact di bawah halaman.</p>`
+    },
+    area: {
+      emoji:'📍', c1:'#BFDBFE', c2:'#3B82F6', title:`${areas.length} Kecamatan`,
+      html:`<p class="info-text">Tap salah satu kecamatan untuk menampilkan cafe di sana saja.</p>
+        <div class="info-areas">${areas.map(a=>{
+          const n = CAFES.filter(c=>c.area === a).length;
+          return `<button type="button" class="info-area" data-area="${escapeHtml(a)}">${escapeHtml(a)} <b>${n}</b></button>`;
+        }).join('')}</div>`
+    },
+    senja: {
+      emoji:'🌇', c1:'#FBCFE8', c2:'#F472B6', title:'Anak Senja Approved',
+      html:`<p class="info-text">Ini klaim santai dari kami. Tempat di sini dipilih buat yang suka ngopi dan nongkrong sampai sore atau malam, bukan penilaian resmi atau hasil survei.</p>
+        <p class="info-text">Kalau menurut kamu ada cafe yang kurang cocok, kasih tahu kami.</p>`
+    }
+  }[key];
+  if(!info) return;
+
+  document.getElementById('modalHero').style.background = `linear-gradient(135deg,${info.c1},${info.c2})`;
+  document.getElementById('modalEmoji').textContent = info.emoji;
+  document.getElementById('modalTitle').textContent = info.title;
+  document.getElementById('modalMeta').innerHTML = '';
+  document.getElementById('modalDesc').hidden = true;
+  document.getElementById('modalInfoOnly').innerHTML = info.html;
+  showModal({type:'info', id:key}, pushHistory);
+}
+
+document.getElementById('modalInfoOnly').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.info-area');
+  if(!btn) return;
+  setArea(btn.dataset.area);
+  closeModal();
+  document.querySelector('.filters').scrollIntoView({ behavior:'smooth' });
+});
+
 function formatEventDate(date, month){
   return new Date(date + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month, year:'numeric' });
 }
@@ -540,6 +583,7 @@ function formatEventDate(date, month){
 function showModal(modal, pushHistory){
   document.getElementById('modalCafeOnly').hidden = modal.type !== 'cafe';
   document.getElementById('modalEventOnly').hidden = modal.type !== 'event';
+  document.getElementById('modalInfoOnly').hidden = modal.type !== 'info';
 
   const backdrop = document.getElementById('modalBackdrop');
   backdrop.classList.add('open');
@@ -569,6 +613,7 @@ window.addEventListener('popstate', (e)=>{
   const modal = e.state && e.state.modal;
   if(!modal) hideModal();
   else if(modal.type === 'event') openEvent(modal.id, false);
+  else if(modal.type === 'info') openInfo(modal.id, false);
   else openModal(modal.id, false);
 });
 
