@@ -12,9 +12,9 @@ const PROMOTE_IDS = [21, 20, 5];
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
 const SOCIALS = {
-  21: { instagram: "", tiktok: "", whatsapp: "" }, // Tetra Coffee & Eatery
-  20: { instagram: "", tiktok: "", whatsapp: "" }, // Amber Coffee
-  5:  { instagram: "", tiktok: "", whatsapp: "" }  // Caleb's Boulangerie & Eatery
+  21: { instagram: "tetracoffee_", tiktok: "", whatsapp: "" }, // Tetra Coffee & Eatery
+  20: { instagram: "ambercoffeeroasters", tiktok: "", whatsapp: "" }, // Amber Coffee
+  5:  { instagram: "calebsdough", tiktok: "", whatsapp: "" }  // Caleb's Boulangerie & Eatery
 };
 
 const CAFES = [
