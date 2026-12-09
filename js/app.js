@@ -384,10 +384,8 @@ function toast(msg){
   toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
 }
 
-let currentModalCafeId = null;
-
 // Buang sisa state popup kalau halaman di-reload saat popup terbuka
-if(history.state && history.state.cafeModal) history.replaceState(null, '');
+if(history.state && history.state.modal) history.replaceState(null, '');
 
 // Deskripsi singkat popup: disusun dari data cafe, kecuali cafe punya desc sendiri
 const DESC_TRAITS = { "Cozy":"nyaman", "Aesthetic":"estetik", "Modern":"modern", "Minimalist":"minimalis", "Industrial":"bergaya industrial", "Vintage":"vintage", "Traditional":"tradisional", "Elegant":"elegan", "Unique":"unik", "Warm":"hangat", "Colorful":"penuh warna" };
@@ -414,7 +412,6 @@ function getDescription(cafe){
 function openModal(id, pushHistory = true){
   const cafe = CAFES.find(c=>c.id === id);
   if(!cafe) return;
-  currentModalCafeId = id;
 
   const open = isOpen(cafe);
   const fav = state.favs.has(cafe.id);
@@ -455,6 +452,32 @@ function openModal(id, pushHistory = true){
     favBtn.innerHTML = nowFav ? '❤️ Tersimpan' : '🤍 Favorit';
   };
 
+  showModal({type:'cafe', id}, pushHistory);
+}
+
+function openEvent(index, pushHistory = true){
+  const event = EVENTS[index];
+  if(!event) return;
+
+  document.getElementById('modalHero').style.background = `linear-gradient(135deg,${event.c1},${event.c2})`;
+  document.getElementById('modalEmoji').textContent = event.emoji;
+  document.getElementById('modalTitle').textContent = event.title;
+  document.getElementById('modalMeta').innerHTML = event.soon ? '<span class="pill price">Coming Soon</span>' : '';
+  document.getElementById('modalDesc').textContent = event.desc;
+  document.getElementById('modalEventDate').textContent = event.date ? formatEventDate(event.date, 'long') : 'Menyusul';
+  document.getElementById('modalEventPlace').textContent = event.place || 'Menyusul';
+
+  showModal({type:'event', id:index}, pushHistory);
+}
+
+function formatEventDate(date, month){
+  return new Date(date + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month, year:'numeric' });
+}
+
+function showModal(modal, pushHistory){
+  document.getElementById('modalCafeOnly').hidden = modal.type !== 'cafe';
+  document.getElementById('modalEventOnly').hidden = modal.type !== 'event';
+
   const backdrop = document.getElementById('modalBackdrop');
   backdrop.classList.add('open');
   backdrop.setAttribute('aria-hidden', 'false');
@@ -462,7 +485,7 @@ function openModal(id, pushHistory = true){
   setTimeout(()=>{ backdrop.querySelector('.modal-scroll').scrollTop = 0; }, 50);
 
   // Tambah entri history supaya tombol back HP menutup popup
-  if(pushHistory) history.pushState({cafeModal: id}, '');
+  if(pushHistory) history.pushState({modal}, '');
 }
 
 function hideModal(){
@@ -470,19 +493,20 @@ function hideModal(){
   backdrop.classList.remove('open');
   backdrop.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
-  currentModalCafeId = null;
 }
 
 // Dipakai tombol ✕, tap di luar popup, dan Esc
 function closeModal(){
-  if(currentModalCafeId === null) return;
+  if(!document.getElementById('modalBackdrop').classList.contains('open')) return;
   hideModal();
-  if(history.state && history.state.cafeModal) history.back();
+  if(history.state && history.state.modal) history.back();
 }
 
 window.addEventListener('popstate', (e)=>{
-  if(e.state && e.state.cafeModal) openModal(e.state.cafeModal, false);
-  else hideModal();
+  const modal = e.state && e.state.modal;
+  if(!modal) hideModal();
+  else if(modal.type === 'event') openEvent(modal.id, false);
+  else openModal(modal.id, false);
 });
 
 document.getElementById('modalBackdrop').addEventListener('click', (e)=>{
@@ -524,10 +548,10 @@ function renderEvents(){
   document.getElementById('eventList').innerHTML = list.map(e=>{
     // Tanggal dan tempat hanya ditampilkan kalau sudah diisi
     const info = [];
-    if(e.date) info.push('📅 ' + new Date(e.date + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' }));
+    if(e.date) info.push('📅 ' + formatEventDate(e.date, 'short'));
     if(e.place) info.push('📍 ' + escapeHtml(e.place));
     return `
-    <article class="event-card">
+    <article class="event-card" role="button" tabindex="0" onclick="openEvent(${EVENTS.indexOf(e)})" onkeydown="if(event.key==='Enter') this.click()">
       <div class="event-icon" style="background:linear-gradient(135deg,${e.c1},${e.c2})">${e.emoji}</div>
       <div class="event-info">
         <h3>${escapeHtml(e.title)}</h3>
@@ -536,6 +560,7 @@ function renderEvents(){
           ${info.map(t=>`<span>${t}</span>`).join('')}
         </div>
       </div>
+      <span class="event-arrow" aria-hidden="true">›</span>
     </article>`;
   }).join('');
 }
