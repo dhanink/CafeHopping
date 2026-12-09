@@ -9,6 +9,14 @@
 // Deskripsi di popup disusun otomatis. Mau tulis sendiri? Tambahkan desc:"..." di data cafenya.
 const PROMOTE_IDS = [21, 20, 5];
 
+// Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
+// Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
+const SOCIALS = {
+  21: { instagram: "", tiktok: "", whatsapp: "" }, // Tetra Coffee & Eatery
+  20: { instagram: "", tiktok: "", whatsapp: "" }, // Amber Coffee
+  5:  { instagram: "", tiktok: "", whatsapp: "" }  // Caleb's Boulangerie & Eatery
+};
+
 const CAFES = [
   { id:1, name:"One Refinery Coffee Shop", area:"Delima", rating:4.6, price:"Rp15k–35k", vibes:["Aesthetic","Nongkrong","Cozy"], emoji:"☕", c1:"#FFD93D", c2:"#FFA94D", open:8, close:22, menu:"Nasi Goreng, Pisang Goreng Coklat Keju, aneka kopi & non-kopi" },
   { id:2, name:"Espaco Coffee and Eatery", area:"Sukajadi", rating:4.6, price:"Rp18k–40k", vibes:["Aesthetic","Nongkrong","Cozy"], emoji:"🍽️", c1:"#A78BFA", c2:"#7C3AED", open:8, close:23, menu:"Tongseng Ayam, Nasi Goreng Kari, Spaghetti Aglio Olio" },

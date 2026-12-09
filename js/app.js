@@ -409,6 +409,21 @@ function getDescription(cafe){
   return text.join(' ');
 }
 
+// Tombol social media, hanya untuk cafe Promote yang akunnya sudah diisi
+function renderSocial(cafe){
+  const box = document.getElementById('modalSocial');
+  const s = (PROMOTE_IDS.includes(cafe.id) && typeof SOCIALS !== 'undefined' && SOCIALS[cafe.id]) || {};
+  const clean = v => String(v || '').trim().replace(/^@/, '');
+  const links = [];
+  if(clean(s.instagram)) links.push(['Instagram', 'https://www.instagram.com/' + encodeURIComponent(clean(s.instagram))]);
+  if(clean(s.tiktok)) links.push(['TikTok', 'https://www.tiktok.com/@' + encodeURIComponent(clean(s.tiktok))]);
+  const wa = String(s.whatsapp || '').replace(/\D/g, '');
+  if(wa) links.push(['WhatsApp', 'https://wa.me/' + wa]);
+  box.innerHTML = links.map(([name, url])=>
+    `<a class="social-btn" href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
+  box.hidden = !links.length;
+}
+
 function openModal(id, pushHistory = true){
   const cafe = CAFES.find(c=>c.id === id);
   if(!cafe) return;
@@ -431,6 +446,7 @@ function openModal(id, pushHistory = true){
   const descEl = document.getElementById('modalDesc');
   descEl.textContent = PINNED_IDS.includes(cafe.id) ? getDescription(cafe) : '';
   descEl.hidden = !descEl.textContent;
+  renderSocial(cafe);
   document.getElementById('modalVibes').innerHTML = cafe.vibes.map(v=>`<span class="v">${v}</span>`).join('');
   document.getElementById('modalHours').textContent = formatHours(cafe);
   document.getElementById('modalPrice').textContent = cafe.price;
