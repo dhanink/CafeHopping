@@ -859,6 +859,15 @@ header.hero {
   background: var(--yellow);
   color: #111;
 }
+.star {
+  width: 1.4em;
+  height: 1.4em;
+  vertical-align: -0.3em;
+  fill: #ff9f00;
+  stroke: #111;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
 .card-label {
   position: absolute;
   left: 10px;

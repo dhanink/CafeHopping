@@ -290,6 +290,9 @@ const ORDERED_CAFES = [
   ...shuffle(CAFES.filter(c=>!PINNED_IDS.includes(c.id)))
 ];
 
+// Bintang rating: emas dengan outline hitam
+const STAR_ICON = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.100-5.9 3.100 1.2-6.500-4.8-4.600 6.6-.9z"/></svg>';
+
 function cardLabel(id){
   if(id === NEW_ID) return '<span class="card-label new">New</span>';
   if(PROMOTE_IDS.includes(id)) return '<span class="card-label promote">Promote</span>';
@@ -328,7 +331,7 @@ function render(){
       <div class="card-top" style="background:linear-gradient(135deg,${c.c1},${c.c2})">
         <div class="badge-row">
           <span class="badge area"><span class="pin">📍 </span>${CARD_AREA_LABEL[c.area] || c.area}</span>
-          <span class="badge rate">★ ${c.rating}</span>
+          <span class="badge rate">${STAR_ICON} ${c.rating}</span>
         </div>
         <span class="emoji">${c.emoji}</span>
         ${cardLabel(c.id)}
@@ -400,7 +403,7 @@ function openModal(id, pushHistory = true){
 
   document.getElementById('modalMeta').innerHTML = `
     <span class="pill">📍 ${cafe.area}</span>
-    <span class="pill rate">★ ${cafe.rating}</span>
+    <span class="pill rate">${STAR_ICON} ${cafe.rating}</span>
     <span class="pill price">${cafe.price}</span>
     <span class="pill ${open?'open':'closed'}">${open?'● Buka':'● Tutup'}</span>
   `;
