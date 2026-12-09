@@ -345,7 +345,7 @@ function render(){
         <div class="vibes">${c.vibes.map(v=>`<span class="vibe">${v}</span>`).join('')}</div>
         <div class="card-foot">
           <div class="open-status ${open?'open':'closed'}">
-            <span class="dotstatus"></span>${open?'Buka sekarang':'Tutup'}
+            <span class="dotstatus"></span>${open?'Buka':'Tutup'}
           </div>
           <div class="card-actions">
             <a class="map-btn" href="${getMapUrl(c)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Lihat di Peta" aria-label="Lihat ${c.name} di peta">🗺️</a>
