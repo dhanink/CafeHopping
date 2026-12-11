@@ -10,11 +10,11 @@ const vm = require("vm");
 
 const FILE = path.join(__dirname, "..", "data", "cafes.js");
 
-// 15 area (Perda Kota Pekanbaru No. 2/2020)
+// Area Kota Pekanbaru (Perda No. 2/2020) + Siak Hulu (Kab. Kampar, berbatasan langsung)
 const AREA_RESMI = [
   "Pekanbaru Kota", "Sukajadi", "Sail", "Lima Puluh", "Senapelan",
   "Bukit Raya", "Marpoyan Damai", "Payung Sekaki", "Tenayan Raya", "Kulim",
-  "Binawidya", "Tuah Madani", "Rumbai", "Rumbai Barat",
+  "Binawidya", "Tuah Madani", "Rumbai", "Rumbai Barat", "Siak Hulu",
 ];
 
 const errors = [];
