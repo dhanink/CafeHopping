@@ -66,7 +66,7 @@ const CAFES = [
   { id:36, name:"Sky Garden Lounge & Resto", area:"Pekanbaru Kota", rating:4.7, price:"Rp30k–80k", vibes:["Rooftop","City View","Romantic"], emoji:"🌌", c1:"#C4B5FD", c2:"#6D28D9", open:11, close:23, menu:"Kopi Signature, Mocktail, Skyline View" },
   { id:37, name:"More Than Miles (MTM)", area:"Payung Sekaki", rating:4.8, price:"Rp20k–45k", vibes:["Roastery","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:9, close:21, menu:"Manual Brew, Single Origin, Pastry" },
   { id:38, name:"Arenta Domas", area:"Payung Sekaki", rating:4.6, price:"Rp25k–60k", vibes:["Nature","Outdoor","Family"], emoji:"🌳", c1:"#86EFAC", c2:"#15803D", open:17, close:23, menu:"Kopi, Jus Segar, Makanan Berat, Saung Tematik Riau" },
-  { id:39, name:"Antitesa Coffee & Library", area:"Siak Hulu", rating:4.4, price:"Rp15k–35k", vibes:["Cozy","WFC Friendly","Nongkrong"], emoji:"📚", c1:"#E9D5FF", c2:"#9333EA", open:8, close:23, menu:"Kopi, Antitesa Coffee, Matcha, Cookies, Makanan" },
+  { id:39, name:"Antitesa Coffee & Library", area:"Marpoyan Damai", rating:4.4, price:"Rp15k–35k", vibes:["Cozy","WFC Friendly","Nongkrong"], emoji:"📚", c1:"#E9D5FF", c2:"#9333EA", open:8, close:23, menu:"Kopi, Antitesa Coffee, Matcha, Cookies, Makanan" },
   { id:40, name:"The Peak Rooftop Cafe", area:"Pekanbaru", rating:4.6, price:"Rp25k–55k", vibes:["Rooftop","Romantic","City View"], emoji:"⛰️", c1:"#FCD34D", c2:"#B45309", open:11, close:23, menu:"Kopi, Dinner, Dessert, Semi Outdoor" },
   { id:41, name:"Peronema Coffee Space", area:"Bukit Raya", rating:4.8, price:"Rp15k–35k", vibes:["Cozy","Nongkrong"], emoji:"🥟", c1:"#A7F3D0", c2:"#059669", open:14, close:23, menu:"Kopi, Mocktail, Dimsum" },
   { id:42, name:"Kopi Pao", area:"Payung Sekaki", rating:4.3, price:"Rp20k–45k", vibes:["Traditional","Nongkrong","Family","Semi Outdoor"], emoji:"🥐", c1:"#FED7AA", c2:"#EA580C", open:7, close:22, menu:"Kopi, Roti Bakar, Kari, Makanan Berat" },
@@ -249,7 +249,6 @@ const AREA_ALIAS = {
   "Kulim":              "Kulim",
   "Senapelan":          "Senapelan",
   "Tuah Madani":        "Tuah Madani",
-  "Siak Hulu":          "Siak Hulu",
   "Rumbai Timur": "Rumbai",
 };
 
