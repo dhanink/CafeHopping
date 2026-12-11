@@ -156,7 +156,7 @@ const CAFES = [
   { id:126, name:"Pemuda City Walk", area:"Payung Sekaki", rating:4.4, price:"Rp15k–35k", vibes:["City Walk","Outdoor","Family"], emoji:"🚶", c1:"#86EFAC", c2:"#22C55E", open:10, close:22, menu:"Kopi, Makanan, Tenant" },
   { id:127, name:"Manans Little Space", area:"Tengku Bey", rating:4.5, price:"Rp15k–30k", vibes:["Cozy","Aesthetic","Nongkrong"], emoji:"☕", c1:"#FBCFE8", c2:"#BE185D", open:14, close:22, menu:"Kopi, Non-Kopi, Snack" },
   { id:128, name:"Kopi Oey Pekanbaru", area:"Binawidya", rating:4.4, price:"Rp10k–25k", vibes:["Budget Friendly","Nongkrong","Modern"], emoji:"☕", c1:"#FDE68A", c2:"#92400E", open:8, close:22, menu:"Kopi, Non-Kopi" },
-  { id:129, name:"Rumah Juice", area:"Binawidya", rating:4.4, price:"Rp15k–30k", vibes:["Healthy","Cozy","Family"], emoji:"🥤", c1:"#BEF264", c2:"#4D7C0F", open:11, close:22, menu:"Juice, Kopi, Snack" },
+  { id:129, name:"Rehat Coffee", area:"Pekanbaru Kota", rating:4.6, price:"Rp15k–35k", vibes:["Cozy","Nongkrong"], emoji:"🛋️", c1:"#C7D2FE", c2:"#6366F1", open:11, close:23, menu:"Kopi, Kopi Angan, Non-Kopi" },
   { id:130, name:"Chocolate Changer Gerai Delima", area:"Delima", rating:4.4, price:"Rp15k–35k", vibes:["Chocolate","Cozy","Nongkrong"], emoji:"🍫", c1:"#FCA5A5", c2:"#B91C1C", open:10, close:20, menu:"Chocolate, Coffee, Dessert" },
   { id:131, name:"RR Cafe", area:"Bukit Raya", rating:4.4, price:"Rp15k–35k", vibes:["Cozy","Budget Friendly","Nongkrong"], emoji:"☕", c1:"#A5B4FC", c2:"#4F46E5", open:8, close:24, menu:"Kopi, Makanan, Snack" },
   { id:132, name:"Warung Kopi HOKI", area:"Marpoyan Damai", rating:4.3, price:"Rp8k–20k", vibes:["Warkop","Budget Friendly","Traditional"], emoji:"☕", c1:"#FCD34D", c2:"#B45309", open:6, close:16, menu:"Kopi, Mie Instan, Sarapan" },
