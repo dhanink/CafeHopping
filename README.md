@@ -38,6 +38,6 @@ GitHub Pages — hosting statis (opsional)
 Nggak ada framework, nggak ada node_modules, nggak ada build tools. Semua file bisa langsung dibuka di browser.
 
 # 📄 Lisensi
-Project ini dilisensikan di bawah MIT License — bebas dipakai, dimodifikasi, dan didistribusikan dengan tetap mencantumkan copyright notice.
+Copyright © 2026 dhanink. **All Rights Reserved** — source code, desain, dan data cafe tidak boleh disalin, dimodifikasi, atau didistribusikan ulang tanpa izin tertulis. Detail lengkap di file [LICENSE](LICENSE).
 
 Dibuat dengan ☕ untuk para pencari sudut tenang di Pekanbaru & Riau.
