@@ -15,7 +15,7 @@ const EVENTS = [
     fee: "Rp200.000",
     contact: { name: "Taufik", wa: "081364556188" },
     map: "https://maps.app.goo.gl/7D8xswZAdDSzqME68",
-    flyers: ["assets/events/latte-art-battle-1.jpg", "assets/events/latte-art-battle-2.jpg"],
+    flyers: ["assets/events/latte-art-battle-full.jpg", "assets/events/latte-art-battle-2.jpg"],
     instagram: "breuu.coffee"
   },
   {
