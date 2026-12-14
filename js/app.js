@@ -519,15 +519,23 @@ function openModal(id, pushHistory = true){
   showModal({type:'cafe', id}, pushHistory);
 }
 
-// Gambar flyer menggantikan emoji di bagian atas popup (kosongkan src untuk kembali ke emoji)
-function setHeroFlyer(src, title){
+// Flyer menggantikan emoji di bagian atas popup. Kalau lebih dari satu, bisa digeser.
+function setHeroFlyer(srcs, title){
   const hero = document.getElementById('modalHero');
-  const link = document.getElementById('modalHeroLink');
-  const img = document.getElementById('modalHeroImg');
-  hero.classList.toggle('has-flyer', !!src);
-  link.hidden = !src;
-  if(src){ link.href = src; img.src = src; img.alt = 'Flyer ' + title; }
-  else { link.removeAttribute('href'); img.removeAttribute('src'); }
+  const slides = document.getElementById('modalHeroSlides');
+  const dots = document.getElementById('modalHeroDots');
+  const list = srcs || [];
+  hero.classList.toggle('has-flyer', list.length > 0);
+  slides.hidden = !list.length;
+  dots.hidden = list.length < 2;
+  slides.scrollLeft = 0;
+  slides.innerHTML = list.map((src, i)=>
+    `<a class="hero-slide" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Flyer ${escapeHtml(title)} ${i+1}" /></a>`).join('');
+  dots.innerHTML = list.length > 1 ? list.map((_, i)=>`<span class="${i ? '' : 'on'}"></span>`).join('') : '';
+  slides.onscroll = ()=>{
+    const idx = Math.round(slides.scrollLeft / (slides.clientWidth || 1));
+    [...dots.children].forEach((d, k)=>d.classList.toggle('on', k === idx));
+  };
 }
 
 function openEvent(index, pushHistory = true){
@@ -554,14 +562,7 @@ function openEvent(index, pushHistory = true){
   if(wa) links.push(['WhatsApp', 'https://wa.me/' + wa]);
   if(event.map) links.push(['Buka di Peta', event.map]);
   if(event.instagram) links.push(['Instagram Breuu', 'https://www.instagram.com/' + encodeURIComponent(String(event.instagram).replace(/^@/, ''))]);
-  const flyerBox = document.getElementById('modalEventFlyers');
-  const flyers = event.flyers || [];
-  // Flyer pertama jadi gambar utama di bagian atas popup, sisanya di bawah
-  setHeroFlyer(flyers[0], event.title);
-  const extra = flyers.slice(1);
-  flyerBox.innerHTML = extra.map((src, i)=>
-    `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Flyer ${escapeHtml(event.title)} ${i+2}" loading="lazy" /></a>`).join('');
-  flyerBox.hidden = !extra.length;
+  setHeroFlyer(event.flyers, event.title);
   const linkBox = document.getElementById('modalEventLinks');
   linkBox.innerHTML = links.map(([name, url])=>
     `<a class="social-btn" href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
@@ -624,7 +625,7 @@ function formatEventDate(date, month){
 }
 
 function showModal(modal, pushHistory){
-  if(modal.type !== 'event') setHeroFlyer('');
+  if(modal.type !== 'event') setHeroFlyer([]);
   document.getElementById('modalCafeOnly').hidden = modal.type !== 'cafe';
   document.getElementById('modalEventOnly').hidden = modal.type !== 'event';
   document.getElementById('modalInfoOnly').hidden = modal.type !== 'info';
