@@ -1732,3 +1732,17 @@ body.modal-open {
 .modal-flyers[hidden] {
   display: none;
 }
+
+.event-icon.has-flyer {
+  flex-basis: 76px;
+  position: relative;
+  overflow: hidden;
+}
+.event-icon.has-flyer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}

@@ -704,7 +704,7 @@ function renderEvents(){
     if(e.place) info.push('📍 ' + escapeHtml(e.place));
     return `
     <article class="event-card" role="button" tabindex="0" onclick="openEvent(${EVENTS.indexOf(e)})" onkeydown="if(event.key==='Enter') this.click()">
-      <div class="event-icon" style="background:linear-gradient(135deg,${e.c1},${e.c2})">${e.emoji}</div>
+      <div class="event-icon${e.flyers && e.flyers[0] ? ' has-flyer' : ''}" style="background:linear-gradient(135deg,${e.c1},${e.c2})">${e.flyers && e.flyers[0] ? `<img src="${e.flyers[0]}" alt="" loading="lazy" />` : e.emoji}</div>
       <div class="event-info">
         <h3>${escapeHtml(e.title)}</h3>
         <div class="event-meta">
