@@ -22,7 +22,7 @@ const EVENTS = [
     title: "Kopi Susu Challenge",
     date: "",
     place: "",
-    desc: "Adu racikan kopi susu terbaik. Bagian dari Bar Back Days Callout. Info lengkap segera menyusul.",
+    desc: "Adu racikan kopi susu terbaik. Bagian dari Bar Back Days Callout, by Leton Coffee, missibu, dan Voya. Info lengkap segera menyusul.",
     emoji: "🥛",
     c1: "#E9D5FF",
     c2: "#9333EA",
