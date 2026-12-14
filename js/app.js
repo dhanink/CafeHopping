@@ -241,6 +241,10 @@ function clearAllFilters(){
 }
 
 function getMapUrl(cafe){
+  // Kalau Place ID Google Maps diisi, peta langsung membuka tempat yang tepat
+  if(cafe.placeId){
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cafe.name)}&query_place_id=${encodeURIComponent(cafe.placeId)}`;
+  }
   if(cafe.lat && cafe.lng){
     return `https://www.google.com/maps/search/?api=1&query=${cafe.lat},${cafe.lng}`;
   }
