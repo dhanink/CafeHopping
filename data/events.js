@@ -1,13 +1,13 @@
 // Daftar event. Kosongkan jadi [] kalau tidak ada event, bagian Event otomatis hilang.
 // date  : format "2026-12-20" (kosongkan "" kalau belum pasti). Event yang sudah lewat otomatis hilang.
-// prize/fee/contact/map/instagram : opsional, tampil di popup event kalau diisi.
+// prize/fee/contact/map/instagram/flyers : opsional, tampil di popup event kalau diisi.
 // soon  : true menampilkan label "Coming Soon". Hapus baris itu kalau pendaftaran/jadwal sudah pasti.
 const EVENTS = [
   {
     title: "Latte Art Battle",
     date: "2026-12-22",
     place: "Breuu Coffee",
-    desc: "Adu kreasi latte art antar barista dan pecinta kopi. Total hadiah Rp8.000.000.",
+    desc: "Adu kreasi latte art antar barista dan pecinta kopi. Bagian dari Bar Back Days Callout. Total hadiah Rp8.000.000.",
     emoji: "🎨",
     c1: "#FBCFE8",
     c2: "#DB2777",
@@ -15,6 +15,7 @@ const EVENTS = [
     fee: "Rp200.000",
     contact: { name: "Taufik", wa: "081364556188" },
     map: "https://maps.app.goo.gl/7D8xswZAdDSzqME68",
+    flyers: ["assets/events/latte-art-battle-1.jpg", "assets/events/latte-art-battle-2.jpg"],
     instagram: "breuu.coffee"
   },
   {

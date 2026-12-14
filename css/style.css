@@ -1694,3 +1694,16 @@ body.modal-open {
     right: 5px;
   }
 }
+
+.modal-flyers {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.modal-flyers img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+}

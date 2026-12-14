@@ -542,7 +542,12 @@ function openEvent(index, pushHistory = true){
   const links = [];
   if(wa) links.push(['WhatsApp', 'https://wa.me/' + wa]);
   if(event.map) links.push(['Buka di Peta', event.map]);
-  if(event.instagram) links.push(['Flyer di Instagram', 'https://www.instagram.com/' + encodeURIComponent(String(event.instagram).replace(/^@/, ''))]);
+  if(event.instagram) links.push(['Instagram Breuu', 'https://www.instagram.com/' + encodeURIComponent(String(event.instagram).replace(/^@/, ''))]);
+  const flyerBox = document.getElementById('modalEventFlyers');
+  const flyers = event.flyers || [];
+  flyerBox.innerHTML = flyers.map((src, i)=>
+    `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Flyer ${escapeHtml(event.title)} ${i+1}" loading="lazy" /></a>`).join('');
+  flyerBox.hidden = !flyers.length;
   const linkBox = document.getElementById('modalEventLinks');
   linkBox.innerHTML = links.map(([name, url])=>
     `<a class="social-btn" href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
