@@ -18,6 +18,16 @@ const EVENTS = [
     instagram: "breuu.coffee"
   },
   {
+    title: "Kopi Susu Challenge",
+    date: "",
+    place: "",
+    desc: "Adu racikan kopi susu terbaik. Info lengkap segera menyusul.",
+    emoji: "🥛",
+    c1: "#E9D5FF",
+    c2: "#9333EA",
+    soon: true
+  },
+  {
     title: "Manual Brew Competition",
     date: "",
     place: "",
