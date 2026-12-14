@@ -26,7 +26,7 @@ const EVENTS = [
     emoji: "🥛",
     c1: "#E9D5FF",
     c2: "#9333EA",
-    flyers: ["assets/events/kopi-susu-challenge.jpg"],
+    flyers: ["assets/events/kopi-susu-challenge-full.jpg"],
     soon: true
   },
   {
