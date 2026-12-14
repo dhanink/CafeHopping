@@ -186,7 +186,7 @@ const CAFES = [
   { id:156, name:"Tanjak Coffee and Resto", area:"Bukit Raya", rating:4.4, price:"Rp15k–35k", vibes:["Cozy","Community","Nongkrong"], emoji:"☕", c1:"#FDE68A", c2:"#A16207", open:7, close:23, menu:"Kopi, Makanan, Resto" },
   { id:157, name:"Zah Cafe", area:"Tuah Madani", rating:4.4, price:"Rp15k–30k", vibes:["Cozy","Warm","Social"], emoji:"☕", c1:"#C4B5FD", c2:"#7C3AED", open:9, close:22, menu:"Kopi, Non-Kopi, Snack" },
   { id:158, name:"Kedai Kopi Savasana", area:"Sekip", rating:4.4, price:"Rp12k–30k", vibes:["Outdoor","Family","Cozy"], emoji:"☕", c1:"#BEF264", c2:"#4D7C0F", open:7, close:17, menu:"Kopi, Makanan, Brunch" },
-  { id:159, name:"Good Krema Koffie", area:"Pekanbaru Kota", rating:4.5, price:"Rp18k–35k", vibes:["Brunch","Modern","Cozy"], emoji:"☕", c1:"#FDE68A", c2:"#D97706", open:7, close:23, menu:"Kopi, Brunch, Dessert" },
+  { id:159, name:"Krema Koffie", area:"Pekanbaru Kota", rating:4.5, price:"Rp18k–35k", vibes:["Brunch","Modern","Cozy"], emoji:"☕", c1:"#FDE68A", c2:"#D97706", open:7, close:23, menu:"Kopi, Brunch, Dessert" },
   { id:160, name:"Forestre Coffee Lounge", area:"Pekanbaru Kota", rating:4.5, price:"Rp18k–40k", vibes:["Cozy","WFC Friendly","Coffee Lover"], emoji:"🌲", c1:"#86EFAC", c2:"#22C55E", open:6, close:18, menu:"Kopi, Manual Brew, Pastry" },
   { id:161, name:"Mr.Brewok Cafe & Resto", area:"Sail", rating:4.4, price:"Rp18k–40k", vibes:["Cozy","Nongkrong","Food"], emoji:"☕", c1:"#FDBA74", c2:"#C2410C", open:10, close:22, menu:"Kopi, Makanan, Resto" },
   { id:162, name:"Kangen co coffee bar and kafe", area:"Marpoyan Damai", rating:4.4, price:"Rp15k–35k", vibes:["Cozy","Nongkrong","Modern"], emoji:"☕", c1:"#A5B4FC", c2:"#6366F1", open:8, close:23, menu:"Kopi, Non-Kopi, Snack" },
