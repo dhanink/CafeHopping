@@ -532,10 +532,21 @@ function setHeroFlyer(srcs, title){
   slides.innerHTML = list.map((src, i)=>
     `<a class="hero-slide" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Flyer ${escapeHtml(title)} ${i+1}" /></a>`).join('');
   dots.innerHTML = list.length > 1 ? list.map((_, i)=>`<span class="${i ? '' : 'on'}"></span>`).join('') : '';
-  slides.onscroll = ()=>{
+  // Tombol panah (untuk PC) + sinkron titik indikator
+  const prev = document.getElementById('modalHeroPrev');
+  const next = document.getElementById('modalHeroNext');
+  const go = dir => slides.scrollBy({ left: dir * slides.clientWidth, behavior: 'smooth' });
+  prev.onclick = ()=>go(-1);
+  next.onclick = ()=>go(1);
+  const sync = ()=>{
     const idx = Math.round(slides.scrollLeft / (slides.clientWidth || 1));
     [...dots.children].forEach((d, k)=>d.classList.toggle('on', k === idx));
+    prev.disabled = idx <= 0;
+    next.disabled = idx >= list.length - 1;
   };
+  prev.hidden = next.hidden = list.length < 2;
+  slides.onscroll = sync;
+  sync();
 }
 
 function openEvent(index, pushHistory = true){
@@ -666,6 +677,10 @@ document.getElementById('modalBackdrop').addEventListener('click', (e)=>{
   if(e.target.id === 'modalBackdrop') closeModal();
 });
 document.addEventListener('keydown', (e)=>{
+  if((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.getElementById('modalBackdrop').classList.contains('open')){
+    const arrow = document.getElementById(e.key === 'ArrowLeft' ? 'modalHeroPrev' : 'modalHeroNext');
+    if(!arrow.hidden && !arrow.disabled) arrow.click();
+  }
   if(e.key === 'Escape' && document.getElementById('modalBackdrop').classList.contains('open')){
     closeModal();
   }

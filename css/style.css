@@ -1766,3 +1766,31 @@ body.modal-open {
   height: 100%;
   object-fit: contain;
 }
+
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.5rem;
+  line-height: 1;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+}
+.hero-arrow.prev { left: 10px; }
+.hero-arrow.next { right: 10px; }
+.hero-arrow:disabled { opacity: 0.35; cursor: default; }
+.hero-arrow[hidden] { display: none; }
+@media (hover: none) {
+  .hero-arrow { display: none; }
+}
