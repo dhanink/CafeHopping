@@ -31,7 +31,7 @@
 
     <!-- Stylesheet -->
     <meta name="copyright" content="&copy; 2026 dhanink. All rights reserved." />
-    <link rel="stylesheet" href="css/style.css?v=20261214a" />
+    <link rel="stylesheet" href="css/style.css?v=20261215a" />
   </head>
   <body>
     <nav id="navbar">
@@ -264,6 +264,19 @@
                 <div class="modal-section-label">📍 Tempat</div>
                 <div class="modal-location" id="modalEventPlace"></div>
               </div>
+              <div class="modal-section" id="modalEventPrizeBox" hidden>
+                <div class="modal-section-label">🏆 Total Hadiah</div>
+                <div class="modal-price" id="modalEventPrize"></div>
+              </div>
+              <div class="modal-section" id="modalEventFeeBox" hidden>
+                <div class="modal-section-label">🎟️ Biaya Pendaftaran</div>
+                <div class="modal-price" id="modalEventFee"></div>
+              </div>
+              <div class="modal-section" id="modalEventContactBox" hidden>
+                <div class="modal-section-label">📞 Registrasi</div>
+                <div class="modal-hours" id="modalEventContact"></div>
+              </div>
+              <div class="modal-social" id="modalEventLinks" hidden></div>
             </div>
           </div>
         </div>
@@ -273,11 +286,11 @@
     <div class="toast" id="toast">Mantap! 🎉</div>
 
     <!-- Load Data lalu Load App -->
-    <script src="data/cafes.js?v=20261214a"></script>
-    <script src="data/events.js?v=20261214a"></script>
+    <script src="data/cafes.js?v=20261215a"></script>
+    <script src="data/events.js?v=20261215a"></script>
     <script>
       document.getElementById("footYear").textContent = new Date().getFullYear();
     </script>
-    <script src="js/app.js?v=20261214a"></script>
+    <script src="js/app.js?v=20261215a"></script>
   </body>
 </html>

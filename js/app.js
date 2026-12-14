@@ -534,6 +534,20 @@ function openEvent(index, pushHistory = true){
   document.getElementById('modalEventDate').textContent = event.date ? formatEventDate(event.date, 'long') : 'Menyusul';
   document.getElementById('modalEventPlace').textContent = event.place || 'Menyusul';
 
+  const show = (box, el, val)=>{ document.getElementById(box).hidden = !val; document.getElementById(el).textContent = val || ''; };
+  show('modalEventPrizeBox', 'modalEventPrize', event.prize);
+  show('modalEventFeeBox', 'modalEventFee', event.fee);
+  const wa = String((event.contact && event.contact.wa) || '').replace(/\D/g, '').replace(/^0/, '62');
+  show('modalEventContactBox', 'modalEventContact', wa ? `${event.contact.name ? event.contact.name + ' · ' : ''}${event.contact.wa}` : '');
+  const links = [];
+  if(wa) links.push(['WhatsApp', 'https://wa.me/' + wa]);
+  if(event.map) links.push(['Buka di Peta', event.map]);
+  if(event.instagram) links.push(['Flyer di Instagram', 'https://www.instagram.com/' + encodeURIComponent(String(event.instagram).replace(/^@/, ''))]);
+  const linkBox = document.getElementById('modalEventLinks');
+  linkBox.innerHTML = links.map(([name, url])=>
+    `<a class="social-btn" href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
+  linkBox.hidden = !links.length;
+
   showModal({type:'event', id:index}, pushHistory);
 }
 

@@ -195,7 +195,8 @@ const CAFES = [
   { id:165, name:"Whiz Prime Gamers Coffee", area:"Sudirman", rating:4.4, price:"Rp20k–40k", vibes:["Unique","Gamers","Modern"], emoji:"🎮", c1:"#C4B5FD", c2:"#5B21B6", open:7, close:22, menu:"Kopi Tema Gamers (Mobile Legends), Non-Kopi, Snack" },
   { id:166, name:"Mara Coffee Fundining", area:"Marpoyan Damai", rating:4.5, price:"Rp20k–45k", vibes:["Aesthetic","Instagramable","WFC Friendly"], emoji:"🏺", c1:"#FDE68A", c2:"#D97706", open:7, close:23, menu:"Kopi, Non-Kopi, Makanan Berat, Snack" },
   { id:167, name:"Bean There All Day", area:"Payung Sekaki", rating:4.6, price:"Rp25k–55k", vibes:["Cozy","Nongkrong","Aesthetic"], emoji:"🍝", c1:"#BBF7D0", c2:"#16A34A", open:7, close:23, menu:"Kopi, Pasta, Pizza, Chicken Nanban" },
-  { id:168, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" }
+  { id:168, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" },
+  { id:169, name:"Breuu Coffee", area:"Bukit Raya", rating:4.1, price:"Rp15k–35k", vibes:["Cozy","Nongkrong","Brunch"], emoji:"☕", c1:"#FCD34D", c2:"#B45309", open:7, close:23, menu:"Mont Blanc, Kopi, Toast, Menu Sarapan" }
 ];
 
 // Nama area asal (yang tertulis di data cafe) => nama area resmi
