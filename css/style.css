@@ -1707,3 +1707,28 @@ body.modal-open {
   border: 2.5px solid var(--ink);
   border-radius: 14px;
 }
+
+.modal-hero.has-flyer {
+  height: auto;
+  background: var(--ink) !important;
+}
+.modal-hero.has-flyer::after,
+.modal-hero.has-flyer .modal-emoji,
+.modal-hero.has-flyer #modalLabel {
+  display: none;
+}
+.modal-hero-link {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+.modal-hero-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.modal-hero-link[hidden],
+.modal-flyers[hidden] {
+  display: none;
+}

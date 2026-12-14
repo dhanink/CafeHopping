@@ -519,6 +519,17 @@ function openModal(id, pushHistory = true){
   showModal({type:'cafe', id}, pushHistory);
 }
 
+// Gambar flyer menggantikan emoji di bagian atas popup (kosongkan src untuk kembali ke emoji)
+function setHeroFlyer(src, title){
+  const hero = document.getElementById('modalHero');
+  const link = document.getElementById('modalHeroLink');
+  const img = document.getElementById('modalHeroImg');
+  hero.classList.toggle('has-flyer', !!src);
+  link.hidden = !src;
+  if(src){ link.href = src; img.src = src; img.alt = 'Flyer ' + title; }
+  else { link.removeAttribute('href'); img.removeAttribute('src'); }
+}
+
 function openEvent(index, pushHistory = true){
   const event = EVENTS[index];
   if(!event) return;
@@ -545,9 +556,12 @@ function openEvent(index, pushHistory = true){
   if(event.instagram) links.push(['Instagram Breuu', 'https://www.instagram.com/' + encodeURIComponent(String(event.instagram).replace(/^@/, ''))]);
   const flyerBox = document.getElementById('modalEventFlyers');
   const flyers = event.flyers || [];
-  flyerBox.innerHTML = flyers.map((src, i)=>
-    `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Flyer ${escapeHtml(event.title)} ${i+1}" loading="lazy" /></a>`).join('');
-  flyerBox.hidden = !flyers.length;
+  // Flyer pertama jadi gambar utama di bagian atas popup, sisanya di bawah
+  setHeroFlyer(flyers[0], event.title);
+  const extra = flyers.slice(1);
+  flyerBox.innerHTML = extra.map((src, i)=>
+    `<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="Flyer ${escapeHtml(event.title)} ${i+2}" loading="lazy" /></a>`).join('');
+  flyerBox.hidden = !extra.length;
   const linkBox = document.getElementById('modalEventLinks');
   linkBox.innerHTML = links.map(([name, url])=>
     `<a class="social-btn" href="${url}" target="_blank" rel="noopener noreferrer">${name}</a>`).join('');
@@ -610,6 +624,7 @@ function formatEventDate(date, month){
 }
 
 function showModal(modal, pushHistory){
+  if(modal.type !== 'event') setHeroFlyer('');
   document.getElementById('modalCafeOnly').hidden = modal.type !== 'cafe';
   document.getElementById('modalEventOnly').hidden = modal.type !== 'event';
   document.getElementById('modalInfoOnly').hidden = modal.type !== 'info';
