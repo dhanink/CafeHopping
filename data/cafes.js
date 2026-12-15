@@ -88,6 +88,7 @@ const CAFES = [
   { id:58, name:"GRENMA COFFEE", area:"Sail", rating:4.5, price:"Rp12k–30k", vibes:["Cozy","WFC Friendly","Aesthetic"], emoji:"☕", c1:"#C4B5FD", c2:"#7C3AED", open:11, close:23, menu:"Kopi, Non-Kopi, Snack" },
   { id:59, name:"The Ubuds Cafe", area:"Bukit Raya", rating:4.5, price:"Rp15k–35k", vibes:["Balinese","Aesthetic","Cozy"], emoji:"🌴", c1:"#86EFAC", c2:"#15803D", open:10, close:19, menu:"Kopi, Makanan, Dessert" },
   { id:60, name:"Rumah Flamboyan", area:"Bukit Raya", rating:4.5, price:"Rp15k–35k", vibes:["Cozy","Outdoor","Family"], emoji:"🌺", c1:"#FBCFE8", c2:"#BE185D", open:8, close:23, menu:"Kopi, Makanan, Snack" },
+  { id:61, name:"Gaia Osteria", area:"Lima Puluh", rating:4.4, price:"Rp25k–60k", vibes:["Cozy","Aesthetic","Family","Nongkrong"], emoji:"🍕", c1:"#BBF7D0", c2:"#15803D", open:8, close:22, menu:"Pizza, Pasta, Kopi, Mocktail", placeId:"ChIJE42_l-Wt1TERV3akAo65Bfs" },
   { id:62, name:"Coffeetoo", area:"Lima Puluh", rating:4.4, price:"Rp15k–35k", vibes:["Asian","Cozy","Nongkrong"], emoji:"🍜", c1:"#FCA5A5", c2:"#B91C1C", open:7, close:17, menu:"Asian cuisine, Kopi" },
   { id:63, name:"Chinoss Coffeespace", area:"Lima Puluh", rating:4.5, price:"Rp15k–35k", vibes:["Aesthetic","WFC Friendly","Cozy"], emoji:"🪴", c1:"#6EE7B7", c2:"#10B981", open:8, close:22, menu:"Kopi, Non-Kopi, Snack" },
   { id:64, name:"Teras Kopi Sumatera", area:"Pekanbaru Kota", rating:4.5, price:"Rp12k–30k", vibes:["Traditional","Cozy","Budget Friendly"], emoji:"☕", c1:"#FDE68A", c2:"#B45309", open:8, close:23, menu:"Kopi Sumatera, Makanan Khas" },
