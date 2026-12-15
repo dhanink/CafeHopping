@@ -18,6 +18,7 @@ const CERTIFIED_IDS = [166];
 
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
+// warn  : peringatan opsional yang tampil di popup cafe (contoh: "Limited dine-in time")
 // always: true = tombol sosial tetap tampil walau cafe tidak berlabel New/Promote/Partner
 const SOCIALS = {
   167: { instagram: "beanthere.id", tiktok: "", whatsapp: "" }, // Bean There All Day (Promote)
@@ -108,7 +109,7 @@ const CAFES = [
   { id:76, name:"Lilac Cafe and Pastry", area:"Sail", rating:3.8, price:"Rp25k–60k", vibes:["Cozy","Aesthetic","WFC Friendly","Nongkrong"], emoji:"🍰", c1:"#E9D5FF", c2:"#7E22CE", open:10, close:23, menu:"Slice Cake, Pastry, Kopi, Makanan", placeId:"ChIJK0XtQ5Gt1TERhWJlQR29sQ8" },
   { id:77, name:"Balata", area:"Sail", rating:3.5, price:"Rp25k–60k", vibes:["Aesthetic","Instagramable","Semi Outdoor","Nongkrong"], emoji:"🌿", c1:"#BBF7D0", c2:"#16A34A", open:8, close:23, menu:"Gyudon Mayo, Nasi Goreng Kebuli, Chicken Cheese Buldak, Lychee Tea", placeId:"ChIJU-2ppeqv1TERa5aEFZnUIPc" },
   { id:78, name:"Daily Coffee and Tea", area:"Binawidya", rating:4.4, price:"Rp10k–25k", vibes:["Budget Friendly","Daily","Cozy"], emoji:"☕", c1:"#A5B4FC", c2:"#4338CA", open:16, close:22, menu:"Kopi, Teh, Snack" },
-  { id:79, name:"The Little Corner", area:"Payung Sekaki", rating:4.9, price:"Rp25k–60k", vibes:["Cozy","Aesthetic","Nongkrong"], emoji:"🍵", c1:"#FBCFE8", c2:"#BE185D", open:10, close:21, menu:"Dirty Latte, Sea Salt Matcha Latte, Tiramisu, Comfort Food", placeId:"ChIJx8nqCwCr1TERAvInZmIej-w" },
+  { id:79, name:"The Little Corner", area:"Payung Sekaki", rating:4.9, price:"Rp26k–75k", vibes:["Cozy","Aesthetic","Nongkrong"], emoji:"🍵", c1:"#FBCFE8", c2:"#BE185D", open:10, close:21, menu:"Dirty Latte, Sea Salt Matcha Latte, Tiramisu, Comfort Food", warn:"Limited dine-in time", placeId:"ChIJx8nqCwCr1TERAvInZmIej-w" },
   { id:80, name:"Bara Mera Coffee & Eatery", area:"Marpoyan Damai", rating:4.3, price:"Rp15k–40k", vibes:["Nongkrong","Family","WFC Friendly"], emoji:"🔥", c1:"#FECACA", c2:"#DC2626", open:9, close:2, menu:"Kopi, Burger, Chicken Katsu Curry, Soto" },
   { id:81, name:"Karambia Cafe & Hangout", area:"Sail", rating:4.6, price:"Rp20k–40k", vibes:["Semi Outdoor","Aesthetic","Night View"], emoji:"🥥", c1:"#86EFAC", c2:"#15803D", open:9, close:24, menu:"Mi Goreng, Nasi Goreng dalam tempurung, Kopi" },
   { id:82, name:"Kopitiam Sameja", area:"Tuah Karya", rating:4.6, price:"Rp15k–35k", vibes:["Kopitiam","Community","Cozy"], emoji:"☕", c1:"#FDE68A", c2:"#D97706", open:7, close:22, menu:"Kopi, Roti Bakar, Makanan Berat" },

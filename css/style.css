@@ -1795,3 +1795,17 @@ body.modal-open {
 @media (hover: none) {
   .hero-arrow { display: none; }
 }
+
+.modal-warn {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  background: #fff3cd;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.modal-warn[hidden] {
+  display: none;
+}

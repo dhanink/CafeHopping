@@ -497,6 +497,10 @@ function openModal(id, pushHistory = true){
   descEl.hidden = !descEl.textContent;
   renderSocial(cafe);
   document.getElementById('modalVibes').innerHTML = cafe.vibes.map(v=>`<span class="v">${v}</span>`).join('');
+  // Peringatan khusus cafe (opsional, field `warn` di data/cafes.js)
+  const warnEl = document.getElementById('modalWarn');
+  warnEl.textContent = cafe.warn ? '⚠️ ' + cafe.warn : '';
+  warnEl.hidden = !cafe.warn;
   document.getElementById('modalHours').textContent = formatHours(cafe);
   document.getElementById('modalPrice').textContent = cafe.price;
   document.getElementById('modalMenu').textContent = cafe.menu;
