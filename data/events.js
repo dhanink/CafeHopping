@@ -7,7 +7,7 @@ const EVENTS = [
     title: "Latte Art Battle",
     date: "2026-12-22",
     place: "Breuu Coffee",
-    desc: "Adu kreasi latte art antar barista dan pecinta kopi. Bagian dari Bar Back Days Callout. Total hadiah Rp8.000.000. Peserta yang tidak berhasil ke babak final berkesempatan mengikuti Kopi Susu Challenge di hari yang sama. Rules dan ketentuan lengkap ada di Instagram @barebackdays.",
+    desc: "Adu kreasi latte art antar barista dan pecinta kopi. Bagian dari Bar Back Days Callout. Total hadiah Rp8.000.000. Peserta yang tidak berhasil ke babak final berkesempatan mengikuti Kopi Susu Challenge di hari yang sama. Rules dan ketentuan lengkap ada di Instagram @barbackdays.",
     emoji: "🎨",
     c1: "#FBCFE8",
     c2: "#DB2777",
@@ -16,14 +16,14 @@ const EVENTS = [
     contact: { name: "Taufik", wa: "081364556188" },
     map: "https://maps.app.goo.gl/7D8xswZAdDSzqME68",
     flyers: ["assets/events/latte-art-battle-full.jpg", "assets/events/latte-art-battle-2.jpg"],
-    rules: "barebackdays",
+    rules: "barbackdays",
     instagram: "breuu.coffee"
   },
   {
     title: "Kopi Susu Challenge",
     date: "2026-12-22",
     place: "Breuu Coffee",
-    desc: "Adu racikan kopi susu terbaik. Khusus peserta Latte Art Battle yang tidak berhasil ke babak final. Untuk bisa ikut, peserta wajib mendaftar Latte Art Battle terlebih dahulu. Bagian dari Bar Back Days Callout, by Leton Coffee, missibu, dan VØYA. Rules dan ketentuan lengkap ada di Instagram @barebackdays.",
+    desc: "Adu racikan kopi susu terbaik. Khusus peserta Latte Art Battle yang tidak berhasil ke babak final. Untuk bisa ikut, peserta wajib mendaftar Latte Art Battle terlebih dahulu. Bagian dari Bar Back Days Callout, by Leton Coffee, missibu, dan VØYA. Rules dan ketentuan lengkap ada di Instagram @barbackdays.",
     emoji: "🥛",
     c1: "#E9D5FF",
     c2: "#9333EA",
@@ -31,7 +31,7 @@ const EVENTS = [
     flyers: ["assets/events/kopi-susu-challenge-full.jpg"],
     contact: { name: "Taufik", wa: "081364556188" },
     map: "https://maps.app.goo.gl/7D8xswZAdDSzqME68",
-    rules: "barebackdays",
+    rules: "barbackdays",
     instagram: "breuu.coffee"
   },
   {
