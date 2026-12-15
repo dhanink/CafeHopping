@@ -24,7 +24,8 @@ const SOCIALS = {
   20: { instagram: "ambercoffeeroasters", tiktok: "", whatsapp: "" }, // Amber Coffee
   5:  { instagram: "calebsdough", tiktok: "", whatsapp: "" }, // Caleb's Boulangerie & Eatery (Partner)
   42: { instagram: "kopipao", tiktok: "", whatsapp: "" }, // Kopi Pao (Partner)
-  75: { instagram: "_30something.id", tiktok: "", whatsapp: "" }  // 30Something Coffee (Promote)
+  75: { instagram: "_30something.id", tiktok: "", whatsapp: "" }, // 30Something Coffee (Promote)
+  170: { instagram: "symphonycoffee.id", tiktok: "", whatsapp: "" } // Symphony Coffee bar 2 (New)
 };
 
 const CAFES = [
