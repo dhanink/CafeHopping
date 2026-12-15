@@ -576,6 +576,7 @@ function openEvent(index, pushHistory = true){
   const links = [];
   if(wa) links.push(['WhatsApp', 'https://wa.me/' + wa]);
   if(event.map) links.push(['Buka di Peta', event.map]);
+  if(event.rules) links.push(['Rules di Instagram', 'https://www.instagram.com/' + encodeURIComponent(String(event.rules).replace(/^@/, ''))]);
   if(event.instagram) links.push(['Instagram Breuu', 'https://www.instagram.com/' + encodeURIComponent(String(event.instagram).replace(/^@/, ''))]);
   setHeroFlyer(event.flyers, event.title);
   const linkBox = document.getElementById('modalEventLinks');
