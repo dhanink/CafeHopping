@@ -7,7 +7,7 @@ const EVENTS = [
     title: "Latte Art Battle",
     date: "2026-12-22",
     place: "Breuu Coffee",
-    desc: "Adu kreasi latte art antar barista dan pecinta kopi. Bagian dari Bar Back Days Callout. Total hadiah Rp8.000.000.",
+    desc: "Adu kreasi latte art antar barista dan pecinta kopi. Bagian dari Bar Back Days Callout. Total hadiah Rp8.000.000. Semua peserta Latte Art Battle otomatis bisa ikut Kopi Susu Challenge di hari yang sama.",
     emoji: "🎨",
     c1: "#FBCFE8",
     c2: "#DB2777",
@@ -20,15 +20,17 @@ const EVENTS = [
   },
   {
     title: "Kopi Susu Challenge",
-    date: "",
-    place: "",
-    desc: "Adu racikan kopi susu terbaik. Khusus peserta Latte Art Battle: semua peserta wajib mendaftar Latte Art Battle terlebih dahulu untuk bisa ikut Kopi Susu Challenge. Bagian dari Bar Back Days Callout, by Leton Coffee, missibu, dan VØYA. Info lengkap segera menyusul.",
+    date: "2026-12-22",
+    place: "Breuu Coffee",
+    desc: "Adu racikan kopi susu terbaik. Khusus peserta Latte Art Battle: semua peserta wajib mendaftar Latte Art Battle terlebih dahulu untuk bisa ikut Kopi Susu Challenge. Bagian dari Bar Back Days Callout, by Leton Coffee, missibu, dan VØYA.",
     emoji: "🥛",
     c1: "#E9D5FF",
     c2: "#9333EA",
     prize: "Uang tunai dari missibu, VØYA, dan Leton Coffee",
     flyers: ["assets/events/kopi-susu-challenge-full.jpg"],
-    soon: true
+    contact: { name: "Taufik", wa: "081364556188" },
+    map: "https://maps.app.goo.gl/7D8xswZAdDSzqME68",
+    instagram: "breuu.coffee"
   },
   {
     title: "Manual Brew Competition",
