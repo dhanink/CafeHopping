@@ -22,10 +22,11 @@ const EVENTS = [
     title: "Kopi Susu Challenge",
     date: "",
     place: "",
-    desc: "Adu racikan kopi susu terbaik. Bagian dari Bar Back Days Callout, by Leton Coffee, missibu, dan VØYA. Info lengkap segera menyusul.",
+    desc: "Adu racikan kopi susu terbaik. Khusus peserta Latte Art Battle: semua peserta wajib mendaftar Latte Art Battle terlebih dahulu untuk bisa ikut Kopi Susu Challenge. Bagian dari Bar Back Days Callout, by Leton Coffee, missibu, dan VØYA. Info lengkap segera menyusul.",
     emoji: "🥛",
     c1: "#E9D5FF",
     c2: "#9333EA",
+    prize: "Uang tunai dari missibu, VØYA, dan Leton Coffee",
     flyers: ["assets/events/kopi-susu-challenge-full.jpg"],
     soon: true
   },
