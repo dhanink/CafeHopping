@@ -18,6 +18,7 @@ const CERTIFIED_IDS = [166];
 
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
+// always: true = tombol sosial tetap tampil walau cafe tidak berlabel New/Promote/Partner
 const SOCIALS = {
   167: { instagram: "beanthere.id", tiktok: "", whatsapp: "" }, // Bean There All Day (Promote)
   21: { instagram: "tetracoffee_", tiktok: "", whatsapp: "" }, // Tetra Coffee & Eatery (tidak lagi Promote)
@@ -25,7 +26,7 @@ const SOCIALS = {
   5:  { instagram: "calebsdough", tiktok: "", whatsapp: "" }, // Caleb's Boulangerie & Eatery (Partner)
   42: { instagram: "kopipao", tiktok: "", whatsapp: "" }, // Kopi Pao (Partner)
   75: { instagram: "_30something.id", tiktok: "", whatsapp: "" }, // 30Something Coffee (Promote)
-  170: { instagram: "symphonycoffee.id", tiktok: "", whatsapp: "" } // Symphony Coffee bar 2 (New)
+  170: { instagram: "symphonycoffee.id", tiktok: "", whatsapp: "", always: true } // Symphony Coffee bar 2 (selalu tampil, walau tidak New)
 };
 
 const CAFES = [

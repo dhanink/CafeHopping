@@ -460,7 +460,7 @@ function getDescription(cafe){
 // Tombol social media, hanya untuk cafe Promote yang akunnya sudah diisi
 function renderSocial(cafe){
   const box = document.getElementById('modalSocial');
-  const s = (PINNED_IDS.includes(cafe.id) && typeof SOCIALS !== 'undefined' && SOCIALS[cafe.id]) || {};
+  const s = ((PINNED_IDS.includes(cafe.id) || (typeof SOCIALS !== 'undefined' && SOCIALS[cafe.id] && SOCIALS[cafe.id].always)) && typeof SOCIALS !== 'undefined' && SOCIALS[cafe.id]) || {};
   const clean = v => String(v || '').trim().replace(/^@/, '');
   const links = [];
   if(clean(s.instagram)) links.push(['Instagram', 'https://www.instagram.com/' + encodeURIComponent(clean(s.instagram))]);
