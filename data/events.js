@@ -16,8 +16,7 @@ const EVENTS = [
     contact: { name: "Taufik", wa: "081364556188" },
     map: "https://maps.app.goo.gl/7D8xswZAdDSzqME68",
     flyers: ["assets/events/latte-art-battle-full.jpg", "assets/events/latte-art-battle-2.jpg"],
-    rules: "barbackdays",
-    instagram: "breuu.coffee"
+    rules: "barbackdays"
   },
   {
     title: "Kopi Susu Challenge",
@@ -31,8 +30,7 @@ const EVENTS = [
     flyers: ["assets/events/kopi-susu-challenge-full.jpg"],
     contact: { name: "Taufik", wa: "081364556188" },
     map: "https://maps.app.goo.gl/7D8xswZAdDSzqME68",
-    rules: "barbackdays",
-    instagram: "breuu.coffee"
+    rules: "barbackdays"
   },
   {
     title: "Manual Brew Competition",
