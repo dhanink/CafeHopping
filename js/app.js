@@ -359,7 +359,9 @@ function render(){
         || VIBE_FILTERS.some(f=>f.label.toLowerCase().includes(q) && f.test(c)));
     return okArea && okVibe && okQ;
   };
-  let list = ORDERED_CAFES.filter(c=>matches(c, false));
+  // Nama cafe didahulukan: kalau ada yang namanya cocok, tampilkan itu saja
+  let list = q ? ORDERED_CAFES.filter(c=>matches(c, false) && c.name.toLowerCase().includes(q)) : [];
+  if(!list.length) list = ORDERED_CAFES.filter(c=>matches(c, false));
   if(!list.length && q) list = ORDERED_CAFES.filter(c=>matches(c, true));
 
   document.getElementById('countCafe').textContent = CAFES.length;
