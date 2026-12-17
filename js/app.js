@@ -711,14 +711,26 @@ searchInput.addEventListener('keydown', (e)=>{
   if(e.key === 'Enter'){ e.preventDefault(); doSearchAndScroll(); }
 });
 
+let eventsShowAll = false;
+function toggleEvents(){ eventsShowAll = !eventsShowAll; renderEvents(); }
+
 function renderEvents(){
   // Tanggal hari ini di WIB, format YYYY-MM-DD
   const today = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
   const list = (typeof EVENTS === 'undefined' ? [] : EVENTS)
     .filter(e=>!e.date || e.date >= today)
     .sort((a,b)=>(a.date || '9999').localeCompare(b.date || '9999'));
+  // Default: event yang berjalan/akan datang (punya tanggal). Kalau tidak ada, 2 event Coming Soon.
+  // Klik judul "Event" untuk melihat semua.
+  const active = list.filter(e=>e.date);
+  const shown = eventsShowAll ? list : (active.length ? active : list.slice(0, 2));
+  const hiddenCount = list.length - shown.length;
   document.getElementById('events').hidden = !list.length;
-  document.getElementById('eventList').innerHTML = list.map(e=>{
+  const head = document.getElementById('eventsToggle');
+  head.hidden = !(eventsShowAll || hiddenCount > 0);
+  document.getElementById('eventsToggleText').textContent = eventsShowAll ? 'Sembunyikan' : 'Lihat semua (' + list.length + ')';
+  head.setAttribute('aria-expanded', eventsShowAll);
+  document.getElementById('eventList').innerHTML = shown.map(e=>{
     // Tanggal dan tempat hanya ditampilkan kalau sudah diisi
     const info = [];
     if(e.date) info.push('📅 ' + formatEventDate(e.date, 'short'));
