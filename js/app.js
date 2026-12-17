@@ -611,7 +611,7 @@ function openInfo(key, pushHistory = true){
     },
     events: {
       emoji:'🎉', c1:'#FBCFE8', c2:'#DB2777', title:'Semua Event',
-      html:`<div class="event-list event-list-modal">${upcomingEvents().map(eventCardHtml).join('')}</div>`
+      html:`<div class="event-list event-list-modal">${shownEvents().map(eventCardHtml).join('')}</div>`
     },
     senja: {
       emoji:'🌇', c1:'#FBCFE8', c2:'#F472B6', title:'Anak Senja Approved',
@@ -798,17 +798,24 @@ function upcomingEvents(){
     .sort((a,b)=>(a.date || '9999').localeCompare(b.date || '9999'));
 }
 
+// Yang tampil: event bertanggal (berjalan/akan datang); kalau tidak ada, 2 event Coming Soon
+function shownEvents(){
+  const list = upcomingEvents();
+  const dated = list.filter(e=>e.date);
+  return dated.length ? dated : list.slice(0, 2);
+}
+
 function renderEvents(){
   // Tanggal hari ini di WIB, format YYYY-MM-DD
   const list = upcomingEvents();
   // Default: event yang berjalan/akan datang (punya tanggal). Kalau tidak ada, 2 event Coming Soon.
   // Klik judul "Event" membuka popup berisi semua event.
   const active = list.filter(e=>e.date);
-  const shown = active.length ? active : list.slice(0, 2);
+  const shown = shownEvents();
   document.getElementById('events').hidden = !list.length;
   const head = document.getElementById('eventsToggle');
-  head.hidden = !list.length;
-  document.getElementById('eventsToggleText').textContent = 'Lihat semua (' + list.length + ')';
+  head.hidden = !active.length;
+  document.getElementById('eventsToggleText').textContent = 'Lihat semua (' + active.length + ')';
   document.getElementById('eventList').innerHTML = shown.map(eventCardHtml).join('');
 }
 
