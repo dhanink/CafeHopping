@@ -605,6 +605,10 @@ function openInfo(key, pushHistory = true){
           return `<button type="button" class="info-area" data-area="${escapeHtml(a)}">${escapeHtml(a)} <b>${n}</b></button>`;
         }).join('')}</div>`
     },
+    jobs: {
+      emoji:'🍹', c1:'#FDE68A', c2:'#B45309', title:'Open Bar',
+      html:`<p class="info-text">Info lowongan kerja seputar cafe: barista, floor, kasir, dan lainnya.</p><div class="event-list event-list-modal">${upcomingJobs().map(jobCardHtml).join('')}</div>`
+    },
     events: {
       emoji:'🎉', c1:'#FBCFE8', c2:'#DB2777', title:'Semua Event',
       html:`<div class="event-list event-list-modal">${upcomingEvents().map(eventCardHtml).join('')}</div>`
@@ -614,7 +618,7 @@ function openInfo(key, pushHistory = true){
       html:`<p class="info-text">Ini klaim santai dari kami. Tempat di sini dipilih buat yang suka ngopi dan nongkrong sampai sore atau malam, bukan penilaian resmi atau hasil survei.</p>
         <p class="info-text">Kalau menurut kamu ada cafe yang kurang cocok, kasih tahu kami.</p>`
     }
-  }[key];
+  }[key] || jobInfo(key);
   if(!info) return;
 
   document.getElementById('modalHero').style.background = `linear-gradient(135deg,${info.c1},${info.c2})`;
@@ -639,6 +643,56 @@ document.getElementById('modalInfoOnly').addEventListener('click', (e)=>{
     window.scrollTo({ top: Math.max(0, top), behavior:'smooth' });
   }, 350);
 });
+
+// ---- Open Bar (lowongan) ----
+function upcomingJobs(){
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
+  return (typeof JOBS === 'undefined' ? [] : JOBS).filter(j=>!j.closes || j.closes >= today);
+}
+
+function jobCardHtml(j){
+  const info = [];
+  if(j.cafe) info.push('☕ ' + escapeHtml(j.cafe));
+  if(j.area) info.push('📍 ' + escapeHtml(j.area));
+  if(j.closes) info.push('⏳ s/d ' + formatEventDate(j.closes, 'short'));
+  return `
+    <article class="event-card" role="button" tabindex="0" onclick="openInfo('job-${JOBS.indexOf(j)}')" onkeydown="if(event.key==='Enter') this.click()">
+      <div class="event-icon" style="background:linear-gradient(135deg,${j.c1 || '#FDE68A'},${j.c2 || '#B45309'})">${j.emoji || '☕'}</div>
+      <div class="event-info">
+        <h3>${escapeHtml(j.title)}</h3>
+        <div class="event-meta">
+          ${j.soon ? '<span class="event-soon">Coming Soon</span>' : ''}
+          ${info.map(t=>`<span>${t}</span>`).join('')}
+        </div>
+      </div>
+      <span class="event-arrow" aria-hidden="true">›</span>
+    </article>`;
+}
+
+function jobInfo(key){
+  const m = /^job-(\d+)$/.exec(key);
+  const j = m && typeof JOBS !== 'undefined' ? JOBS[+m[1]] : null;
+  if(!j) return null;
+  const wa = String((j.contact && j.contact.wa) || '').replace(/\D/g, '').replace(/^0/, '62');
+  const rows = [];
+  if(j.cafe) rows.push(`<p class="info-text">☕ <b>${escapeHtml(j.cafe)}</b>${j.area ? ' · 📍 ' + escapeHtml(j.area) : ''}</p>`);
+  if(j.closes) rows.push(`<p class="info-text">⏳ Pendaftaran sampai ${formatEventDate(j.closes, 'long')}</p>`);
+  const apply = (wa && !j.soon) ? `<div class="modal-social"><a href="https://wa.me/${wa}?text=${encodeURIComponent('Halo, saya mau melamar posisi ' + j.title + (j.cafe ? ' di ' + j.cafe : '') + ' (info dari Ngopi Yok).')}" target="_blank" rel="noopener noreferrer">💬 Lamar via WhatsApp</a></div>` : '';
+  return {
+    emoji:j.emoji || '☕', c1:j.c1 || '#FDE68A', c2:j.c2 || '#B45309',
+    title:'Open Bar: ' + j.title,
+    html:`${j.soon ? '<p class="info-text"><span class="event-soon">Coming Soon</span></p>' : ''}<p class="info-text">${escapeHtml(j.desc || '')}</p>${rows.join('')}${apply}`
+  };
+}
+
+function renderJobs(){
+  const list = upcomingJobs();
+  document.getElementById('jobs').hidden = !list.length;
+  const toggle = document.getElementById('jobsToggle');
+  toggle.hidden = list.length <= 3;
+  document.getElementById('jobsToggleText').textContent = 'Lihat semua (' + list.length + ')';
+  document.getElementById('jobList').innerHTML = list.slice(0, 3).map(jobCardHtml).join('');
+}
 
 function formatEventDate(date, month){
   return new Date(date + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month, year:'numeric' });
@@ -759,6 +813,7 @@ function renderEvents(){
 }
 
 renderEvents();
+renderJobs();
 initFilterState();
 buildChips();
 render();

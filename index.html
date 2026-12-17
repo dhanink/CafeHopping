@@ -31,7 +31,7 @@
 
     <!-- Stylesheet -->
     <meta name="copyright" content="&copy; 2026 dhanink. All rights reserved." />
-    <link rel="stylesheet" href="css/style.css?v=20261217n" />
+    <link rel="stylesheet" href="css/style.css?v=20261217p" />
   </head>
   <body>
     <nav id="navbar">
@@ -68,7 +68,7 @@
         <input
           type="text"
           id="search"
-          placeholder="Cari nama cafe, area, atau menu..."
+          placeholder="Cari nama cafe..."
           autocomplete="off"
         />
         <button
@@ -90,6 +90,11 @@
     <section class="events" id="events" hidden>
       <h2 class="events-head" id="eventsHead" onclick="toggleEvents()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleEvents();}">🎉 Event <span class="events-toggle" id="eventsToggle" aria-expanded="false" hidden>· <span id="eventsToggleText"></span> ›</span></h2>
       <div class="event-list" id="eventList"></div>
+    </section>
+
+    <section class="events" id="jobs" hidden>
+      <h2 class="events-head" id="jobsHead" onclick="openInfo('jobs')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openInfo('jobs');}">🍹 Open Bar <span class="events-toggle" id="jobsToggle" hidden>· <span id="jobsToggleText"></span> ›</span></h2>
+      <div class="event-list" id="jobList"></div>
     </section>
 
     <section class="filters">
@@ -290,11 +295,12 @@
     <div class="toast" id="toast">Mantap! 🎉</div>
 
     <!-- Load Data lalu Load App -->
-    <script src="data/cafes.js?v=20261217n"></script>
-    <script src="data/events.js?v=20261217n"></script>
+    <script src="data/cafes.js?v=20261217p"></script>
+    <script src="data/events.js?v=20261217p"></script>
+    <script src="data/jobs.js?v=20261217p"></script>
     <script>
       document.getElementById("footYear").textContent = new Date().getFullYear();
     </script>
-    <script src="js/app.js?v=20261217n"></script>
+    <script src="js/app.js?v=20261217p"></script>
   </body>
 </html>
