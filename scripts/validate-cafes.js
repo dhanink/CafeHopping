@@ -15,6 +15,7 @@ const AREA_RESMI = [
   "Pekanbaru Kota", "Sukajadi", "Sail", "Lima Puluh", "Senapelan",
   "Bukit Raya", "Marpoyan Damai", "Payung Sekaki", "Tenayan Raya", "Kulim",
   "Binawidya", "Tuah Madani", "Rumbai", "Rumbai Barat",
+  "Duri", // di luar Kota Pekanbaru (Kec. Mandau, Kab. Bengkalis)
 ];
 
 const errors = [];
