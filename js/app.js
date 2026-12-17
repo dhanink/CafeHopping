@@ -360,7 +360,8 @@ function render(){
     return okArea && okVibe && okQ;
   };
   // Nama cafe didahulukan: kalau ada yang namanya cocok, tampilkan itu saja
-  let list = q ? ORDERED_CAFES.filter(c=>matches(c, false) && c.name.toLowerCase().includes(q)) : [];
+  const isAreaQ = CAFES.some(c=>c.area.toLowerCase().includes(q));
+  let list = (q && !isAreaQ) ? ORDERED_CAFES.filter(c=>matches(c, false) && c.name.toLowerCase().includes(q)) : [];
   if(!list.length) list = ORDERED_CAFES.filter(c=>matches(c, false));
   if(!list.length && q) list = ORDERED_CAFES.filter(c=>matches(c, true));
 
