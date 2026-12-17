@@ -350,7 +350,7 @@ function render(){
     const okArea = state.area === "Semua" || c.area === state.area;
     const okVibe = state.vibe === "Semua" || (VIBE_BY_KEY[state.vibe] ? VIBE_BY_KEY[state.vibe].test(c) : true);
     const okQ = !q || (fuzzy
-      ? fuzzyMatch(normalizeText(c.name), fq) || fuzzyMatch(normalizeText(c.area), fq)
+      ? fuzzyMatch(normalizeText(c.name), fq)
       : c.name.toLowerCase().includes(q)
         || c.area.toLowerCase().includes(q)
         || (c.kelurahan && c.kelurahan.toLowerCase().includes(q))
