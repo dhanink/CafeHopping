@@ -351,18 +351,11 @@ function render(){
     const okVibe = state.vibe === "Semua" || (VIBE_BY_KEY[state.vibe] ? VIBE_BY_KEY[state.vibe].test(c) : true);
     const okQ = !q || (fuzzy
       ? fuzzyMatch(normalizeText(c.name), fq)
-      : c.name.toLowerCase().includes(q)
-        || c.area.toLowerCase().includes(q)
-        || (c.kelurahan && c.kelurahan.toLowerCase().includes(q))
-        || c.menu.toLowerCase().includes(q)
-        || c.vibes.some(v=>v.toLowerCase().includes(q))
-        || VIBE_FILTERS.some(f=>f.label.toLowerCase().includes(q) && f.test(c)));
+      : c.name.toLowerCase().includes(q));
     return okArea && okVibe && okQ;
   };
-  // Nama cafe didahulukan: kalau ada yang namanya cocok, tampilkan itu saja
-  const isAreaQ = CAFES.some(c=>c.area.toLowerCase().split(' ').includes(q) || c.area.toLowerCase() === q);
-  let list = (q && !isAreaQ) ? ORDERED_CAFES.filter(c=>matches(c, false) && c.name.toLowerCase().includes(q)) : [];
-  if(!list.length) list = ORDERED_CAFES.filter(c=>matches(c, false));
+  // Search bar hanya mencari nama cafe (area & vibe lewat filter)
+  let list = ORDERED_CAFES.filter(c=>matches(c, false));
   if(!list.length && q) list = ORDERED_CAFES.filter(c=>matches(c, true));
 
   document.getElementById('countCafe').textContent = CAFES.length;
