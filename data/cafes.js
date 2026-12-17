@@ -16,6 +16,10 @@ const PARTNER_IDS = [5, 42];
 // Cafe Certified: hanya mendapat label "Certified", posisinya tetap diacak seperti cafe lain.
 const CERTIFIED_IDS = [166];
 
+// Label Promote/Partner/Certified masih contoh, jadi diberi tambahan kata "Sample".
+// Kalau cafe sudah benar-benar Promote/Partner/Certified, taruh id-nya di sini supaya kata "Sample" hilang untuk cafe itu.
+const REAL_LABEL_IDS = [];
+
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
 // warn  : peringatan opsional yang tampil di popup cafe (contoh: "Limited dine-in time")

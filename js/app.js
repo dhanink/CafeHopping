@@ -299,9 +299,10 @@ const STAR_ICON = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><pat
 
 function cardLabel(id){
   if(id === NEW_ID) return '<span class="card-label new">New</span>';
-  if(PROMOTE_IDS.includes(id)) return '<span class="card-label promote">Promote</span>';
-  if(PARTNER_IDS.includes(id)) return '<span class="card-label partner">Partner</span>';
-  if(CERTIFIED_IDS.includes(id)) return '<span class="card-label certified">Certified</span>';
+  const sample = REAL_LABEL_IDS.includes(id) ? '' : ' Sample';
+  if(PROMOTE_IDS.includes(id)) return `<span class="card-label promote">Promote${sample}</span>`;
+  if(PARTNER_IDS.includes(id)) return `<span class="card-label partner">Partner${sample}</span>`;
+  if(CERTIFIED_IDS.includes(id)) return `<span class="card-label certified">Certified${sample}</span>`;
   return '';
 }
 
