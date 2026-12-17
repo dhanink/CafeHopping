@@ -1812,3 +1812,4 @@ body.modal-open {
 .modal-warn[hidden] {
   display: none;
 }
+.event-list-modal { grid-template-columns: 1fr; }
