@@ -14,7 +14,7 @@ const PROMOTE_IDS = [167, 20, 75];
 const PARTNER_IDS = [5, 42];
 
 // Cafe Certified: hanya mendapat label "Certified", posisinya tetap diacak seperti cafe lain.
-const CERTIFIED_IDS = [166];
+const CERTIFIED_IDS = [166, 170];
 
 // Label Promote/Partner/Certified masih contoh, jadi diberi tambahan kata "Sample".
 // Kalau cafe sudah benar-benar Promote/Partner/Certified, taruh id-nya di sini supaya kata "Sample" hilang untuk cafe itu.

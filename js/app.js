@@ -298,12 +298,13 @@ const ORDERED_CAFES = [
 const STAR_ICON = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.100-5.9 3.100 1.2-6.500-4.8-4.600 6.6-.9z"/></svg>';
 
 function cardLabel(id){
-  if(id === NEW_ID) return '<span class="card-label new">New</span>';
+  const labels = [];
+  if(id === NEW_ID) labels.push('<span class="card-label new">New</span>');
   const sample = REAL_LABEL_IDS.includes(id) ? '' : ' Sample';
-  if(PROMOTE_IDS.includes(id)) return `<span class="card-label promote">Promote${sample}</span>`;
-  if(PARTNER_IDS.includes(id)) return `<span class="card-label partner">Partner${sample}</span>`;
-  if(CERTIFIED_IDS.includes(id)) return `<span class="card-label certified">Certified${sample}</span>`;
-  return '';
+  if(PROMOTE_IDS.includes(id)) labels.push(`<span class="card-label promote">Promote${sample}</span>`);
+  else if(PARTNER_IDS.includes(id)) labels.push(`<span class="card-label partner">Partner${sample}</span>`);
+  if(CERTIFIED_IDS.includes(id)) labels.push(`<span class="card-label certified">Certified${sample}</span>`);
+  return labels.length ? `<div class="card-labels">${labels.join('')}</div>` : '';
 }
 
 // Pencarian toleran typo: dipakai hanya kalau pencarian biasa tidak menemukan apa-apa

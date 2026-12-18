@@ -943,11 +943,18 @@ header.hero {
   stroke-width: 1.6;
   stroke-linejoin: round;
 }
-.card-label {
+.card-labels {
   position: absolute;
   left: 10px;
   bottom: 10px;
+  right: 10px;
   z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  pointer-events: none;
+}
+.card-label {
   font-size: 0.68rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -1556,9 +1563,13 @@ body.modal-open {
     right: 7px;
     gap: 4px;
   }
-  .card-label {
+  .card-labels {
     left: 7px;
     bottom: 7px;
+    right: 7px;
+    gap: 3px;
+  }
+  .card-label {
     font-size: 0.54rem;
     padding: 2px 7px;
     border-width: 1.5px;
