@@ -18,7 +18,7 @@ const CERTIFIED_IDS = [166, 170];
 
 // Label Promote/Partner/Certified masih contoh, jadi diberi tambahan kata "Sample".
 // Kalau cafe sudah benar-benar Promote/Partner/Certified, taruh id-nya di sini supaya kata "Sample" hilang untuk cafe itu.
-const REAL_LABEL_IDS = [];
+const REAL_LABEL_IDS = [170];
 
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
