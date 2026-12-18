@@ -39,6 +39,39 @@ document.getElementById('themeToggle').addEventListener('click', ()=>{
   toast(next === 'dark' ? 'Mode gelap aktif 🌙' : 'Mode terang aktif ☀️');
 });
 
+// Hint sekali untuk pengunjung baru: mode gelap/terang bisa diganti
+(function themeHint(){
+  let seen = false;
+  try{ seen = localStorage.getItem('ngopiyok_theme_hint') === '1'; }catch(e){}
+  if(seen) return;
+  const btn = document.getElementById('themeToggle');
+  const tip = document.createElement('div');
+  tip.className = 'theme-hint';
+  tip.setAttribute('role', 'status');
+  tip.textContent = 'Tap buat ganti mode gelap / terang 🌙☀️';
+  document.body.appendChild(tip);
+  function place(){
+    const r = btn.getBoundingClientRect();
+    tip.style.top = (r.bottom + 12) + 'px';
+    tip.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+    tip.style.setProperty('--arrow-right', Math.max(14, r.width / 2 - 6) + 'px');
+  }
+  function hide(){
+    tip.classList.remove('show');
+    window.removeEventListener('resize', place);
+    document.removeEventListener('pointerdown', hide, true);
+    try{ localStorage.setItem('ngopiyok_theme_hint', '1'); }catch(e){}
+    setTimeout(()=>tip.remove(), 400);
+  }
+  setTimeout(()=>{
+    place();
+    window.addEventListener('resize', place);
+    tip.classList.add('show');
+    document.addEventListener('pointerdown', hide, true);
+    setTimeout(hide, 8000);
+  }, 1200);
+})();
+
 function toggleFilter(){
   const card = document.getElementById('filterCard');
   const body = document.getElementById('filterBody');

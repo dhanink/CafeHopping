@@ -1824,3 +1824,38 @@ body.modal-open {
   display: none;
 }
 .event-list-modal { grid-template-columns: 1fr; }
+
+.theme-hint {
+  position: fixed;
+  z-index: 998;
+  max-width: min(260px, calc(100vw - 16px));
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  box-shadow: 3px 3px 0 var(--ink);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+.theme-hint.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.theme-hint::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: var(--arrow-right, 20px);
+  width: 12px;
+  height: 12px;
+  background: var(--toast-bg);
+  border-left: 2px solid var(--ink);
+  border-top: 2px solid var(--ink);
+  transform: rotate(45deg);
+}
