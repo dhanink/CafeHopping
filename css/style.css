@@ -1859,3 +1859,20 @@ body.modal-open {
   border-top: 2px solid var(--ink);
   transform: rotate(45deg);
 }
+
+.holiday-banner {
+  display: block;
+  width: fit-content;
+  max-width: min(560px, 100%);
+  margin: 0 auto 14px;
+  padding: 8px 16px;
+  background: var(--pink);
+  color: #111;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 800;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: center;
+}

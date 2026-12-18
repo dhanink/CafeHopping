@@ -25,6 +25,59 @@ function scrollToCafes(){
   else { document.documentElement.dataset.theme = 'light'; }
   updateKnob();
 })();
+// ---- Tema hari besar (data di data/holidays.js) ----
+function activeHoliday(){
+  if(typeof HOLIDAYS === 'undefined' || typeof THEMES === 'undefined') return null;
+  const qs = new URLSearchParams(location.search).get('tema');
+  if(qs === 'off') return null;
+  if(qs && THEMES[qs]){
+    const h = HOLIDAYS.find(x=>x.theme === qs);
+    return { name: h ? h.name : qs, theme: qs, greeting: h ? h.greeting : 'Selamat hari besar! 🎉' };
+  }
+  const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
+  const DAY = 86400000;
+  const ms = d => Date.parse(d + 'T00:00:00Z');
+  const today = ms(todayStr);
+  const year = +todayStr.slice(0, 4);
+  let best = null, bestKey = Infinity;
+  HOLIDAYS.forEach(h=>{
+    if(!THEMES[h.theme]) return;
+    const years = h.yearly ? [year - 1, year, year + 1] : [null];
+    years.forEach(y=>{
+      const date = y === null ? h.date : y + h.date.slice(4);
+      const end = h.end ? (y === null ? h.end : y + h.end.slice(4)) : date;
+      const start = ms(date) - (h.lead == null ? 2 : h.lead) * DAY;
+      if(today < start || today > ms(end)) return;
+      // Utamakan yang harinya sedang berlangsung, lalu yang tanggalnya paling dekat
+      const key = (today >= ms(date) ? 0 : 1e12) + Math.abs(ms(date) - today);
+      if(key < bestKey){ bestKey = key; best = h; }
+    });
+  });
+  return best;
+}
+
+(function applyHoliday(){
+  const h = activeHoliday();
+  if(!h) return;
+  const t = THEMES[h.theme];
+  const css = mode => ':root[data-theme="' + mode + '"]{' + Object.entries(t[mode] || {}).map(([k,v])=>k + ':' + v).join(';') + '}';
+  const style = document.createElement('style');
+  style.id = 'holidayStyle';
+  style.textContent = css('light') + css('dark');
+  document.head.appendChild(style);
+  document.documentElement.dataset.holiday = h.theme;
+  const emoji = document.getElementById('heroEmoji');
+  if(emoji) emoji.textContent = t.emoji;
+  const hero = document.querySelector('.hero');
+  if(hero){
+    const banner = document.createElement('div');
+    banner.className = 'holiday-banner';
+    banner.setAttribute('role', 'status');
+    banner.textContent = h.greeting;
+    hero.insertBefore(banner, hero.firstChild);
+  }
+})();
+
 function updateKnob(){
   const isDark = document.documentElement.dataset.theme === 'dark';
   const icon = document.getElementById('knobIcon');
