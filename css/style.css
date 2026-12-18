@@ -1876,3 +1876,47 @@ body.modal-open {
   line-height: 1.35;
   text-align: center;
 }
+
+.hero { position: relative; }
+.holiday-corner {
+  position: absolute;
+  top: 6px;
+  font-size: 2.4rem;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.15));
+}
+.holiday-corner.left { left: 3vw; transform: rotate(-12deg); }
+.holiday-corner.right { right: 3vw; transform: rotate(12deg); }
+@media (max-width: 640px) {
+  .holiday-corner { font-size: 1.6rem; top: 0; }
+}
+.holiday-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.holiday-fx span {
+  position: absolute;
+  top: -40px;
+  opacity: 0.75;
+  animation: holiday-down linear infinite;
+}
+.holiday-fx.up span {
+  top: auto;
+  bottom: -40px;
+  animation-name: holiday-up;
+}
+@keyframes holiday-down {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(var(--sway, 20px), 110vh) rotate(200deg); }
+}
+@keyframes holiday-up {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(var(--sway, 20px), -110vh) rotate(-30deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-fx { display: none; }
+}

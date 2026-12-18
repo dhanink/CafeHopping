@@ -75,6 +75,32 @@ function activeHoliday(){
     banner.setAttribute('role', 'status');
     banner.textContent = h.greeting;
     hero.insertBefore(banner, hero.firstChild);
+    // Hiasan kiri/kanan hero
+    (t.corners || []).forEach((c, i)=>{
+      const el = document.createElement('span');
+      el.className = 'holiday-corner ' + (i ? 'right' : 'left');
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = c;
+      hero.appendChild(el);
+    });
+  }
+  // Ornamen melayang di latar (tidak bisa diklik, diam kalau pengguna memilih kurangi animasi)
+  if(t.fall && t.fall.length){
+    const fx = document.createElement('div');
+    fx.className = 'holiday-fx ' + (t.flow === 'up' ? 'up' : 'down');
+    fx.setAttribute('aria-hidden', 'true');
+    const n = t.count || 12;
+    for(let i = 0; i < n; i++){
+      const s = document.createElement('span');
+      s.textContent = t.fall[i % t.fall.length];
+      s.style.left = (4 + Math.random() * 92) + '%';
+      s.style.fontSize = (14 + Math.random() * 14) + 'px';
+      s.style.animationDuration = (11 + Math.random() * 12) + 's';
+      s.style.animationDelay = (-Math.random() * 20) + 's';
+      s.style.setProperty('--sway', (Math.random() * 60 - 30) + 'px');
+      fx.appendChild(s);
+    }
+    document.body.appendChild(fx);
   }
 })();
 
