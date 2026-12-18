@@ -82,7 +82,7 @@ function tileSvgUrl(tokens){
   const shadowColor = L['--purple'] || L['--pink'];
   style.textContent = css('light') + css('dark')
     + (shadowColor ? ':root[data-theme="light"]{--shadow:5px 5px 0 ' + shadowColor + '}' : '')
-    + ':root{--holiday-tile:' + tileSvgUrl(t.tile || []) + '}';
+    + ((t.tile && t.tile.length) ? ':root{--holiday-tile:' + tileSvgUrl(t.tile) + '}' : '');
   document.head.appendChild(style);
   document.documentElement.dataset.holiday = h.theme;
   const emoji = document.getElementById('heroEmoji');
@@ -104,14 +104,16 @@ function tileSvgUrl(tokens){
     });
   }
   // Untaian hiasan di bawah navbar (menempel, ikut terlihat saat scroll) dan di atas footer
-  if(t.garland && t.garland.length){
+  if(t.bunting || (t.garland && t.garland.length)){
     const row = (cls)=>{
       const d = document.createElement('div');
       d.className = cls;
       d.setAttribute('aria-hidden', 'true');
-      for(let i = 0; i < 14; i++){
+      if(t.bunting) d.classList.add('bunting-row');
+      for(let i = 0; i < (t.bunting ? 22 : 14); i++){
         const sp = document.createElement('span');
-        sp.innerHTML = orn(t.garland[i % t.garland.length]);
+        if(t.bunting) sp.className = 'bunting ' + (i % 2 ? 'w' : 'r');
+        else sp.innerHTML = orn(t.garland[i % t.garland.length]);
         d.appendChild(sp);
       }
       return d;
@@ -122,7 +124,7 @@ function tileSvgUrl(tokens){
     if(foot) foot.insertBefore(row('holiday-band'), foot.firstChild);
   }
   // Ornamen melayang di latar (tidak bisa diklik, diam kalau pengguna memilih kurangi animasi)
-  if(t.fall && t.fall.length){
+  if(t.fall && t.fall.length && t.count !== 0){
     const fx = document.createElement('div');
     fx.className = 'holiday-fx ' + (t.flow === 'up' ? 'up' : 'down');
     fx.setAttribute('aria-hidden', 'true');

@@ -1971,3 +1971,25 @@ html[data-holiday] body::after {
   .holiday-garland span:nth-child(n+9) { display: none; }
   .holiday-band span:nth-child(n+9) { display: none; }
 }
+
+.bunting-row { justify-content: space-between; padding: 0 2px; }
+.bunting-row .bunting { transform: none !important; }
+.bunting {
+  display: block;
+  width: 20px;
+  height: 22px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.bunting.r { background: #e11d2e; }
+.bunting.w { background: #ffffff; box-shadow: inset 0 0 0 1px #e8c9cc; }
+.holiday-garland.bunting-row {
+  background: none;
+  border-top: 2px solid rgba(225, 29, 46, 0.55);
+  height: 22px;
+  align-items: flex-start;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25));
+}
+.holiday-band.bunting-row { margin: -10px 0 22px; align-items: flex-start; }
+@media (max-width: 640px) {
+  .bunting-row .bunting:nth-child(n+15) { display: none; }
+}

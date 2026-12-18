@@ -11,6 +11,7 @@
 //   greeting : tulisan di banner
 // Preview tanpa menunggu harinya: buka web dengan ?tema=natal (atau imlek, islami, merdeka, ...). ?tema=off untuk mematikan.
 //
+// bunting: true = hiasan umbul-umbul merah-putih (dipakai tema Merdeka, tanpa emoji ramai).
 // garland = untaian hiasan di bawah navbar (ikut terlihat saat scroll), tile = pola samar di latar seluruh halaman.
 // Bendera Indonesia ditulis "🇮🇩" di sini, tapi digambar dengan CSS karena emoji bendera tidak tampil di Windows/Linux.
 // Ornamen: fall = emoji yang melayang pelan di latar, corners = hiasan kiri/kanan hero, flow = "down" (jatuh) atau "up" (naik), count = jumlah.
@@ -46,8 +47,7 @@ const THEMES = {
   },
   merdeka: {
     emoji: "🇮🇩", deco: "🎉",
-    garland: ["🇮🇩","🎈","🇮🇩","🎉","🇮🇩","🎈"], tile: ["🇮🇩","🎈"],
-    fall: ["🇮🇩","🎈","❤️"], corners: ["🇮🇩","🇮🇩"], flow: "up", count: 12,
+    bunting: true, fall: [], corners: [], garland: [], tile: [], flow: "up", count: 0,
     light: { "--bg":"#fff5f5", "--pink":"#e11d2e", "--yellow":"#ffc2c8", "--mint":"#ffd0d4", "--purple":"#be123c", "--blue":"#ffe0e3", "--orange":"#ff6b6b", "--chip-hover":"#ffd0d4", "--nav-bg":"rgba(255,245,245,0.88)" },
     dark:  { "--bg":"#170a0c", "--pink":"#ff4d5e", "--yellow":"#ffe9ea", "--mint":"#ffb3ba", "--purple":"#ff6b81", "--blue":"#ffc2c8", "--orange":"#ff8a8a", "--chip-hover":"#431a20", "--nav-bg":"rgba(23,10,12,0.85)", "--card":"#251014", "--chip-bg":"#34161b", "--dash":"#59262e" }
   },
