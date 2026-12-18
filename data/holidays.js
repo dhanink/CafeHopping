@@ -81,7 +81,51 @@ const THEMES = {
   }
 };
 
+// Pembuat tema ringkas untuk hari nasional (bukan libur). l = warna mode terang, d = mode gelap.
+// l: [bg, pink, yellow, mint, purple, blue]   d: [bg, pink, yellow, mint, purple, blue, card, chip, dash]
+function mkTheme(o){
+  const [lb, l1, l2, l3, l4, l5] = o.l, [db, d1, d2, d3, d4, d5, dc, dk, dd] = o.d;
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
+  return {
+    emoji: o.emoji, fall: o.fall, corners: o.corners, garland: o.garland, tile: o.tile, flow: o.flow || "down", count: o.count || 8,
+    light: { "--bg":lb, "--pink":l1, "--yellow":l2, "--mint":l3, "--purple":l4, "--blue":l5, "--chip-hover":l5, "--nav-bg":"rgba(" + rgb(lb) + ",0.88)" },
+    dark:  { "--bg":db, "--pink":d1, "--yellow":d2, "--mint":d3, "--purple":d4, "--blue":d5, "--chip-hover":dk, "--nav-bg":"rgba(" + rgb(db) + ",0.85)", "--card":dc, "--chip-bg":dk, "--dash":dd }
+  };
+}
+
+// Tema hari nasional (bukan libur)
+THEMES.pers = mkTheme({ emoji:"📰", fall:["📰","✒️"], corners:["📰","✒️"], garland:["📰","✒️","📸","🎙️"], tile:["📰","✒️"], count:6,
+  l:["#f4f7fb","#2b6cb0","#ffd166","#bee3f8","#2c5282","#cfe3f7"], d:["#0a1119","#63b3ed","#ffe08a","#9fd3f5","#7fb2e5","#a9cdf0","#101b29","#162637","#264260"] });
+THEMES.kartini = mkTheme({ emoji:"🌸", fall:["🌸","🌺","🌷"], corners:["🌸","👘"], garland:["🌸","🌺","🌷","🦋"], tile:["🌸","🌺"], count:10,
+  l:["#fff5f8","#e0558a","#ffd6a5","#fbcfe8","#9d174d","#fde2ec"], d:["#180a10","#ff7aa8","#ffd9ad","#f9b8d6","#ff8cb5","#ffc2da","#241018","#33161f","#5a2a3d"] });
+THEMES.guru = mkTheme({ emoji:"📚", fall:["✏️","📚","🍎"], corners:["📚","🍎"], garland:["✏️","📚","🍎","🔔"], tile:["✏️","📚"], count:8,
+  l:["#f3faf5","#2f855a","#f6d365","#c6f6d5","#276749","#d4efde"], d:["#09130d","#48bb78","#ffe08a","#9ae6b4","#68d391","#b7ebc9","#10211a","#183024","#2a5240"] });
+THEMES.anak = mkTheme({ emoji:"🧸", fall:["🎈","🧸","🌈","🎨"], corners:["🎈","🧸"], garland:["🎈","🧸","🌈","🎨","🍭"], tile:["🎈","🧸"], count:12,
+  l:["#fffbea","#ff6b9d","#ffd93d","#a8f0d0","#7c6cf0","#bcd8ff"], d:["#12101e","#ff80ad","#ffe066","#8cf0c4","#a597ff","#a9cbff","#1c1830","#272043","#40386b"] });
+THEMES.pramuka = mkTheme({ emoji:"⚜️", fall:["⚜️","🏕️","🔥"], corners:["🏕️","⚜️"], garland:["⚜️","🏕️","🔥","🧭"], tile:["⚜️","🏕️"], count:8, flow:"up",
+  l:["#fbf6ee","#8a5a2b","#f2c14e","#cde7b0","#5b7f2e","#e8dcc6"], d:["#14100a","#d9a066","#ffd98a","#b6dc92","#9bc464","#d9c9a8","#201a10","#2e2515","#4d3f25"] });
+THEMES.batik = mkTheme({ emoji:"🧵", fall:["🧵","✨"], corners:["🧵","🎨"], garland:["🧵","✨","🎨","🪡"], tile:["🧵","✨"], count:6,
+  l:["#fbf5ea","#8b5a2b","#e0b252","#ecd9b0","#6b4423","#efe0c3"], d:["#130e08","#d49a5c","#f0cf86","#e8d2a2","#c78f55","#e6d3ac","#1f170e","#2d2214","#4d3b22"] });
+THEMES.ibu = mkTheme({ emoji:"💐", fall:["🌷","💐","🌸","💗"], corners:["💐","🌷"], garland:["🌷","💐","🌸","💗"], tile:["🌷","💗"], count:10,
+  l:["#fff5f9","#d6457f","#ffd1dc","#f9c6e0","#a21caf","#f5d0fe"], d:["#170a14","#ff7fb0","#ffd1e0","#f5b5da","#e08aef","#f0c0fb","#231020","#33182f","#5a2d52"] });
+
+
 const HOLIDAYS = [
+  // ---- Hari nasional (bukan libur), tanggal tetap tiap tahun, hanya aktif di harinya ----
+  { name:"Hari Pers Nasional", date:"2027-02-17", yearly:true, theme:"pers", lead:0, greeting:"Selamat Hari Pers Nasional 📰" },
+  { name:"Hari Kartini", date:"2027-04-21", yearly:true, theme:"kartini", lead:0, greeting:"Selamat Hari Kartini! Habis gelap terbitlah terang 🌸" },
+  { name:"Hari Pendidikan Nasional", date:"2027-05-02", yearly:true, theme:"guru", lead:0, greeting:"Selamat Hari Pendidikan Nasional 📚" },
+  { name:"Hari Kebangkitan Nasional", date:"2027-05-20", yearly:true, theme:"merdeka", lead:0, greeting:"Selamat Hari Kebangkitan Nasional! Bangkit terus 🔥" },
+  { name:"Hari Anak Nasional", date:"2027-07-23", yearly:true, theme:"anak", lead:0, greeting:"Selamat Hari Anak Nasional! 🧸" },
+  { name:"Hari Pramuka", date:"2027-08-14", yearly:true, theme:"pramuka", lead:0, greeting:"Selamat Hari Pramuka! Salam Pramuka ⚜️" },
+  { name:"Hari Kesaktian Pancasila", date:"2027-10-01", yearly:true, theme:"merdeka", lead:0, greeting:"Selamat memperingati Hari Kesaktian Pancasila 🦅" },
+  { name:"Hari Batik Nasional", date:"2027-10-02", yearly:true, theme:"batik", lead:0, greeting:"Selamat Hari Batik Nasional! 🧵" },
+  { name:"Hari TNI", date:"2027-10-05", yearly:true, theme:"merdeka", lead:0, greeting:"Selamat Hari TNI 🫡" },
+  { name:"Hari Sumpah Pemuda", date:"2027-10-28", yearly:true, theme:"merdeka", lead:0, greeting:"Selamat Hari Sumpah Pemuda! Satu nusa, satu bangsa, satu bahasa 🔥" },
+  { name:"Hari Pahlawan", date:"2027-11-10", yearly:true, theme:"merdeka", lead:0, greeting:"Selamat Hari Pahlawan! Terima kasih para pejuang 🫡" },
+  { name:"Hari Guru Nasional", date:"2027-11-25", yearly:true, theme:"guru", lead:0, greeting:"Selamat Hari Guru Nasional! Terima kasih, Bapak dan Ibu Guru 🍎" },
+  { name:"Hari Bela Negara", date:"2027-12-19", yearly:true, theme:"merdeka", lead:0, greeting:"Selamat Hari Bela Negara 🫡" },
+  { name:"Hari Ibu", date:"2027-12-22", yearly:true, theme:"ibu", lead:0, greeting:"Selamat Hari Ibu! Jangan lupa ajak ibu ngopi 💐" },
   // ---- Tahun ini dan 2027 (sesuai SKB 3 Menteri) ----
   { name:"Natal",                date:"2026-12-25", yearly:true, theme:"natal",     lead:5, greeting:"Selamat Natal! Semoga ngopinya hangat bareng orang tersayang 🎄" },
   { name:"Tahun Baru",           date:"2027-01-01", yearly:true, theme:"tahunbaru", lead:2, greeting:"Selamat Tahun Baru! Resolusi 2027: makin banyak cafe baru 🎆" },
