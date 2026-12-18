@@ -56,6 +56,21 @@ function activeHoliday(){
   return best;
 }
 
+// Emoji bendera tidak tampil di Windows/Linux (muncul "ID"), jadi bendera digambar dengan CSS
+function orn(tok){ return tok === '🇮🇩' ? '<i class="flag-id"></i>' : tok; }
+function tileSvgUrl(tokens){
+  const flag = '<g><rect x="0" y="0" width="22" height="7" fill="#e11d2e"/><rect x="0" y="7" width="22" height="7" fill="#fff" stroke="#e11d2e" stroke-width="1"/></g>';
+  const pos = [[8,30,-12],[52,66,10]];
+  const items = tokens.slice(0, 2).map((tk, i)=>{
+    const [x, y, r] = pos[i];
+    return tk === '🇮🇩'
+      ? `<g transform="translate(${x} ${y - 12}) rotate(${r} 11 7)">${flag}</g>`
+      : `<text x="${x}" y="${y}" font-size="26" transform="rotate(${r} ${x} ${y})">${tk}</text>`;
+  }).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">${items}</svg>`;
+  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+}
+
 (function applyHoliday(){
   const h = activeHoliday();
   if(!h) return;
@@ -63,11 +78,15 @@ function activeHoliday(){
   const css = mode => ':root[data-theme="' + mode + '"]{' + Object.entries(t[mode] || {}).map(([k,v])=>k + ':' + v).join(';') + '}';
   const style = document.createElement('style');
   style.id = 'holidayStyle';
-  style.textContent = css('light') + css('dark');
+  const L = t.light || {};
+  const shadowColor = L['--purple'] || L['--pink'];
+  style.textContent = css('light') + css('dark')
+    + (shadowColor ? ':root[data-theme="light"]{--shadow:5px 5px 0 ' + shadowColor + '}' : '')
+    + ':root{--holiday-tile:' + tileSvgUrl(t.tile || []) + '}';
   document.head.appendChild(style);
   document.documentElement.dataset.holiday = h.theme;
   const emoji = document.getElementById('heroEmoji');
-  if(emoji) emoji.textContent = t.emoji;
+  if(emoji) emoji.innerHTML = orn(t.emoji);
   const hero = document.querySelector('.hero');
   if(hero){
     const banner = document.createElement('div');
@@ -80,9 +99,27 @@ function activeHoliday(){
       const el = document.createElement('span');
       el.className = 'holiday-corner ' + (i ? 'right' : 'left');
       el.setAttribute('aria-hidden', 'true');
-      el.textContent = c;
+      el.innerHTML = orn(c);
       hero.appendChild(el);
     });
+  }
+  // Untaian hiasan di bawah navbar (menempel, ikut terlihat saat scroll) dan di atas footer
+  if(t.garland && t.garland.length){
+    const row = (cls)=>{
+      const d = document.createElement('div');
+      d.className = cls;
+      d.setAttribute('aria-hidden', 'true');
+      for(let i = 0; i < 14; i++){
+        const sp = document.createElement('span');
+        sp.innerHTML = orn(t.garland[i % t.garland.length]);
+        d.appendChild(sp);
+      }
+      return d;
+    };
+    const nav = document.getElementById('navbar');
+    if(nav) nav.appendChild(row('holiday-garland'));
+    const foot = document.querySelector('footer');
+    if(foot) foot.insertBefore(row('holiday-band'), foot.firstChild);
   }
   // Ornamen melayang di latar (tidak bisa diklik, diam kalau pengguna memilih kurangi animasi)
   if(t.fall && t.fall.length){
@@ -92,7 +129,7 @@ function activeHoliday(){
     const n = t.count || 12;
     for(let i = 0; i < n; i++){
       const s = document.createElement('span');
-      s.textContent = t.fall[i % t.fall.length];
+      s.innerHTML = orn(t.fall[i % t.fall.length]);
       s.style.left = (4 + Math.random() * 92) + '%';
       s.style.fontSize = (14 + Math.random() * 14) + 'px';
       s.style.animationDuration = (11 + Math.random() * 12) + 's';

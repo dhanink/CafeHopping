@@ -1920,3 +1920,54 @@ body.modal-open {
 @media (prefers-reduced-motion: reduce) {
   .holiday-fx { display: none; }
 }
+
+.flag-id {
+  display: inline-block;
+  width: 1.4em;
+  height: 0.95em;
+  vertical-align: -0.1em;
+  background: linear-gradient(#e11d2e 50%, #ffffff 50%);
+  border: 0.08em solid #111;
+  border-radius: 0.1em;
+  box-shadow: 0.06em 0.06em 0 rgba(0, 0, 0, 0.25);
+}
+html[data-holiday] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--holiday-tile);
+  background-size: 96px 96px;
+  opacity: 0.13;
+  pointer-events: none;
+}
+[data-theme="dark"][data-holiday] body::after { opacity: 0.09; }
+.holiday-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 26px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 15px;
+  pointer-events: none;
+  background: linear-gradient(var(--nav-bg), transparent);
+}
+.holiday-garland span:nth-child(odd) { transform: translateY(-2px) rotate(-8deg); }
+.holiday-garland span:nth-child(even) { transform: translateY(2px) rotate(8deg); }
+.holiday-band {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  overflow: hidden;
+  font-size: 22px;
+  margin: -10px 0 22px;
+}
+@media (max-width: 640px) {
+  .holiday-garland span:nth-child(n+9) { display: none; }
+  .holiday-band span:nth-child(n+9) { display: none; }
+}
