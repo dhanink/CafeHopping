@@ -34,7 +34,7 @@ function activeHolidays(){
   const forced = (qs || '').split(',').filter(k=>THEMES[k]);
   if(forced.length){
     return forced.map(k=>{
-      const h = HOLIDAYS.find(x=>x.theme === k);
+      const h = HOLIDAYS.find(x=>x.theme === k && x.preview) || HOLIDAYS.find(x=>x.theme === k);
       return { name: h ? h.name : k, theme: k, greeting: h ? h.greeting : 'Selamat hari besar! 🎉' };
     });
   }

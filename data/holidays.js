@@ -9,6 +9,7 @@
 //   theme    : salah satu kunci di THEMES
 //   lead     : berapa hari sebelum tanggalnya tema sudah aktif (default 2)
 //   greeting : tulisan di banner
+//   preview  : true kalau hari ini yang dipakai ucapannya saat preview ?tema=<kode> (kalau satu tema dipakai beberapa hari)
 // Preview tanpa menunggu harinya: buka web dengan ?tema=natal (atau imlek, islami, merdeka, ...). ?tema=off untuk mematikan.
 //
 // bunting: true = hiasan umbul-umbul merah-putih (dipakai tema Merdeka, tanpa emoji ramai).
@@ -168,6 +169,6 @@ const HOLIDAYS = [
   { name:"Hari Lahir Pancasila", date:"2027-06-01", yearly:true, theme:"merdeka",   lead:0, greeting:"Selamat Hari Lahir Pancasila 🦅" },
   { name:"Tahun Baru Islam",     date:"2027-06-06",              theme:"islami",    lead:1, greeting:"Selamat Tahun Baru Islam 1449 H 🌙" },
   { name:"Maulid Nabi",          date:"2027-08-15",              theme:"islami",    lead:1, greeting:"Selamat memperingati Maulid Nabi Muhammad SAW 🌙" },
-  { name:"Kemerdekaan RI",       date:"2027-08-17", yearly:true, theme:"merdeka",   lead:5, greeting:"Dirgahayu Republik Indonesia! Merdeka! 🎉" },
+  { name:"Kemerdekaan RI",       date:"2027-08-17", yearly:true, preview:true, theme:"merdeka",   lead:5, greeting:"Dirgahayu Republik Indonesia! Merdeka! 🎉" },
   { name:"Isra Mikraj",          date:"2027-12-26",              theme:"islami",    lead:1, greeting:"Selamat memperingati Isra Mikraj 🌙" }
 ];
