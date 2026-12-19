@@ -145,6 +145,7 @@ function addParangBackground(){
 }
 
 (function applyHoliday(){
+  const fxOn0 = (typeof HOLIDAY_FX === 'undefined') ? { corners:true } : HOLIDAY_FX;
   const hs = activeHolidays();
   if(!hs.length) return;
   const h = hs[0];
@@ -175,7 +176,7 @@ function addParangBackground(){
     banner.textContent = holidayGreeting(hs);
     hero.insertBefore(banner, hero.firstChild);
     // Hiasan kiri/kanan hero
-    (t.corners || []).forEach((c, i)=>{
+    (fxOn0.corners ? (t.corners || []) : []).forEach((c, i)=>{
       const el = document.createElement('span');
       el.className = 'holiday-corner ' + (i ? 'right' : 'left');
       el.setAttribute('aria-hidden', 'true');

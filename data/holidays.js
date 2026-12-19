@@ -16,9 +16,9 @@
 // Bendera Indonesia ditulis "🇮🇩" di sini, tapi digambar dengan CSS karena emoji bendera tidak tampil di Windows/Linux.
 // Ornamen: fall = emoji yang melayang pelan di latar, corners = hiasan kiri/kanan hero, flow = "down" (jatuh) atau "up" (naik), count = jumlah.
 // Tiap tema punya warna untuk mode terang (light) dan gelap (dark); yang tidak diisi tetap pakai warna default.
-// Saklar ornamen: partikel melayang dan untaian hiasan/umbul-umbul (navbar dan footer) dimatikan karena terasa terlalu ramai.
+// Saklar ornamen: partikel melayang, untaian hiasan/umbul-umbul (navbar dan footer), dan hiasan pojok hero dimatikan karena terasa terlalu ramai.
 // Ganti ke true kalau ingin dinyalakan lagi.
-const HOLIDAY_FX = { particles: false, garland: false };
+const HOLIDAY_FX = { particles: false, garland: false, corners: false };
 
 const THEMES = {
   natal: {
@@ -113,6 +113,9 @@ THEMES.pramuka = mkTheme({ emoji:"⚜️", fall:["⚜️","🏕️","🔥"], cor
 THEMES.batik = mkTheme({ emoji:"BATIK", fall:["BATIK","✨"], corners:["BATIK","🎨"], garland:["BATIK","✨","🎨","🪡"], tile:[], count:6,
   l:["#fbf5ea","#cc8f4a","#e0b252","#ecd9b0","#6b4423","#efe0c3"], d:["#130e08","#d49a5c","#f0cf86","#e8d2a2","#c78f55","#e6d3ac","#1f170e","#2d2214","#4d3b22"] });
 THEMES.batik.pattern = "parang";
+// Varian tema Islami: Idulfitri pakai ikon masjid, Iduladha pakai ikon sapi (warna sama dengan Islami)
+THEMES.idulfitri = Object.assign({}, THEMES.islami, { emoji: "🕌", tile: ["🕌", "⭐"] });
+THEMES.iduladha = Object.assign({}, THEMES.islami, { emoji: "🐄", tile: ["🐄", "⭐"] });
 THEMES.ibu = mkTheme({ emoji:"💐", fall:["🌷","💐","🌸","💗"], corners:["💐","🌷"], garland:["🌷","💐","🌸","💗"], tile:["🌷","💗"], count:10,
   l:["#fff5f9","#d6457f","#ffd1dc","#f9c6e0","#a21caf","#f5d0fe"], d:["#170a14","#ff7fb0","#ffd1e0","#f5b5da","#e08aef","#f0c0fb","#231020","#33182f","#5a2d52"] });
 
@@ -152,12 +155,12 @@ const HOLIDAYS = [
   { name:"Isra Mikraj",          date:"2027-01-05",              theme:"islami",    lead:1, greeting:"Selamat memperingati Isra Mikraj 🌙" },
   { name:"Tahun Baru Imlek",     date:"2027-02-06",              theme:"imlek",     lead:3, greeting:"Gong Xi Fa Cai! Selamat Tahun Baru Imlek 🧧" },
   { name:"Hari Suci Nyepi",      date:"2027-03-08",              theme:"nyepi",     lead:1, greeting:"Selamat Hari Suci Nyepi 🕯️" },
-  { name:"Idulfitri",            date:"2027-03-10", end:"2027-03-11", theme:"islami", lead:4, greeting:"Selamat Idulfitri 1448 H! Mohon maaf lahir dan batin 🌙" },
+  { name:"Idulfitri",            date:"2027-03-10", end:"2027-03-11", theme:"idulfitri", lead:4, greeting:"Selamat Idulfitri 1448 H! Mohon maaf lahir dan batin 🕌" },
   { name:"Wafat Yesus Kristus",  date:"2027-03-26",              theme:"paskah",    lead:1, greeting:"Selamat memperingati Wafat Yesus Kristus 🕊️" },
   { name:"Paskah",               date:"2027-03-28",              theme:"paskah",    lead:1, greeting:"Selamat Paskah! 🐣" },
   { name:"Hari Buruh",           date:"2027-05-01", yearly:true, theme:"buruh",     lead:0, greeting:"Selamat Hari Buruh! Semangat terus, para pekerja kopi 🛠️" },
   { name:"Kenaikan Yesus Kristus", date:"2027-05-06",            theme:"paskah",    lead:1, greeting:"Selamat Hari Kenaikan Yesus Kristus 🕊️" },
-  { name:"Iduladha",             date:"2027-05-17",              theme:"islami",    lead:3, greeting:"Selamat Iduladha 1448 H! 🕌" },
+  { name:"Iduladha",             date:"2027-05-17",              theme:"iduladha",   lead:3, greeting:"Selamat Iduladha 1448 H! 🐄" },
   { name:"Waisak",               date:"2027-05-20",              theme:"waisak",    lead:2, greeting:"Selamat Hari Raya Waisak 2571 BE 🪷" },
   { name:"Hari Lahir Pancasila", date:"2027-06-01", yearly:true, theme:"merdeka",   lead:0, greeting:"Selamat Hari Lahir Pancasila 🦅" },
   { name:"Tahun Baru Islam",     date:"2027-06-06",              theme:"islami",    lead:1, greeting:"Selamat Tahun Baru Islam 1449 H 🌙" },
