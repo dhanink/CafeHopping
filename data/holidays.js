@@ -116,6 +116,9 @@ THEMES.batik.pattern = "parang";
 // Varian tema Islami: Idulfitri pakai ikon masjid, Iduladha pakai ikon sapi (warna sama dengan Islami)
 THEMES.idulfitri = Object.assign({}, THEMES.islami, { emoji: "🕌", tile: ["🕌", "⭐"] });
 THEMES.iduladha = Object.assign({}, THEMES.islami, { emoji: "🐄", tile: ["🐄", "⭐"] });
+// Tema khidmat (tanpa telur/anak ayam) untuk Wafat dan Kenaikan Yesus Kristus; Paskah tetap ceria
+THEMES.wafat = mkTheme({ emoji:"🕊️", fall:["🕊️"], corners:["🕊️","✝️"], garland:["🕊️","✝️"], tile:["🕊️","✝️"], count:5,
+  l:["#f6f4fa","#7c6bb0","#e6d8a8","#ddd6f0","#4c3d80","#e6e0f4"], d:["#0e0c16","#a99bdc","#eadfb2","#c9c0ea","#b9acec","#d3cbf0","#161323","#201b33","#383056"] });
 THEMES.ibu = mkTheme({ emoji:"💐", fall:["🌷","💐","🌸","💗"], corners:["💐","🌷"], garland:["🌷","💐","🌸","💗"], tile:["🌷","💗"], count:10,
   l:["#fff5f9","#d6457f","#ffd1dc","#f9c6e0","#a21caf","#f5d0fe"], d:["#170a14","#ff7fb0","#ffd1e0","#f5b5da","#e08aef","#f0c0fb","#231020","#33182f","#5a2d52"] });
 
@@ -156,10 +159,10 @@ const HOLIDAYS = [
   { name:"Tahun Baru Imlek",     date:"2027-02-06",              theme:"imlek",     lead:3, greeting:"Gong Xi Fa Cai! Selamat Tahun Baru Imlek 🧧" },
   { name:"Hari Suci Nyepi",      date:"2027-03-08",              theme:"nyepi",     lead:1, greeting:"Selamat Hari Suci Nyepi 🕯️" },
   { name:"Hari Raya Idulfitri",   date:"2027-03-10", end:"2027-03-11", theme:"idulfitri", lead:4, greeting:"Selamat Hari Raya Idulfitri 1448 H!\nMohon maaf lahir dan batin 🕌" },
-  { name:"Wafat Yesus Kristus",  date:"2027-03-26",              theme:"paskah",    lead:1, greeting:"Selamat memperingati Wafat Yesus Kristus 🕊️" },
-  { name:"Paskah",               date:"2027-03-28",              theme:"paskah",    lead:1, greeting:"Selamat Paskah! 🐣" },
+  { name:"Wafat Yesus Kristus",  date:"2027-03-26",              theme:"wafat",      lead:1, greeting:"Selamat memperingati Wafat Yesus Kristus 🕊️" },
+  { name:"Hari Paskah",          date:"2027-03-28",              theme:"paskah",    lead:1, greeting:"Selamat Hari Paskah! 🐣" },
   { name:"Hari Buruh",           date:"2027-05-01", yearly:true, theme:"buruh",     lead:0, greeting:"Selamat Hari Buruh! Semangat terus, para pekerja kopi 🛠️" },
-  { name:"Kenaikan Yesus Kristus", date:"2027-05-06",            theme:"paskah",    lead:1, greeting:"Selamat Hari Kenaikan Yesus Kristus 🕊️" },
+  { name:"Kenaikan Yesus Kristus", date:"2027-05-06",            theme:"wafat",      lead:1, greeting:"Selamat Hari Kenaikan Yesus Kristus 🕊️" },
   { name:"Hari Raya Iduladha",    date:"2027-05-17",              theme:"iduladha",   lead:3, greeting:"Selamat Hari Raya Iduladha 1448 H! 🐄" },
   { name:"Waisak",               date:"2027-05-20",              theme:"waisak",    lead:2, greeting:"Selamat Hari Raya Waisak 2571 BE 🪷" },
   { name:"Hari Lahir Pancasila", date:"2027-06-01", yearly:true, theme:"merdeka",   lead:0, greeting:"Selamat Hari Lahir Pancasila 🦅" },
