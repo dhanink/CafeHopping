@@ -81,6 +81,7 @@ const THEMES = {
   }
 };
 
+// Token "BATIK" = bendera kecil bermotif parang (digambar CSS, menggantikan emoji gulungan benang).
 // pattern:"parang" = motif batik parang digambar sebagai pola latar halaman, navbar, tombol, dan banner (dipakai tema Batik).
 // Pembuat tema ringkas untuk hari nasional (bukan libur). l = warna mode terang, d = mode gelap.
 // l: [bg, pink, yellow, mint, purple, blue]   d: [bg, pink, yellow, mint, purple, blue, card, chip, dash]
@@ -105,7 +106,7 @@ THEMES.anak = mkTheme({ emoji:"🧸", fall:["🎈","🧸","🌈","🎨"], corner
   l:["#fffbea","#ff6b9d","#ffd93d","#a8f0d0","#7c6cf0","#bcd8ff"], d:["#12101e","#ff80ad","#ffe066","#8cf0c4","#a597ff","#a9cbff","#1c1830","#272043","#40386b"] });
 THEMES.pramuka = mkTheme({ emoji:"⚜️", fall:["⚜️","🏕️","🔥"], corners:["🏕️","⚜️"], garland:["⚜️","🏕️","🔥","🧭"], tile:["⚜️","🏕️"], count:8, flow:"up",
   l:["#fbf6ee","#cc8f4a","#f2c14e","#cde7b0","#5b7f2e","#e8dcc6"], d:["#14100a","#d9a066","#ffd98a","#b6dc92","#9bc464","#d9c9a8","#201a10","#2e2515","#4d3f25"] });
-THEMES.batik = mkTheme({ emoji:"🧵", fall:["🧵","✨"], corners:["🧵","🎨"], garland:["🧵","✨","🎨","🪡"], tile:[], count:6,
+THEMES.batik = mkTheme({ emoji:"BATIK", fall:["BATIK","✨"], corners:["BATIK","🎨"], garland:["BATIK","✨","🎨","🪡"], tile:[], count:6,
   l:["#fbf5ea","#cc8f4a","#e0b252","#ecd9b0","#6b4423","#efe0c3"], d:["#130e08","#d49a5c","#f0cf86","#e8d2a2","#c78f55","#e6d3ac","#1f170e","#2d2214","#4d3b22"] });
 THEMES.batik.pattern = "parang";
 THEMES.ibu = mkTheme({ emoji:"💐", fall:["🌷","💐","🌸","💗"], corners:["💐","🌷"], garland:["🌷","💐","🌸","💗"], tile:["🌷","💗"], count:10,
@@ -134,7 +135,7 @@ const HOLIDAYS = [
   { name:"Hari Anak Nasional", date:"2027-07-23", yearly:true, theme:"anak", lead:0, greeting:"Selamat Hari Anak Nasional! 🧸" },
   { name:"Hari Pramuka", date:"2027-08-14", yearly:true, theme:"pramuka", lead:0, greeting:"Selamat Hari Pramuka! Salam Pramuka ⚜️" },
   { name:"Hari Kesaktian Pancasila", date:"2027-10-01", yearly:true, theme:"kesaktian", lead:0, greeting:"Selamat memperingati Hari Kesaktian Pancasila 🦅" },
-  { name:"Hari Batik Nasional", date:"2027-10-02", yearly:true, theme:"batik", lead:0, greeting:"Selamat Hari Batik Nasional! 🧵" },
+  { name:"Hari Batik Nasional", date:"2027-10-02", yearly:true, theme:"batik", lead:0, greeting:"Selamat Hari Batik Nasional! 🎨" },
   { name:"Hari TNI", date:"2027-10-05", yearly:true, theme:"tni", lead:0, greeting:"Selamat Hari TNI 🫡" },
   { name:"Hari Sumpah Pemuda", date:"2027-10-28", yearly:true, theme:"sumpah", lead:0, greeting:"Selamat Hari Sumpah Pemuda! Satu nusa, satu bangsa, satu bahasa 🔥" },
   { name:"Hari Pahlawan", date:"2027-11-10", yearly:true, theme:"pahlawan", lead:0, greeting:"Selamat Hari Pahlawan! Terima kasih para pejuang 🫡" },

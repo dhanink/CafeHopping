@@ -81,7 +81,7 @@ function holidayGreeting(hs){
   const last = names.pop();
   const list = names.length ? names.join(', ') + ' & ' + last : last;
   // Emoji bendera tidak tampil di Windows/Linux, jadi tidak dipakai di teks banner
-  const emo = [...new Set(hs.map(h=>THEMES[h.theme].emoji))].filter(e=>e !== '🇮🇩').join(' ');
+  const emo = [...new Set(hs.map(h=>THEMES[h.theme].emoji))].filter(e=>e !== '🇮🇩' && e !== 'BATIK').join(' ');
   return 'Selamat ' + list + '!' + (emo ? ' ' + emo : '');
 }
 
@@ -94,7 +94,11 @@ document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) restart
 window.addEventListener('pageshow', restartHolidayFx);
 
 // Emoji bendera tidak tampil di Windows/Linux (muncul "ID"), jadi bendera digambar dengan CSS
-function orn(tok){ return tok === '🇮🇩' ? '<i class="flag-id"></i>' : tok; }
+function orn(tok){
+  if(tok === '🇮🇩') return '<i class="flag-id"></i>';
+  if(tok === 'BATIK') return '<i class="flag-batik"></i>';
+  return tok;
+}
 function tileSvgUrl(tokens){
   const flag = '<g><rect x="0" y="0" width="22" height="7" fill="#e11d2e"/><rect x="0" y="7" width="22" height="7" fill="#fff" stroke="#e11d2e" stroke-width="1"/></g>';
   const pos = [[8,30,-12],[52,66,10]];
