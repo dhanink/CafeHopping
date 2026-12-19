@@ -155,7 +155,7 @@ const HOLIDAYS = [
   { name:"Isra Mikraj",          date:"2027-01-05",              theme:"islami",    lead:1, greeting:"Selamat memperingati Isra Mikraj 🌙" },
   { name:"Tahun Baru Imlek",     date:"2027-02-06",              theme:"imlek",     lead:3, greeting:"Gong Xi Fa Cai! Selamat Tahun Baru Imlek 🧧" },
   { name:"Hari Suci Nyepi",      date:"2027-03-08",              theme:"nyepi",     lead:1, greeting:"Selamat Hari Suci Nyepi 🕯️" },
-  { name:"Hari Raya Idulfitri",   date:"2027-03-10", end:"2027-03-11", theme:"idulfitri", lead:4, greeting:"Selamat Hari Raya Idulfitri 1448 H! Mohon maaf lahir dan batin 🕌" },
+  { name:"Hari Raya Idulfitri",   date:"2027-03-10", end:"2027-03-11", theme:"idulfitri", lead:4, greeting:"Selamat Hari Raya Idulfitri 1448 H!\nMohon maaf lahir dan batin 🕌" },
   { name:"Wafat Yesus Kristus",  date:"2027-03-26",              theme:"paskah",    lead:1, greeting:"Selamat memperingati Wafat Yesus Kristus 🕊️" },
   { name:"Paskah",               date:"2027-03-28",              theme:"paskah",    lead:1, greeting:"Selamat Paskah! 🐣" },
   { name:"Hari Buruh",           date:"2027-05-01", yearly:true, theme:"buruh",     lead:0, greeting:"Selamat Hari Buruh! Semangat terus, para pekerja kopi 🛠️" },

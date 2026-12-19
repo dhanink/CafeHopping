@@ -1876,7 +1876,9 @@ body.modal-open {
   font-size: 0.82rem;
   line-height: 1.35;
   text-align: center;
+  white-space: pre-line;
 }
+.holiday-banner { border-radius: 22px; }
 
 .hero { position: relative; }
 .holiday-corner {
