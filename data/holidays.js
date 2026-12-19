@@ -150,7 +150,7 @@ const HOLIDAYS = [
   { name:"Hari TNI", date:"2027-10-05", yearly:true, theme:"tni", lead:0, greeting:"Selamat Hari TNI 🫡" },
   { name:"Hari Sumpah Pemuda", date:"2027-10-28", yearly:true, theme:"sumpah", lead:0, greeting:"Selamat Hari Sumpah Pemuda! Satu nusa, satu bangsa, satu bahasa 🔥" },
   { name:"Hari Pahlawan", date:"2027-11-10", yearly:true, theme:"pahlawan", lead:0, greeting:"Selamat Hari Pahlawan! Terima kasih para pejuang 🫡" },
-  { name:"Hari Guru Nasional", date:"2027-11-25", yearly:true, theme:"guru", lead:0, greeting:"Selamat Hari Guru Nasional! Terima kasih, Bapak dan Ibu Guru 🍎" },
+  { name:"Hari Guru Nasional", preview:true, date:"2027-11-25", yearly:true, theme:"guru", lead:0, greeting:"Selamat Hari Guru Nasional! Terima kasih, Bapak dan Ibu Guru 🍎" },
   { name:"Hari Bela Negara", date:"2027-12-19", yearly:true, theme:"belanegara", lead:0, greeting:"Selamat Hari Bela Negara 🫡" },
   { name:"Hari Ibu", date:"2027-12-22", yearly:true, theme:"ibu", lead:0, greeting:"Selamat Hari Ibu! Jangan lupa ajak ibu ngopi 💐" },
   // ---- Tahun ini dan 2027 (sesuai SKB 3 Menteri) ----
@@ -160,7 +160,7 @@ const HOLIDAYS = [
   { name:"Tahun Baru Imlek",     date:"2027-02-06",              theme:"imlek",     lead:3, greeting:"Gong Xi Fa Cai! Selamat Tahun Baru Imlek 🧧" },
   { name:"Hari Suci Nyepi",      date:"2027-03-08",              theme:"nyepi",     lead:1, greeting:"Selamat Hari Suci Nyepi 🕯️" },
   { name:"Hari Raya Idulfitri",   date:"2027-03-10", end:"2027-03-11", theme:"idulfitri", lead:4, greeting:"Selamat Hari Raya Idulfitri 1448 H!\nMohon maaf lahir dan batin 🕌" },
-  { name:"Wafat Yesus Kristus",  date:"2027-03-26",              theme:"wafat",      lead:1, greeting:"Selamat memperingati Wafat Yesus Kristus 🕊️" },
+  { name:"Wafat Yesus Kristus",  date:"2027-03-26", preview:true,              theme:"wafat",      lead:1, greeting:"Selamat memperingati Wafat Yesus Kristus 🕊️" },
   { name:"Hari Paskah",          date:"2027-03-28",              theme:"paskah",    lead:1, greeting:"Selamat Hari Paskah! 🐣" },
   { name:"Hari Buruh",           date:"2027-05-01", yearly:true, theme:"buruh",     lead:0, greeting:"Selamat Hari Buruh! Semangat terus, para pekerja kopi 🛠️" },
   { name:"Kenaikan Yesus Kristus", date:"2027-05-06",            theme:"wafat",      lead:1, greeting:"Selamat Hari Kenaikan Yesus Kristus 🕊️" },
@@ -168,7 +168,7 @@ const HOLIDAYS = [
   { name:"Waisak",               date:"2027-05-20",              theme:"waisak",    lead:2, greeting:"Selamat Hari Raya Waisak 2571 BE 🪷" },
   { name:"Hari Lahir Pancasila", date:"2027-06-01", yearly:true, theme:"merdeka",   lead:0, greeting:"Selamat Hari Lahir Pancasila 🦅" },
   { name:"Tahun Baru Islam",     date:"2027-06-06",              theme:"islami",    lead:1, greeting:"Selamat Tahun Baru Islam 1449 H 🌙" },
-  { name:"Maulid Nabi",          date:"2027-08-15",              theme:"islami",    lead:1, greeting:"Selamat memperingati Maulid Nabi Muhammad SAW 🌙" },
+  { name:"Maulid Nabi",          date:"2027-08-15", preview:true,              theme:"islami",    lead:1, greeting:"Selamat memperingati Maulid Nabi Muhammad SAW 🌙" },
   { name:"Kemerdekaan RI",       date:"2027-08-17", yearly:true, preview:true, theme:"merdeka",   lead:5, greeting:"Dirgahayu Republik Indonesia! Merdeka! 🎉" },
   { name:"Isra Mikraj",          date:"2027-12-26",              theme:"islami",    lead:1, greeting:"Selamat memperingati Isra Mikraj 🌙" }
 ];
