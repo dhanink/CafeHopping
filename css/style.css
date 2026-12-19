@@ -179,12 +179,13 @@ nav {
   display: grid;
   place-items: center;
   font-size: 0.82rem;
-  transition: left 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
     background 0.35s ease;
+  will-change: transform;
   line-height: 1;
 }
 [data-theme="dark"] .theme-toggle .knob {
-  left: calc(100% - 30px);
+  transform: translateX(30px);
   background: var(--purple);
 }
 .theme-toggle .knob span {
@@ -1644,7 +1645,7 @@ body.modal-open {
     font-size: 0.7rem;
   }
   [data-theme="dark"] .theme-toggle .knob {
-    left: calc(100% - 26px);
+    transform: translateX(26px);
   }
   .search-btn {
     width: 36px;
@@ -1998,3 +1999,15 @@ html[data-holiday] body::after {
 /* Tanpa zoom: matikan double-tap zoom dan cegah zoom otomatis iOS saat fokus ke kolom input */
 html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
 input, select, textarea { font-size: 16px !important; }
+
+/* Saat ganti tema: warna semua elemen berganti langsung (tidak ditransisikan satu-satu, berat di HP Android);
+   hanya knob toggle yang digeser dengan animasi (pakai transform, jalan di GPU). */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+html.theme-switching .theme-toggle .knob {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+html.theme-switching .holiday-fx { display: none; }

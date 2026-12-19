@@ -165,6 +165,10 @@ function updateKnob(){
 document.getElementById('themeToggle').addEventListener('click', ()=>{
   const cur = document.documentElement.dataset.theme;
   const next = cur === 'dark' ? 'light' : 'dark';
+  const root = document.documentElement;
+  root.classList.add('theme-switching');
+  clearTimeout(window.__themeSwitchT);
+  window.__themeSwitchT = setTimeout(()=>{ root.classList.remove('theme-switching'); restartHolidayFx(); }, 450);
   document.documentElement.dataset.theme = next;
   try{ localStorage.setItem('ngopiyok_theme', next); }catch(e){}
   updateKnob(); syncNavHeight();
