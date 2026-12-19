@@ -1904,7 +1904,7 @@ body.modal-open {
   position: absolute;
   top: -40px;
   opacity: 0.75;
-  animation: holiday-down linear infinite;
+  animation: holiday-down linear 1 both;
 }
 .holiday-fx.up span {
   top: auto;
@@ -2010,7 +2010,6 @@ html.theme-switching *::after {
 html.theme-switching .theme-toggle .knob {
   transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
 }
-html.theme-switching .holiday-fx { display: none; }
 
 /* Hilangkan kotak biru muda bawaan browser HP saat elemen di-tap */
 *, *::before, *::after { -webkit-tap-highlight-color: transparent; }

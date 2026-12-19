@@ -59,13 +59,7 @@ function activeHoliday(){
 // Beberapa browser (terutama HP) bisa menghentikan animasi layer fixed setelah overlay blur ditutup.
 // Jadi animasi ornamen dihidupkan ulang tiap popup ditutup / halaman kembali terlihat.
 function restartHolidayFx(){
-  const fx = document.querySelector('.holiday-fx');
-  if(!fx) return;
-  requestAnimationFrame(()=>{
-    fx.style.display = 'none';
-    void fx.offsetHeight;
-    fx.style.display = '';
-  });
+  // Ornamen kini hanya sekali lewat, jadi tidak perlu dihidupkan ulang (dibiarkan agar pemanggilan lama tetap aman)
 }
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) restartHolidayFx(); });
 window.addEventListener('pageshow', restartHolidayFx);
@@ -149,11 +143,13 @@ function tileSvgUrl(tokens){
       s.style.left = (4 + Math.random() * 92) + '%';
       s.style.fontSize = (14 + Math.random() * 14) + 'px';
       s.style.animationDuration = (11 + Math.random() * 12) + 's';
-      s.style.animationDelay = (-Math.random() * 20) + 's';
+      s.style.animationDelay = (Math.random() * 7) + 's';
       s.style.setProperty('--sway', (Math.random() * 60 - 30) + 'px');
       fx.appendChild(s);
     }
     document.body.appendChild(fx);
+    // Sekali lewat saja: setelah semua partikel selesai turun/naik, lapisannya dibuang
+    setTimeout(()=>fx.remove(), 26000);
   }
 })();
 
