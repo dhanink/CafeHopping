@@ -117,7 +117,7 @@ THEMES.batik.pattern = "parang";
 THEMES.idulfitri = Object.assign({}, THEMES.islami, { emoji: "🕌", tile: ["🕌", "⭐"] });
 THEMES.iduladha = Object.assign({}, THEMES.islami, { emoji: "🐄", tile: ["🐄", "⭐"] });
 // Tema khidmat (tanpa telur/anak ayam) untuk Wafat dan Kenaikan Yesus Kristus; Paskah tetap ceria
-THEMES.wafat = mkTheme({ emoji:"🕊️", fall:["🕊️"], corners:["🕊️","✝️"], garland:["🕊️","✝️"], tile:["🕊️","✝️"], count:5,
+THEMES.wafat = mkTheme({ emoji:"🕊️", fall:["🕊️","🌿"], corners:["🕊️","🌿"], garland:["🕊️","🌿"], tile:["🕊️","🌿"], count:5,
   l:["#f6f4fa","#7c6bb0","#e6d8a8","#ddd6f0","#4c3d80","#e6e0f4"], d:["#0e0c16","#a99bdc","#eadfb2","#c9c0ea","#b9acec","#d3cbf0","#161323","#201b33","#383056"] });
 THEMES.ibu = mkTheme({ emoji:"💐", fall:["🌷","💐","🌸","💗"], corners:["💐","🌷"], garland:["🌷","💐","🌸","💗"], tile:["🌷","💗"], count:10,
   l:["#fff5f9","#d6457f","#ffd1dc","#f9c6e0","#a21caf","#f5d0fe"], d:["#170a14","#ff7fb0","#ffd1e0","#f5b5da","#e08aef","#f0c0fb","#231020","#33182f","#5a2d52"] });
