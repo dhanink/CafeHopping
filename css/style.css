@@ -1994,3 +1994,7 @@ html[data-holiday] body::after {
 @media (max-width: 640px) {
   .bunting-row .bunting:nth-child(n+15) { display: none; }
 }
+
+/* Tanpa zoom: matikan double-tap zoom dan cegah zoom otomatis iOS saat fokus ke kolom input */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+input, select, textarea { font-size: 16px !important; }

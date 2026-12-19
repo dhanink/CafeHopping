@@ -993,3 +993,9 @@ initFilterState();
 buildChips();
 render();
 syncNavHeight();
+
+
+// iOS Safari mengabaikan user-scalable=no, jadi cegah gestur pinch-zoom secara manual
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev=>{
+  document.addEventListener(ev, e=>e.preventDefault(), { passive:false });
+});
