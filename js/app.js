@@ -26,20 +26,24 @@ function scrollToCafes(){
   updateKnob();
 })();
 // ---- Tema hari besar (data di data/holidays.js) ----
-function activeHoliday(){
-  if(typeof HOLIDAYS === 'undefined' || typeof THEMES === 'undefined') return null;
+function activeHolidays(){
+  if(typeof HOLIDAYS === 'undefined' || typeof THEMES === 'undefined') return [];
   const qs = new URLSearchParams(location.search).get('tema');
-  if(qs === 'off') return null;
-  if(qs && THEMES[qs]){
-    const h = HOLIDAYS.find(x=>x.theme === qs);
-    return { name: h ? h.name : qs, theme: qs, greeting: h ? h.greeting : 'Selamat hari besar! 🎉' };
+  if(qs === 'off') return [];
+  // ?tema=natal atau gabungan ?tema=natal,ibu untuk preview
+  const forced = (qs || '').split(',').filter(k=>THEMES[k]);
+  if(forced.length){
+    return forced.map(k=>{
+      const h = HOLIDAYS.find(x=>x.theme === k);
+      return { name: h ? h.name : k, theme: k, greeting: h ? h.greeting : 'Selamat hari besar! 🎉' };
+    });
   }
   const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
   const DAY = 86400000;
   const ms = d => Date.parse(d + 'T00:00:00Z');
   const today = ms(todayStr);
   const year = +todayStr.slice(0, 4);
-  let best = null, bestKey = Infinity;
+  const found = [];
   HOLIDAYS.forEach(h=>{
     if(!THEMES[h.theme]) return;
     const years = h.yearly ? [year - 1, year, year + 1] : [null];
@@ -48,12 +52,37 @@ function activeHoliday(){
       const end = h.end ? (y === null ? h.end : y + h.end.slice(4)) : date;
       const start = ms(date) - (h.lead == null ? 2 : h.lead) * DAY;
       if(today < start || today > ms(end)) return;
-      // Utamakan yang harinya sedang berlangsung, lalu yang tanggalnya paling dekat
+      // Yang harinya sedang berlangsung didahulukan (jadi tema utama), lalu yang tanggalnya paling dekat
       const key = (today >= ms(date) ? 0 : 1e12) + Math.abs(ms(date) - today);
-      if(key < bestKey){ bestKey = key; best = h; }
+      found.push({ h, key });
     });
   });
-  return best;
+  return found.sort((a, b)=>a.key - b.key).map(x=>x.h);
+}
+
+// Beberapa hari besar bertumpuk: warna dari yang utama, ornamen dan emoji digabung
+function mergeThemes(hs){
+  const ts = hs.map(h=>THEMES[h.theme]);
+  const base = ts[0];
+  if(ts.length === 1) return base;
+  const uniq = a => [...new Set(a)];
+  return Object.assign({}, base, {
+    emoji: uniq(ts.map(t=>t.emoji)).join(''),
+    fall: uniq([].concat(...ts.map(t=>t.fall || []))),
+    corners: ts.slice(0, 2).map((t, i)=>(t.corners || [])[i] || (t.corners || [])[0]).filter(Boolean),
+    garland: uniq([].concat(...ts.map(t=>t.garland || []))),
+    tile: ts.slice(0, 2).map(t=>(t.tile || [])[0]).filter(Boolean),
+    count: Math.max(...ts.map(t=>t.count == null ? 12 : t.count))
+  });
+}
+function holidayGreeting(hs){
+  if(hs.length === 1) return hs[0].greeting;
+  const names = [...new Set(hs.map(h=>h.name))];
+  const last = names.pop();
+  const list = names.length ? names.join(', ') + ' & ' + last : last;
+  // Emoji bendera tidak tampil di Windows/Linux, jadi tidak dipakai di teks banner
+  const emo = [...new Set(hs.map(h=>THEMES[h.theme].emoji))].filter(e=>e !== '🇮🇩').join(' ');
+  return 'Selamat ' + list + '!' + (emo ? ' ' + emo : '');
 }
 
 // Beberapa browser (terutama HP) bisa menghentikan animasi layer fixed setelah overlay blur ditutup.
@@ -80,9 +109,10 @@ function tileSvgUrl(tokens){
 }
 
 (function applyHoliday(){
-  const h = activeHoliday();
-  if(!h) return;
-  const t = THEMES[h.theme];
+  const hs = activeHolidays();
+  if(!hs.length) return;
+  const h = hs[0];
+  const t = mergeThemes(hs);
   const css = mode => ':root[data-theme="' + mode + '"]{' + Object.entries(t[mode] || {}).map(([k,v])=>k + ':' + v).join(';') + '}';
   const style = document.createElement('style');
   style.id = 'holidayStyle';
@@ -100,7 +130,7 @@ function tileSvgUrl(tokens){
     const banner = document.createElement('div');
     banner.className = 'holiday-banner';
     banner.setAttribute('role', 'status');
-    banner.textContent = h.greeting;
+    banner.textContent = holidayGreeting(hs);
     hero.insertBefore(banner, hero.firstChild);
     // Hiasan kiri/kanan hero
     (t.corners || []).forEach((c, i)=>{
