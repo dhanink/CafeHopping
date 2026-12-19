@@ -95,26 +95,6 @@ window.addEventListener('pageshow', restartHolidayFx);
 
 // Emoji bendera tidak tampil di Windows/Linux (muncul "ID"), jadi bendera digambar dengan CSS
 function orn(tok){ return tok === '🇮🇩' ? '<i class="flag-id"></i>' : tok; }
-// Motif batik parang: pita diagonal berisi lengkung "S" yang saling mengait, dengan titik kecil di sela-selanya
-function parangSvgUrl(color, alpha, L){
-  L = L || 64;
-  // Periode gelombang dan jarak antar pita = L*sqrt(2)/2, supaya pola menyambung mulus tanpa garis sambungan (setelah diputar 45 derajat)
-  const p = +(L * Math.SQRT2 / 2).toFixed(3), amp = +(p / 5).toFixed(2), h = L / 2;
-  const wave = (y, w, op) => {
-    let d = 'M' + (-L) + ' ' + y + ' q' + (p / 4) + ' ' + (-amp * 2) + ' ' + (p / 2) + ' 0';
-    for(let k = 0; k < Math.ceil(3 * L / (p / 2)); k++) d += ' t' + (p / 2) + ' 0';
-    return '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-opacity="' + op + '" stroke-width="' + w + '" stroke-linecap="round"/>';
-  };
-  let rows = '';
-  for(let j = -6; j <= 6; j++){
-    const y = h + j * p;
-    rows += wave(y, +(L / 26).toFixed(2), alpha) + wave(y + p / 3, +(L / 55).toFixed(2), alpha * 0.65);
-    for(let k = -2; k <= 4; k++) rows += '<circle cx="' + (h + k * p + p / 2) + '" cy="' + (y + p * 0.66) + '" r="' + +(L / 36).toFixed(2) + '" fill="' + color + '" fill-opacity="' + alpha + '"/>';
-  }
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + L + '" height="' + L + '" viewBox="0 0 ' + L + ' ' + L + '"><g transform="rotate(-45 ' + h + ' ' + h + ')">' + rows + '</g></svg>';
-  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
-}
-
 function tileSvgUrl(tokens){
   const flag = '<g><rect x="0" y="0" width="22" height="7" fill="#e11d2e"/><rect x="0" y="7" width="22" height="7" fill="#fff" stroke="#e11d2e" stroke-width="1"/></g>';
   const pos = [[8,30,-12],[52,66,10]];
@@ -126,6 +106,38 @@ function tileSvgUrl(tokens){
   }).join('');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">${items}</svg>`;
   return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+}
+
+// Motif batik parang (gambar dari assets/batik) sebagai latar penuh halaman. Dipakai SVG pattern supaya menyambung mulus.
+// Kisi motifnya miring (vektor 164,0 dan 114,78), jadi pattern diberi shear agar tidak ada garis sambungan.
+function addParangBackground(){
+  const NS = 'http://www.w3.org/2000/svg', k = 0.6, shear = 114 / 78;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'batik-bg');
+  svg.setAttribute('aria-hidden', 'true');
+  const defs = document.createElementNS(NS, 'defs');
+  svg.appendChild(defs);
+  ['light', 'dark'].forEach(mode=>{
+    const pat = document.createElementNS(NS, 'pattern');
+    pat.setAttribute('id', 'batikP-' + mode);
+    pat.setAttribute('patternUnits', 'userSpaceOnUse');
+    pat.setAttribute('width', 164);
+    pat.setAttribute('height', 78);
+    pat.setAttribute('patternTransform', 'scale(' + k + ') matrix(1 0 ' + shear + ' 1 0 0)');
+    const img = document.createElementNS(NS, 'image');
+    img.setAttribute('href', 'assets/batik/parang-page-' + mode + '.png');
+    img.setAttribute('width', 164);
+    img.setAttribute('height', 78);
+    pat.appendChild(img);
+    defs.appendChild(pat);
+    const rect = document.createElementNS(NS, 'rect');
+    rect.setAttribute('class', 'batik-' + mode);
+    rect.setAttribute('width', '100%');
+    rect.setAttribute('height', '100%');
+    rect.setAttribute('fill', 'url(#batikP-' + mode + ')');
+    svg.appendChild(rect);
+  });
+  document.body.appendChild(svg);
 }
 
 (function applyHoliday(){
@@ -142,10 +154,11 @@ function tileSvgUrl(tokens){
     + (shadowColor ? ':root[data-theme="light"]{--shadow:5px 5px 0 ' + shadowColor + '}' : '')
     + ((t.tile && t.tile.length) ? ':root{--holiday-tile:' + tileSvgUrl(t.tile) + '}' : '')
     + (t.pattern === 'parang'
-      ? ':root[data-theme="light"]{--holiday-tile:' + parangSvgUrl('#6b4423', 0.6, 64) + ';--batik-ov:' + parangSvgUrl('#4a2c12', 0.42, 32) + '}'
-        + ':root[data-theme="dark"]{--holiday-tile:' + parangSvgUrl('#e8d2a2', 0.55, 64) + ';--batik-ov:' + parangSvgUrl('#2a1a0a', 0.42, 32) + '}'
+      ? ':root[data-theme="light"]{--batik-ov:url("' + new URL('assets/batik/parang-btn-light.png', document.baseURI).href + '")}'
+        + ':root[data-theme="dark"]{--batik-ov:url("' + new URL('assets/batik/parang-btn-dark.png', document.baseURI).href + '")}'
       : '');
   if(t.pattern) document.documentElement.dataset.pattern = t.pattern;
+  if(t.pattern === 'parang') addParangBackground();
   document.head.appendChild(style);
   document.documentElement.dataset.holiday = h.theme;
   const emoji = document.getElementById('heroEmoji');

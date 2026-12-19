@@ -2016,12 +2016,22 @@ html.theme-switching .theme-toggle .knob {
 a, button, [role="button"], .card, .chip, label, summary { -webkit-touch-callout: none; }
 
 /* Motif batik parang (tema Batik): latar halaman, navbar, tombol, banner, chip aktif */
-html[data-pattern="parang"] body::after { opacity: 0.2; background-size: 64px 64px; }
-[data-theme="dark"][data-pattern="parang"] body::after { opacity: 0.16; }
+.batik-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.batik-bg .batik-dark { display: none; }
+[data-theme="dark"] .batik-bg .batik-light { display: none; }
+[data-theme="dark"] .batik-bg .batik-dark { display: inline; }
 html[data-pattern="parang"] nav,
 html[data-pattern="parang"] .btn,
 html[data-pattern="parang"] .holiday-banner,
 html[data-pattern="parang"] .chip.active {
   background-image: var(--batik-ov);
-  background-size: 32px 32px;
+  background-size: 74px 70px;
+  background-position: 0 0;
 }
