@@ -16,6 +16,10 @@
 // Bendera Indonesia ditulis "🇮🇩" di sini, tapi digambar dengan CSS karena emoji bendera tidak tampil di Windows/Linux.
 // Ornamen: fall = emoji yang melayang pelan di latar, corners = hiasan kiri/kanan hero, flow = "down" (jatuh) atau "up" (naik), count = jumlah.
 // Tiap tema punya warna untuk mode terang (light) dan gelap (dark); yang tidak diisi tetap pakai warna default.
+// Saklar ornamen: partikel melayang dan untaian hiasan/umbul-umbul (navbar dan footer) dimatikan karena terasa terlalu ramai.
+// Ganti ke true kalau ingin dinyalakan lagi.
+const HOLIDAY_FX = { particles: false, garland: false };
+
 const THEMES = {
   natal: {
     emoji: "🎄", deco: "🎅",

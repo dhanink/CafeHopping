@@ -184,7 +184,8 @@ function addParangBackground(){
     });
   }
   // Untaian hiasan di bawah navbar (menempel, ikut terlihat saat scroll) dan di atas footer
-  if(t.bunting || (t.garland && t.garland.length)){
+  const fxOn = (typeof HOLIDAY_FX === 'undefined') ? { particles:true, garland:true } : HOLIDAY_FX;
+  if(fxOn.garland && (t.bunting || (t.garland && t.garland.length))){
     const row = (cls)=>{
       const d = document.createElement('div');
       d.className = cls;
@@ -204,7 +205,7 @@ function addParangBackground(){
     if(foot) foot.insertBefore(row('holiday-band'), foot.firstChild);
   }
   // Ornamen melayang di latar (tidak bisa diklik, diam kalau pengguna memilih kurangi animasi)
-  if(t.fall && t.fall.length && t.count !== 0){
+  if(fxOn.particles && t.fall && t.fall.length && t.count !== 0){
     const fx = document.createElement('div');
     fx.className = 'holiday-fx ' + (t.flow === 'up' ? 'up' : 'down');
     fx.setAttribute('aria-hidden', 'true');
