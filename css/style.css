@@ -2014,3 +2014,14 @@ html.theme-switching .theme-toggle .knob {
 /* Hilangkan kotak biru muda bawaan browser HP saat elemen di-tap */
 *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
 a, button, [role="button"], .card, .chip, label, summary { -webkit-touch-callout: none; }
+
+/* Motif batik parang (tema Batik): latar halaman, navbar, tombol, banner, chip aktif */
+html[data-pattern="parang"] body::after { opacity: 0.2; background-size: 64px 64px; }
+[data-theme="dark"][data-pattern="parang"] body::after { opacity: 0.16; }
+html[data-pattern="parang"] nav,
+html[data-pattern="parang"] .btn,
+html[data-pattern="parang"] .holiday-banner,
+html[data-pattern="parang"] .chip.active {
+  background-image: var(--batik-ov);
+  background-size: 32px 32px;
+}

@@ -81,6 +81,7 @@ const THEMES = {
   }
 };
 
+// pattern:"parang" = motif batik parang digambar sebagai pola latar halaman, navbar, tombol, dan banner (dipakai tema Batik).
 // Pembuat tema ringkas untuk hari nasional (bukan libur). l = warna mode terang, d = mode gelap.
 // l: [bg, pink, yellow, mint, purple, blue]   d: [bg, pink, yellow, mint, purple, blue, card, chip, dash]
 function mkTheme(o){
@@ -104,8 +105,9 @@ THEMES.anak = mkTheme({ emoji:"🧸", fall:["🎈","🧸","🌈","🎨"], corner
   l:["#fffbea","#ff6b9d","#ffd93d","#a8f0d0","#7c6cf0","#bcd8ff"], d:["#12101e","#ff80ad","#ffe066","#8cf0c4","#a597ff","#a9cbff","#1c1830","#272043","#40386b"] });
 THEMES.pramuka = mkTheme({ emoji:"⚜️", fall:["⚜️","🏕️","🔥"], corners:["🏕️","⚜️"], garland:["⚜️","🏕️","🔥","🧭"], tile:["⚜️","🏕️"], count:8, flow:"up",
   l:["#fbf6ee","#cc8f4a","#f2c14e","#cde7b0","#5b7f2e","#e8dcc6"], d:["#14100a","#d9a066","#ffd98a","#b6dc92","#9bc464","#d9c9a8","#201a10","#2e2515","#4d3f25"] });
-THEMES.batik = mkTheme({ emoji:"🧵", fall:["🧵","✨"], corners:["🧵","🎨"], garland:["🧵","✨","🎨","🪡"], tile:["🧵","✨"], count:6,
+THEMES.batik = mkTheme({ emoji:"🧵", fall:["🧵","✨"], corners:["🧵","🎨"], garland:["🧵","✨","🎨","🪡"], tile:[], count:6,
   l:["#fbf5ea","#cc8f4a","#e0b252","#ecd9b0","#6b4423","#efe0c3"], d:["#130e08","#d49a5c","#f0cf86","#e8d2a2","#c78f55","#e6d3ac","#1f170e","#2d2214","#4d3b22"] });
+THEMES.batik.pattern = "parang";
 THEMES.ibu = mkTheme({ emoji:"💐", fall:["🌷","💐","🌸","💗"], corners:["💐","🌷"], garland:["🌷","💐","🌸","💗"], tile:["🌷","💗"], count:10,
   l:["#fff5f9","#d6457f","#ffd1dc","#f9c6e0","#a21caf","#f5d0fe"], d:["#170a14","#ff7fb0","#ffd1e0","#f5b5da","#e08aef","#f0c0fb","#231020","#33182f","#5a2d52"] });
 
