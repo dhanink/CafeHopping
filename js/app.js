@@ -56,6 +56,20 @@ function activeHoliday(){
   return best;
 }
 
+// Beberapa browser (terutama HP) bisa menghentikan animasi layer fixed setelah overlay blur ditutup.
+// Jadi animasi ornamen dihidupkan ulang tiap popup ditutup / halaman kembali terlihat.
+function restartHolidayFx(){
+  const fx = document.querySelector('.holiday-fx');
+  if(!fx) return;
+  requestAnimationFrame(()=>{
+    fx.style.display = 'none';
+    void fx.offsetHeight;
+    fx.style.display = '';
+  });
+}
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) restartHolidayFx(); });
+window.addEventListener('pageshow', restartHolidayFx);
+
 // Emoji bendera tidak tampil di Windows/Linux (muncul "ID"), jadi bendera digambar dengan CSS
 function orn(tok){ return tok === '🇮🇩' ? '<i class="flag-id"></i>' : tok; }
 function tileSvgUrl(tokens){
@@ -872,6 +886,7 @@ function hideModal(){
   backdrop.classList.remove('open');
   backdrop.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
+  restartHolidayFx();
 }
 
 // Dipakai tombol ✕, tap di luar popup, dan Esc
