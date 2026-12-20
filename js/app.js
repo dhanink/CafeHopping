@@ -863,7 +863,8 @@ function openInfo(key, pushHistory = true){
   if(!info) return;
 
   document.getElementById('modalHero').style.background = `linear-gradient(135deg,${info.c1},${info.c2})`;
-  document.getElementById('modalEmoji').textContent = info.emoji;
+  const emo = document.getElementById('modalEmoji');
+  if(info.logo) emo.innerHTML = `<img class="modal-logo" src="${escapeHtml(info.logo)}" alt="">`; else emo.textContent = info.emoji;
   document.getElementById('modalLabel').innerHTML = '';
   document.getElementById('modalTitle').textContent = info.title;
   document.getElementById('modalMeta').innerHTML = '';
@@ -898,7 +899,7 @@ function jobCardHtml(j){
   if(j.closes) info.push('⏳ s/d ' + formatEventDate(j.closes, 'short'));
   return `
     <article class="event-card" role="button" tabindex="0" onclick="openInfo('job-${JOBS.indexOf(j)}')" onkeydown="if(event.key==='Enter') this.click()">
-      <div class="event-icon" style="background:linear-gradient(135deg,${j.c1 || '#FDE68A'},${j.c2 || '#B45309'})">${j.emoji || '☕'}</div>
+      <div class="event-icon${j.logo ? ' has-logo' : ''}" style="background:linear-gradient(135deg,${j.c1 || '#FDE68A'},${j.c2 || '#B45309'})">${j.logo ? `<img src="${escapeHtml(j.logo)}" alt="${escapeHtml(j.cafe || '')}" loading="lazy">` : (j.emoji || '☕')}</div>
       <div class="event-info">
         <h3>${escapeHtml(j.title)}</h3>
         <div class="event-meta">
@@ -927,7 +928,7 @@ function jobInfo(key){
   if(ct.instagram && !j.soon) btns.push(`<a class="job-btn ig" href="https://www.instagram.com/${encodeURIComponent(ct.instagram)}/" target="_blank" rel="noopener noreferrer"><span class="jb-ico">📷</span><span>Instagram @${escapeHtml(ct.instagram)}</span></a>`);
   const apply = btns.length ? `<div class="job-apply">${btns.join('')}</div>` : '';
   return {
-    emoji:j.emoji || '☕', c1:j.c1 || '#FDE68A', c2:j.c2 || '#B45309',
+    logo:j.logo || '', emoji:j.emoji || '☕', c1:j.c1 || '#FDE68A', c2:j.c2 || '#B45309',
     title:'Open Bar: ' + j.title,
     html:`${j.soon ? '<p class="info-text"><span class="event-soon">Coming Soon</span></p>' : ''}<p class="info-text">${escapeHtml(j.desc || '')}</p>${rows.join('')}${apply}`
   };

@@ -2105,3 +2105,22 @@ html[data-pattern="parang"] .chip.active {
   user-select: text;
 }
 .job-btn.wa, .job-btn.mail { justify-content: flex-start; }
+
+.event-icon.has-logo { flex: 0 0 60px; }
+.event-icon.has-logo img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+.modal-logo {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+  background: #fff;
+  display: block;
+}

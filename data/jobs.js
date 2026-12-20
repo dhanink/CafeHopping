@@ -14,6 +14,7 @@ const JOBS = [
   {
     title: "Barista (Batch 2)",
     cafe: "Bean There All Day",
+    logo: "assets/logos/beanthere.png",
     area: "Payung Sekaki",
     desc: "Bean There membuka open recruitment batch 2 untuk posisi barista. Daftar lewat form di bawah.",
     emoji: "🫘",
@@ -24,6 +25,7 @@ const JOBS = [
   {
     title: "Barista",
     cafe: "Kopi Pao",
+    logo: "assets/logos/kopipao.png",
     area: "Payung Sekaki",
     desc: "Kopi Pao membuka lowongan barista. Kirim CV lewat WhatsApp, atau datang langsung ke alamat di bawah.",
     emoji: "🥟",
@@ -34,6 +36,7 @@ const JOBS = [
   {
     title: "Crew",
     cafe: "SoJus",
+    logo: "assets/logos/sojus.png",
     area: "Pekanbaru",
     desc: "SoJus membuka lowongan crew. Kirim CV lewat email, atau hubungi lewat WhatsApp (WA only).",
     emoji: "🍹",
@@ -44,6 +47,7 @@ const JOBS = [
   {
     title: "Barista",
     cafe: "Virza Cafe",
+    logo: "assets/logos/virza.png",
     area: "Pekanbaru",
     desc: "Virza Cafe membuka lowongan barista. Kirim CV lewat email dengan subjek NAMA_POSISI (contoh: BUDI_BARISTA).",
     emoji: "☕",
@@ -54,6 +58,7 @@ const JOBS = [
   {
     title: "Barista & Steward",
     cafe: "Warisan Uncle",
+    logo: "assets/logos/warisan.png",
     area: "Pekanbaru",
     desc: "Warisan Uncle membuka lowongan barista dan steward. Kirim lamaran langsung ke alamat di bawah.",
     emoji: "🍵",
@@ -64,6 +69,7 @@ const JOBS = [
   {
     title: "Barista",
     cafe: "CSO Cafe",
+    logo: "assets/logos/cso.png",
     area: "Senapelan",
     desc: "CSO Cafe Pekanbaru membuka lowongan barista. Kirim CV atau hubungi lewat WhatsApp.",
     emoji: "☕",
