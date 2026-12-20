@@ -35,7 +35,7 @@ function activeHolidays(){
   if(forced.length){
     return forced.map(k=>{
       const h = HOLIDAYS.find(x=>x.theme === k && x.preview) || HOLIDAYS.find(x=>x.theme === k);
-      return { name: h ? h.name : k, theme: k, greeting: h ? h.greeting : 'Selamat hari besar! 🎉' };
+      return h ? Object.assign({}, h, { theme: k }) : { name: k, theme: k, greeting: 'Selamat hari besar! 🎉' };
     });
   }
   const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
@@ -75,8 +75,28 @@ function mergeThemes(hs){
     count: Math.max(...ts.map(t=>t.count == null ? 12 : t.count))
   });
 }
+// Berapa hari lagi sampai tanggal hari besar (0 = hari H atau sedang berlangsung)
+function daysUntil(h){
+  const forced = +new URLSearchParams(location.search).get('hari');
+  if(forced > 0) return forced;
+  if(new URLSearchParams(location.search).get('tema')) return 0; // preview tema = sapaan hari H
+  const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
+  const ms = d => Date.parse(d + 'T00:00:00Z');
+  const year = +todayStr.slice(0, 4);
+  const dates = h.yearly ? [year - 1, year, year + 1].map(y=>y + h.date.slice(4)) : [h.date];
+  const diffs = dates.map(d=>Math.round((ms(d) - ms(todayStr)) / 86400000)).filter(n=>n > 0);
+  const started = dates.some(d=>ms(d) <= ms(todayStr) && ms(todayStr) <= ms(h.end && !h.yearly ? h.end : d));
+  return started || !diffs.length ? 0 : Math.min(...diffs);
+}
+// Sapaan berbeda tiap hari menjelang hari H
+function greetingFor(h){
+  const n = daysUntil(h);
+  if(n > 0 && Array.isArray(h.pre)) return h.pre[n - 1] || ((n + ' hari lagi ' + h.name + '!'));
+  return h.greeting;
+}
+
 function holidayGreeting(hs){
-  if(hs.length === 1) return hs[0].greeting;
+  if(hs.length === 1) return greetingFor(hs[0]);
   const names = [...new Set(hs.map(h=>h.name))];
   const last = names.pop();
   const list = names.length ? names.join(', ') + ' & ' + last : last;

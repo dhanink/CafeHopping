@@ -7,6 +7,7 @@
 //   end      : "2027-03-11" (opsional, kalau lebih dari 1 hari)
 //   yearly   : true kalau tanggalnya tetap tiap tahun (1 Jan, 17 Agu, 25 Des), jadi tidak perlu diisi ulang
 //   theme    : salah satu kunci di THEMES
+//   pre      : daftar teks sapaan untuk hari sebelum tanggalnya: pre[0] = H-1, pre[1] = H-2, dst (opsional)
 //   lead     : berapa hari sebelum tanggalnya tema sudah aktif (default 2)
 //   greeting : tulisan di banner
 //   preview  : true kalau hari ini yang dipakai ucapannya saat preview ?tema=<kode> (kalau satu tema dipakai beberapa hari)
@@ -154,21 +155,21 @@ const HOLIDAYS = [
   { name:"Hari Bela Negara", date:"2027-12-19", yearly:true, theme:"belanegara", lead:0, greeting:"Selamat Hari Bela Negara 🫡" },
   { name:"Hari Ibu", date:"2027-12-22", yearly:true, theme:"ibu", lead:0, greeting:"Selamat Hari Ibu! Jangan lupa ajak ibu ngopi 💐" },
   // ---- Tahun ini dan 2027 (sesuai SKB 3 Menteri) ----
-  { name:"Natal",                date:"2026-12-25", yearly:true, theme:"natal",     lead:5, greeting:"Selamat Natal! Semoga ngopinya hangat bareng orang tersayang 🎄" },
-  { name:"Tahun Baru",           date:"2027-01-01", yearly:true, theme:"tahunbaru", lead:2, greeting:"Selamat Tahun Baru! Resolusi 2027: makin banyak cafe baru 🎆" },
-  { name:"Isra Mikraj",          date:"2027-01-05",              theme:"islami",    lead:1, greeting:"Selamat memperingati Isra Mikraj 🌙" },
-  { name:"Tahun Baru Imlek",     date:"2027-02-06",              theme:"imlek",     lead:3, greeting:"Gong Xi Fa Cai! Selamat Tahun Baru Imlek 🧧" },
-  { name:"Hari Suci Nyepi",      date:"2027-03-08",              theme:"nyepi",     lead:1, greeting:"Selamat Hari Suci Nyepi 🕯️" },
-  { name:"Hari Raya Idulfitri",   date:"2027-03-10", end:"2027-03-11", theme:"idulfitri", lead:4, greeting:"Selamat Hari Raya Idulfitri 1448 H!\nMohon maaf lahir dan batin 🕌" },
-  { name:"Wafat Yesus Kristus",  date:"2027-03-26", preview:true,              theme:"wafat",      lead:1, greeting:"Selamat memperingati Wafat Yesus Kristus 🕊️" },
-  { name:"Hari Paskah",          date:"2027-03-28",              theme:"paskah",    lead:1, greeting:"Selamat Hari Paskah! 🐣" },
+  { name:"Natal",                date:"2026-12-25", yearly:true, theme:"natal",     lead:5, pre:["Besok Natal! Udah siap ngopi bareng keluarga? 🎄", "2 hari lagi Natal! Waktunya cari cafe buat kumpul ✨", "3 hari lagi Natal, suasana mulai hangat ☃️", "4 hari lagi Natal! Yuk atur jadwal ngopi 🎁", "5 hari lagi Natal, makin dekat nih 🎅"], greeting:"Selamat Natal! Semoga ngopinya hangat bareng orang tersayang 🎄" },
+  { name:"Tahun Baru",           date:"2027-01-01", yearly:true, theme:"tahunbaru", lead:2, pre:["Besok tahun baru! Udah punya rencana malam ini? 🎆", "2 hari lagi tahun baru, waktunya tutup tahun dengan ngopi ✨"], greeting:"Selamat Tahun Baru! Resolusi 2027: makin banyak cafe baru 🎆" },
+  { name:"Isra Mikraj",          date:"2027-01-05",              theme:"islami",    lead:1, pre:["Besok Isra Mikraj 🌙"], greeting:"Selamat memperingati Isra Mikraj 🌙" },
+  { name:"Tahun Baru Imlek",     date:"2027-02-06",              theme:"imlek",     lead:3, pre:["Besok Imlek! Gong Xi Fa Cai 🧧", "2 hari lagi Imlek, siap-siap angpao 🏮", "3 hari lagi Tahun Baru Imlek 🐉"], greeting:"Gong Xi Fa Cai! Selamat Tahun Baru Imlek 🧧" },
+  { name:"Hari Suci Nyepi",      date:"2027-03-08",              theme:"nyepi",     lead:1, pre:["Besok Hari Suci Nyepi 🕯️"], greeting:"Selamat Hari Suci Nyepi 🕯️" },
+  { name:"Hari Raya Idulfitri",   date:"2027-03-10", end:"2027-03-11", theme:"idulfitri", lead:4, pre:["Besok Lebaran! Takbir berkumandang 🕌", "2 hari lagi Lebaran, mudik sudah siap? 🚗", "3 hari lagi Idulfitri, ketupat mulai dipikirin 🍲", "4 hari lagi Hari Raya Idulfitri 🌙"], greeting:"Selamat Hari Raya Idulfitri 1448 H!\nMohon maaf lahir dan batin 🕌" },
+  { name:"Wafat Yesus Kristus",  date:"2027-03-26", preview:true,              theme:"wafat",      lead:1, pre:["Besok memperingati Wafat Yesus Kristus 🕊️"], greeting:"Selamat memperingati Wafat Yesus Kristus 🕊️" },
+  { name:"Hari Paskah",          date:"2027-03-28",              theme:"paskah",    lead:1, pre:["Besok Hari Paskah! 🐣"], greeting:"Selamat Hari Paskah! 🐣" },
   { name:"Hari Buruh",           date:"2027-05-01", yearly:true, theme:"buruh",     lead:0, greeting:"Selamat Hari Buruh! Semangat terus, para pekerja kopi 🛠️" },
-  { name:"Kenaikan Yesus Kristus", date:"2027-05-06",            theme:"wafat",      lead:1, greeting:"Selamat Hari Kenaikan Yesus Kristus 🕊️" },
-  { name:"Hari Raya Iduladha",    date:"2027-05-17",              theme:"iduladha",   lead:3, greeting:"Selamat Hari Raya Iduladha 1448 H! 🐄" },
-  { name:"Waisak",               date:"2027-05-20",              theme:"waisak",    lead:2, greeting:"Selamat Hari Raya Waisak 2571 BE 🪷" },
+  { name:"Kenaikan Yesus Kristus", date:"2027-05-06",            theme:"wafat",      lead:1, pre:["Besok Hari Kenaikan Yesus Kristus 🕊️"], greeting:"Selamat Hari Kenaikan Yesus Kristus 🕊️" },
+  { name:"Hari Raya Iduladha",    date:"2027-05-17",              theme:"iduladha",   lead:3, pre:["Besok Iduladha! Takbiran malam ini 🐄", "2 hari lagi Iduladha, siap berbagi 🤝", "3 hari lagi Hari Raya Iduladha 🌙"], greeting:"Selamat Hari Raya Iduladha 1448 H! 🐄" },
+  { name:"Waisak",               date:"2027-05-20",              theme:"waisak",    lead:2, pre:["Besok Hari Raya Waisak 🪷", "2 hari lagi Waisak 🕯️"], greeting:"Selamat Hari Raya Waisak 2571 BE 🪷" },
   { name:"Hari Lahir Pancasila", date:"2027-06-01", yearly:true, theme:"merdeka",   lead:0, greeting:"Selamat Hari Lahir Pancasila 🦅" },
-  { name:"Tahun Baru Islam",     date:"2027-06-06",              theme:"islami",    lead:1, greeting:"Selamat Tahun Baru Islam 1449 H 🌙" },
-  { name:"Maulid Nabi",          date:"2027-08-15", preview:true,              theme:"islami",    lead:1, greeting:"Selamat memperingati Maulid Nabi Muhammad SAW 🌙" },
-  { name:"Kemerdekaan RI",       date:"2027-08-17", yearly:true, preview:true, theme:"merdeka",   lead:5, greeting:"Dirgahayu Republik Indonesia! Merdeka! 🎉" },
-  { name:"Isra Mikraj",          date:"2027-12-26",              theme:"islami",    lead:1, greeting:"Selamat memperingati Isra Mikraj 🌙" }
+  { name:"Tahun Baru Islam",     date:"2027-06-06",              theme:"islami",    lead:1, pre:["Besok Tahun Baru Islam 🌙"], greeting:"Selamat Tahun Baru Islam 1449 H 🌙" },
+  { name:"Maulid Nabi",          date:"2027-08-15", preview:true,              theme:"islami",    lead:1, pre:["Besok Maulid Nabi Muhammad SAW 🌙"], greeting:"Selamat memperingati Maulid Nabi Muhammad SAW 🌙" },
+  { name:"Kemerdekaan RI",       date:"2027-08-17", yearly:true, preview:true, theme:"merdeka",   lead:5, pre:["Besok 17 Agustus! Siap upacara dan lomba? 🎉", "2 hari lagi HUT RI, merah putih berkibar! 🚩", "3 hari lagi Kemerdekaan, semangat 17-an makin terasa 🎊", "4 hari lagi HUT Kemerdekaan RI 🏁", "5 hari lagi menuju Kemerdekaan RI 🇮🇩"], greeting:"Dirgahayu Republik Indonesia! Merdeka! 🎉" },
+  { name:"Isra Mikraj",          date:"2027-12-26",              theme:"islami",    lead:1, pre:["Besok Isra Mikraj 🌙"], greeting:"Selamat memperingati Isra Mikraj 🌙" }
 ];
