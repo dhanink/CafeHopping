@@ -921,11 +921,11 @@ function jobInfo(key){
   if(j.closes) rows.push(`<p class="info-text">⏳ Pendaftaran sampai ${formatEventDate(j.closes, 'long')}</p>`);
   if(ct.address && !j.soon) rows.push(`<p class="info-text">📮 Kirim lamaran ke: <b>${escapeHtml(ct.address)}</b></p>`);
   const btns = [];
-  if(wa && !j.soon) btns.push(`<a href="https://wa.me/${wa}?text=${encodeURIComponent('Halo, saya mau melamar posisi ' + j.title + (j.cafe ? ' di ' + j.cafe : '') + ' (info dari Ngopi Yok).')}" target="_blank" rel="noopener noreferrer">💬 Lamar via WhatsApp</a>`);
-  if(ct.email && !j.soon) btns.push(`<a href="mailto:${encodeURIComponent(ct.email).replace(/%40/g, '@')}?subject=${encodeURIComponent(ct.subject || ('Lamaran ' + j.title))}">✉️ Kirim CV via Email</a>`);
-  if(ct.form && !j.soon) btns.push(`<a href="${escapeHtml(ct.form)}" target="_blank" rel="noopener noreferrer">📝 Isi Form Pendaftaran</a>`);
-  if(ct.instagram && !j.soon) btns.push(`<a href="https://www.instagram.com/${encodeURIComponent(ct.instagram)}/" target="_blank" rel="noopener noreferrer">📷 Instagram @${escapeHtml(ct.instagram)}</a>`);
-  const apply = btns.length ? `<div class="modal-social">${btns.join('')}</div>` : '';
+  if(wa && !j.soon) btns.push(`<a class="job-btn wa" href="https://wa.me/${wa}?text=${encodeURIComponent('Halo, saya mau melamar posisi ' + j.title + (j.cafe ? ' di ' + j.cafe : '') + ' (info dari Ngopi Yok).')}" target="_blank" rel="noopener noreferrer"><span class="jb-ico">💬</span><span>Lamar via WhatsApp</span></a>`);
+  if(ct.email && !j.soon) btns.push(`<a class="job-btn mail" href="mailto:${encodeURIComponent(ct.email).replace(/%40/g, '@')}?subject=${encodeURIComponent(ct.subject || ('Lamaran ' + j.title))}"><span class="jb-ico">✉️</span><span>Kirim CV via Email</span></a>`);
+  if(ct.form && !j.soon) btns.push(`<a class="job-btn form" href="${escapeHtml(ct.form)}" target="_blank" rel="noopener noreferrer"><span class="jb-ico">📝</span><span>Isi Form Pendaftaran</span></a>`);
+  if(ct.instagram && !j.soon) btns.push(`<a class="job-btn ig" href="https://www.instagram.com/${encodeURIComponent(ct.instagram)}/" target="_blank" rel="noopener noreferrer"><span class="jb-ico">📷</span><span>Instagram @${escapeHtml(ct.instagram)}</span></a>`);
+  const apply = btns.length ? `<div class="job-apply">${btns.join('')}</div>` : '';
   return {
     emoji:j.emoji || '☕', c1:j.c1 || '#FDE68A', c2:j.c2 || '#B45309',
     title:'Open Bar: ' + j.title,

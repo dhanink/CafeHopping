@@ -2049,3 +2049,43 @@ html[data-pattern="parang"] .chip.active {
   border-radius: 0.12em;
   box-shadow: 0.06em 0.06em 0 rgba(0, 0, 0, 0.25);
 }
+
+/* Tombol lamar di popup Open Bar */
+.job-apply {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 6px;
+}
+.job-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+  color: #111;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.job-btn .jb-ico {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.job-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.job-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.job-btn.wa { background: #4ade80; }
+.job-btn.mail { background: #93c5fd; }
+.job-btn.form { background: #ffd23f; }
+.job-btn.ig { background: linear-gradient(135deg, #f9a8d4, #c4b5fd); }
