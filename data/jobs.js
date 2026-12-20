@@ -42,7 +42,7 @@ const JOBS = [
     emoji: "🍹",
     c1: "#FED7AA",
     c2: "#EA580C",
-    contact: { wa: "+628216705438", email: "sopbuahjus.id@gmail.com", subject: "Lamaran Crew SoJus" }
+    contact: { wa: "+628216705438", email: "sopbuahjus.id@gmail.com", subject: "Lamaran Crew SoJus", instagram: "sojus.idn" }
   },
   {
     title: "Barista",
