@@ -2089,3 +2089,19 @@ html[data-pattern="parang"] .chip.active {
 .job-btn.mail { background: #93c5fd; }
 .job-btn.form { background: #ffd23f; }
 .job-btn.ig { background: linear-gradient(135deg, #f9a8d4, #c4b5fd); }
+
+.job-btn .jb-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.25;
+  min-width: 0;
+}
+.job-btn .jb-txt small {
+  font-weight: 700;
+  font-size: 0.78rem;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.job-btn.wa, .job-btn.mail { justify-content: flex-start; }
