@@ -12,6 +12,26 @@
 // soon    : true menampilkan label "Coming Soon". Hapus baris itu kalau lowongan sudah dibuka.
 const JOBS = [
   {
+    title: "Barista (Batch 2)",
+    cafe: "Bean There All Day",
+    area: "Payung Sekaki",
+    desc: "Bean There membuka open recruitment batch 2 untuk posisi barista. Daftar lewat form di bawah.",
+    emoji: "🫘",
+    c1: "#E7E5E4",
+    c2: "#78350F",
+    contact: { form: "https://forms.gle/XAaCgK41d36NbofE6", instagram: "beanthere.id" }
+  },
+  {
+    title: "Barista",
+    cafe: "Kopi Pao",
+    area: "Payung Sekaki",
+    desc: "Kopi Pao membuka lowongan barista. Kirim CV lewat WhatsApp, atau datang langsung ke alamat di bawah.",
+    emoji: "🥟",
+    c1: "#FECACA",
+    c2: "#B91C1C",
+    contact: { wa: "+6282259119910", address: "Jl. Riau Ujung No. 88, Pekanbaru" }
+  },
+  {
     title: "Crew",
     cafe: "SoJus",
     area: "Pekanbaru",
@@ -50,25 +70,5 @@ const JOBS = [
     c1: "#BFDBFE",
     c2: "#1D4ED8",
     contact: { wa: "0822-8999-8255", address: "Jalan Mutiara No. 1L, RT 03/RW 06, Kel. Padang Terubuk, Kec. Senapelan, Pekanbaru" }
-  },
-  {
-    title: "Barista",
-    cafe: "Kopi Pao",
-    area: "Payung Sekaki",
-    desc: "Kopi Pao membuka lowongan barista. Kirim CV lewat WhatsApp, atau datang langsung ke alamat di bawah.",
-    emoji: "🥟",
-    c1: "#FECACA",
-    c2: "#B91C1C",
-    contact: { wa: "+6282259119910", address: "Jl. Riau Ujung No. 88, Pekanbaru" }
-  },
-  {
-    title: "Barista (Batch 2)",
-    cafe: "Bean There All Day",
-    area: "Payung Sekaki",
-    desc: "Bean There membuka open recruitment batch 2 untuk posisi barista. Daftar lewat form di bawah.",
-    emoji: "🫘",
-    c1: "#E7E5E4",
-    c2: "#78350F",
-    contact: { form: "https://forms.gle/XAaCgK41d36NbofE6", instagram: "beanthere.id" }
   }
 ];
