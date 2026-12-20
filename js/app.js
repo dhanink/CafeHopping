@@ -923,6 +923,8 @@ function jobInfo(key){
   const btns = [];
   if(wa && !j.soon) btns.push(`<a href="https://wa.me/${wa}?text=${encodeURIComponent('Halo, saya mau melamar posisi ' + j.title + (j.cafe ? ' di ' + j.cafe : '') + ' (info dari Ngopi Yok).')}" target="_blank" rel="noopener noreferrer">💬 Lamar via WhatsApp</a>`);
   if(ct.email && !j.soon) btns.push(`<a href="mailto:${encodeURIComponent(ct.email).replace(/%40/g, '@')}?subject=${encodeURIComponent(ct.subject || ('Lamaran ' + j.title))}">✉️ Kirim CV via Email</a>`);
+  if(ct.form && !j.soon) btns.push(`<a href="${escapeHtml(ct.form)}" target="_blank" rel="noopener noreferrer">📝 Isi Form Pendaftaran</a>`);
+  if(ct.instagram && !j.soon) btns.push(`<a href="https://www.instagram.com/${encodeURIComponent(ct.instagram)}/" target="_blank" rel="noopener noreferrer">📷 Instagram @${escapeHtml(ct.instagram)}</a>`);
   const apply = btns.length ? `<div class="modal-social">${btns.join('')}</div>` : '';
   return {
     emoji:j.emoji || '☕', c1:j.c1 || '#FDE68A', c2:j.c2 || '#B45309',

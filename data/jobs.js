@@ -3,7 +3,9 @@
 // cafe/area : opsional (kosongkan "" kalau belum ada)
 // desc    : deskripsi singkat / syarat
 // closes  : "2026-12-31" batas pendaftaran (kosongkan "" kalau belum pasti). Lowongan yang sudah lewat otomatis hilang.
-// contact : { wa, email, subject, address } semuanya opsional.
+// contact : { wa, email, subject, address, form, instagram } semuanya opsional.
+//           form      -> tombol "Isi Form Pendaftaran" (link Google Form dan sejenisnya)
+//           instagram -> tombol Instagram (isi username tanpa @)
 //           wa      -> tombol "Lamar via WhatsApp"
 //           email   -> tombol "Kirim CV via Email" (subject = judul email)
 //           address -> tulisan "Kirim lamaran ke: ..."
@@ -58,5 +60,15 @@ const JOBS = [
     c1: "#FECACA",
     c2: "#B91C1C",
     contact: { wa: "+6282259119910", address: "Jl. Riau Ujung No. 88, Pekanbaru" }
+  },
+  {
+    title: "Barista (Batch 2)",
+    cafe: "Bean There All Day",
+    area: "Payung Sekaki",
+    desc: "Bean There membuka open recruitment batch 2 untuk posisi barista. Daftar lewat form di bawah.",
+    emoji: "🫘",
+    c1: "#E7E5E4",
+    c2: "#78350F",
+    contact: { form: "https://forms.gle/XAaCgK41d36NbofE6", instagram: "beanthere.id" }
   }
 ];
