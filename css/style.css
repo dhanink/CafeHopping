@@ -2124,3 +2124,51 @@ html[data-pattern="parang"] .chip.active {
   background: #fff;
   display: block;
 }
+
+/* Pengingat event hari H */
+.event-remind {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: min(420px, calc(100% - 28px));
+  display: flex;
+  align-items: stretch;
+  background: var(--yellow);
+  color: #111;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  z-index: 90;
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(.2,.9,.3,1.2), opacity 0.3s;
+}
+.event-remind.show { transform: translate(-50%, 0); opacity: 1; }
+.event-remind .er-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 6px 10px 12px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.event-remind .er-emoji { font-size: 1.5rem; }
+.event-remind .er-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.event-remind .er-txt b { font-weight: 800; font-size: 0.95rem; }
+.event-remind .er-txt small { font-weight: 600; font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.event-remind .er-close {
+  flex: 0 0 40px;
+  background: none;
+  border: 0;
+  border-left: 2px solid var(--ink);
+  color: inherit;
+  font-size: 1.5rem;
+  font-weight: 800;
+  cursor: pointer;
+}

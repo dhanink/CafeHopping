@@ -1101,3 +1101,39 @@ syncNavHeight();
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev=>{
   document.addEventListener(ev, e=>e.preventDefault(), { passive:false });
 });
+
+// Pengingat event: muncul sekali sehari, hanya pada hari H (WIB). Bisa ditutup.
+// Preview: tambahkan ?tgl=2026-12-22 di link.
+(function eventReminder(){
+  if(typeof EVENTS === 'undefined') return;
+  const forced = new URLSearchParams(location.search).get('tgl');
+  const today = /^\d{4}-\d{2}-\d{2}$/.test(forced || '') ? forced
+    : new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
+  const list = EVENTS.filter(e=>e.date === today);
+  if(!list.length) return;
+  const key = 'ngopiyok_event_remind_' + today;
+  try{ if(!forced && localStorage.getItem(key) === '1') return; }catch(e){}
+  const first = list[0];
+  const more = list.length > 1 ? ' +' + (list.length - 1) + ' event lainnya' : '';
+  const box = document.createElement('div');
+  box.className = 'event-remind';
+  box.setAttribute('role', 'status');
+  box.innerHTML = `
+    <button type="button" class="er-main" aria-label="Lihat event hari ini">
+      <span class="er-emoji">🔔</span>
+      <span class="er-txt"><b>Hari ini ada event!</b><small>${escapeHtml(first.title)}${first.place ? ' · ' + escapeHtml(first.place) : ''}${more}</small></span>
+    </button>
+    <button type="button" class="er-close" aria-label="Tutup">×</button>`;
+  document.body.appendChild(box);
+  function close(){
+    box.classList.remove('show');
+    try{ localStorage.setItem(key, '1'); }catch(e){}
+    setTimeout(()=>box.remove(), 400);
+  }
+  box.querySelector('.er-close').addEventListener('click', close);
+  box.querySelector('.er-main').addEventListener('click', ()=>{
+    close();
+    if(list.length === 1) openEvent(EVENTS.indexOf(first)); else openInfo('events');
+  });
+  setTimeout(()=>box.classList.add('show'), 1800);
+})();
