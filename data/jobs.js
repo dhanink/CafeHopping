@@ -3,17 +3,60 @@
 // cafe/area : opsional (kosongkan "" kalau belum ada)
 // desc    : deskripsi singkat / syarat
 // closes  : "2026-12-31" batas pendaftaran (kosongkan "" kalau belum pasti). Lowongan yang sudah lewat otomatis hilang.
-// contact : { name, wa } opsional, memunculkan tombol "Lamar via WhatsApp"
+// contact : { wa, email, subject, address } semuanya opsional.
+//           wa      -> tombol "Lamar via WhatsApp"
+//           email   -> tombol "Kirim CV via Email" (subject = judul email)
+//           address -> tulisan "Kirim lamaran ke: ..."
 // soon    : true menampilkan label "Coming Soon". Hapus baris itu kalau lowongan sudah dibuka.
 const JOBS = [
   {
+    title: "Crew",
+    cafe: "SoJus",
+    area: "Pekanbaru",
+    desc: "SoJus membuka lowongan crew. Kirim CV lewat email, atau hubungi lewat WhatsApp (WA only).",
+    emoji: "🍹",
+    c1: "#FED7AA",
+    c2: "#EA580C",
+    contact: { wa: "+628216705438", email: "sopbuahjus.id@gmail.com", subject: "Lamaran Crew SoJus" }
+  },
+  {
     title: "Barista",
-    cafe: "",
-    area: "",
-    desc: "Lowongan barista segera dibuka. Pantau terus bagian ini, bro.",
+    cafe: "Virza Cafe",
+    area: "Pekanbaru",
+    desc: "Virza Cafe membuka lowongan barista. Kirim CV lewat email dengan subjek NAMA_POSISI (contoh: BUDI_BARISTA).",
     emoji: "☕",
     c1: "#FDE68A",
     c2: "#B45309",
-    soon: true
+    contact: { email: "virzacaferoastery@gmail.com", subject: "NAMA_BARISTA" }
+  },
+  {
+    title: "Barista & Steward",
+    cafe: "Warisan Uncle",
+    area: "Pekanbaru",
+    desc: "Warisan Uncle membuka lowongan barista dan steward. Kirim lamaran langsung ke alamat di bawah.",
+    emoji: "🍵",
+    c1: "#D9F99D",
+    c2: "#4D7C0F",
+    contact: { address: "Komplek Citraland, Ruko SS, Jl. Soekarno-Hatta No. 11 & 12" }
+  },
+  {
+    title: "Barista",
+    cafe: "CSO Cafe",
+    area: "Senapelan",
+    desc: "CSO Cafe Pekanbaru membuka lowongan barista. Kirim CV atau hubungi lewat WhatsApp.",
+    emoji: "☕",
+    c1: "#BFDBFE",
+    c2: "#1D4ED8",
+    contact: { wa: "0822-8999-8255", address: "Jalan Mutiara No. 1L, RT 03/RW 06, Kel. Padang Terubuk, Kec. Senapelan, Pekanbaru" }
+  },
+  {
+    title: "Barista",
+    cafe: "Kopi Pao",
+    area: "Payung Sekaki",
+    desc: "Kopi Pao membuka lowongan barista. Kirim CV lewat WhatsApp, atau datang langsung ke alamat di bawah.",
+    emoji: "🥟",
+    c1: "#FECACA",
+    c2: "#B91C1C",
+    contact: { wa: "+6282259119910", address: "Jl. Riau Ujung No. 88, Pekanbaru" }
   }
 ];

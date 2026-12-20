@@ -914,11 +914,16 @@ function jobInfo(key){
   const m = /^job-(\d+)$/.exec(key);
   const j = m && typeof JOBS !== 'undefined' ? JOBS[+m[1]] : null;
   if(!j) return null;
-  const wa = String((j.contact && j.contact.wa) || '').replace(/\D/g, '').replace(/^0/, '62');
+  const ct = j.contact || {};
+  const wa = String(ct.wa || '').replace(/\D/g, '').replace(/^0/, '62');
   const rows = [];
   if(j.cafe) rows.push(`<p class="info-text">☕ <b>${escapeHtml(j.cafe)}</b>${j.area ? ' · 📍 ' + escapeHtml(j.area) : ''}</p>`);
   if(j.closes) rows.push(`<p class="info-text">⏳ Pendaftaran sampai ${formatEventDate(j.closes, 'long')}</p>`);
-  const apply = (wa && !j.soon) ? `<div class="modal-social"><a href="https://wa.me/${wa}?text=${encodeURIComponent('Halo, saya mau melamar posisi ' + j.title + (j.cafe ? ' di ' + j.cafe : '') + ' (info dari Ngopi Yok).')}" target="_blank" rel="noopener noreferrer">💬 Lamar via WhatsApp</a></div>` : '';
+  if(ct.address && !j.soon) rows.push(`<p class="info-text">📮 Kirim lamaran ke: <b>${escapeHtml(ct.address)}</b></p>`);
+  const btns = [];
+  if(wa && !j.soon) btns.push(`<a href="https://wa.me/${wa}?text=${encodeURIComponent('Halo, saya mau melamar posisi ' + j.title + (j.cafe ? ' di ' + j.cafe : '') + ' (info dari Ngopi Yok).')}" target="_blank" rel="noopener noreferrer">💬 Lamar via WhatsApp</a>`);
+  if(ct.email && !j.soon) btns.push(`<a href="mailto:${encodeURIComponent(ct.email).replace(/%40/g, '@')}?subject=${encodeURIComponent(ct.subject || ('Lamaran ' + j.title))}">✉️ Kirim CV via Email</a>`);
+  const apply = btns.length ? `<div class="modal-social">${btns.join('')}</div>` : '';
   return {
     emoji:j.emoji || '☕', c1:j.c1 || '#FDE68A', c2:j.c2 || '#B45309',
     title:'Open Bar: ' + j.title,
