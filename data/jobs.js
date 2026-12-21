@@ -80,6 +80,7 @@ const JOBS = [
   {
     title: "Barista, Cashier & Floor Crew",
     cafe: "Baliga House & Atelier",
+    logo: "assets/logos/baliga.png",
     area: "Marpoyan Damai",
     desc: "Baliga House & Atelier membuka lowongan untuk posisi Barista, Cashier, dan Floor Crew. Kirim CV lewat email dengan subject format POSISI - NAMA LENGKAP (contoh: Barista - Yogi Prayoga).",
     emoji: "🏡",
