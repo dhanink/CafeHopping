@@ -12,6 +12,17 @@
 // soon    : true menampilkan label "Coming Soon". Hapus baris itu kalau lowongan sudah dibuka.
 const JOBS = [
   {
+    title: "Barista, Cashier & Floor Crew",
+    cafe: "Baliga House & Atelier",
+    logo: "assets/logos/baliga.png",
+    area: "Marpoyan Damai",
+    desc: "Baliga House & Atelier membuka lowongan untuk posisi Barista, Cashier, dan Floor Crew. Kirim CV lewat email dengan subject format POSISI - NAMA LENGKAP (contoh: Barista - Yogi Prayoga).",
+    emoji: "🏡",
+    c1: "#FDE68A",
+    c2: "#B45309",
+    contact: { email: "baligacreative@gmail.com", subject: "POSISI - NAMA LENGKAP" }
+  },
+  {
     title: "Barista (Batch 2)",
     cafe: "Bean There All Day",
     logo: "assets/logos/beanthere.png",
@@ -76,16 +87,5 @@ const JOBS = [
     c1: "#BFDBFE",
     c2: "#1D4ED8",
     contact: { wa: "0822-8999-8255", address: "Jalan Mutiara No. 1L, RT 03/RW 06, Kel. Padang Terubuk, Kec. Senapelan, Pekanbaru" }
-  },
-  {
-    title: "Barista, Cashier & Floor Crew",
-    cafe: "Baliga House & Atelier",
-    logo: "assets/logos/baliga.png",
-    area: "Marpoyan Damai",
-    desc: "Baliga House & Atelier membuka lowongan untuk posisi Barista, Cashier, dan Floor Crew. Kirim CV lewat email dengan subject format POSISI - NAMA LENGKAP (contoh: Barista - Yogi Prayoga).",
-    emoji: "🏡",
-    c1: "#FDE68A",
-    c2: "#B45309",
-    contact: { email: "baligacreative@gmail.com", subject: "POSISI - NAMA LENGKAP" }
   }
 ];
