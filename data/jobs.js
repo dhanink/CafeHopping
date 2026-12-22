@@ -12,15 +12,15 @@
 // soon    : true menampilkan label "Coming Soon". Hapus baris itu kalau lowongan sudah dibuka.
 const JOBS = [
   {
-    title: "Barista",
+    title: "Barista, Cashier & Floor Crew",
     cafe: "Caleb's Boulangerie & Eatery",
     logo: "assets/logos/calebs.png",
     area: "Payung Sekaki",
-    desc: "Caleb's Boulangerie & Eatery membuka lowongan Barista. Kirim CV dan portfolio terbaru kamu lewat email.",
+    desc: "Caleb's Boulangerie & Eatery membuka lowongan untuk posisi Barista, Cashier, dan Floor Crew. Kirim CV dan portfolio terbaru kamu lewat email.",
     emoji: "🥐",
     c1: "#BBF7D0",
     c2: "#15803D",
-    contact: { email: "calebscentral24@gmail.com", subject: "Lamaran Barista" }
+    contact: { email: "calebscentral24@gmail.com", subject: "Lamaran Caleb's" }
   },
   {
     title: "Barista, Cashier & Floor Crew",
