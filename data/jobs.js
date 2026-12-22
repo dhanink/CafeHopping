@@ -1,7 +1,8 @@
 // Space Behind the Bar: info lowongan kerja seputar cafe (barista, floor, kasir, dll). Kosongkan jadi [] kalau tidak ada, bagian Space Behind the Bar otomatis hilang.
 // title   : posisi, misalnya "Barista", "Floor", "Kasir"
 // cafe/area : opsional (kosongkan "" kalau belum ada)
-// desc    : deskripsi singkat / syarat
+// desc    : deskripsi singkat
+// reqs    : daftar syarat (opsional), tiap item satu baris poin
 // closes  : "2026-12-31" batas pendaftaran (kosongkan "" kalau belum pasti). Lowongan yang sudah lewat otomatis hilang.
 // contact : { wa, email, subject, address, form, instagram } semuanya opsional.
 //           form      -> tombol "Isi Form Pendaftaran" (link Google Form dan sejenisnya)
@@ -17,6 +18,7 @@ const JOBS = [
     logo: "assets/logos/calebs.png",
     area: "Payung Sekaki",
     desc: "Caleb's Boulangerie & Eatery membuka lowongan untuk posisi Barista, Cashier, dan Floor Crew. Kirim CV dan portfolio terbaru kamu lewat email.",
+    reqs: ["Pria/Wanita", "Good Looking & Good Attitude", "Bersedia bekerja secara shift, termasuk weekend & hari libur.", "Berpengalaman di bidang F&B menjadi nilai tambah (fresh graduate dipersilakan melamar)."],
     emoji: "🥐",
     c1: "#BBF7D0",
     c2: "#15803D",

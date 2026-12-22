@@ -937,6 +937,7 @@ function jobInfo(key){
   if(!j) return null;
   const ct = j.contact || {};
   const wa = String(ct.wa || '').replace(/\D/g, '').replace(/^0/, '62');
+  const reqs = Array.isArray(j.reqs) && j.reqs.length ? `<p class="info-text job-reqs-title"><b>Syarat:</b></p><ul class="job-reqs">${j.reqs.map(r=>`<li>${escapeHtml(r)}</li>`).join('')}</ul>` : '';
   const rows = [];
   if(j.cafe) rows.push(`<p class="info-text">☕ <b>${escapeHtml(j.cafe)}</b>${j.area ? ' · 📍 ' + escapeHtml(j.area) : ''}</p>`);
   if(j.closes) rows.push(`<p class="info-text">⏳ Pendaftaran sampai ${formatEventDate(j.closes, 'long')}</p>`);
@@ -950,7 +951,7 @@ function jobInfo(key){
   return {
     logo:j.logo || '', emoji:j.emoji || '☕', c1:j.c1 || '#FDE68A', c2:j.c2 || '#B45309',
     title:'Space Behind the Bar: ' + j.title,
-    html:`${j.soon ? '<p class="info-text"><span class="event-soon">Coming Soon</span></p>' : ''}<p class="info-text">${escapeHtml(j.desc || '')}</p>${rows.join('')}${apply}`
+    html:`${j.soon ? '<p class="info-text"><span class="event-soon">Coming Soon</span></p>' : ''}<p class="info-text">${escapeHtml(j.desc || '')}</p>${reqs}${rows.join('')}${apply}`
   };
 }
 

@@ -2172,3 +2172,14 @@ html[data-pattern="parang"] .chip.active {
   font-weight: 800;
   cursor: pointer;
 }
+
+.job-reqs-title { margin-bottom: 4px; }
+.job-reqs {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
