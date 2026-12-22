@@ -31,6 +31,28 @@ const SOCIALS = {
   5:  { instagram: "calebsdough", tiktok: "", whatsapp: "" }, // Caleb's Boulangerie & Eatery (Partner)
   42: { instagram: "kopipao", tiktok: "", whatsapp: "" }, // Kopi Pao (Partner)
   75: { instagram: "_30something.id", tiktok: "", whatsapp: "" }, // 30Something Coffee (Promote)
+  1: { instagram: "onerefinerycoffee", tiktok: "", whatsapp: "" }, // One Refinery Coffee Shop
+  2: { instagram: "espaco.pku", tiktok: "", whatsapp: "" }, // Espaco Coffee and Eatery
+  3: { instagram: "memorycoffee.idn", tiktok: "", whatsapp: "" }, // Memory Coffee
+  4: { instagram: "samaracoffee.id", tiktok: "", whatsapp: "" }, // Samara Coffee & Space
+  6: { instagram: "riversipcoffee", tiktok: "", whatsapp: "" }, // Riversip Coffee
+  7: { instagram: "menescoffee.pku", tiktok: "", whatsapp: "" }, // Menes Coffee & Eatery
+  8: { instagram: "picotine.id", tiktok: "", whatsapp: "" }, // Picotine
+  9: { instagram: "di.elcoffeespace", tiktok: "", whatsapp: "" }, // di.EL Coffee & Space
+  10: { instagram: "bray_kopitiam", tiktok: "", whatsapp: "" }, // Bray Kopitiam
+  11: { instagram: "melodimemori.id", tiktok: "", whatsapp: "" }, // Melodi Memori
+  12: { instagram: "normacoffee.id", tiktok: "", whatsapp: "" }, // Norma Cafe
+  13: { instagram: "tanamacoffee.id", tiktok: "", whatsapp: "" }, // Tanama Coffee & Space
+  14: { instagram: "pairingcoffee", tiktok: "", whatsapp: "" }, // Pairing Coffee
+  15: { instagram: "locdealer", tiktok: "", whatsapp: "" }, // Local Dealer Cafe
+  16: { instagram: "kedaiterangbintang.pekanbaru", tiktok: "", whatsapp: "" }, // Kedai Terang Bintang
+  17: { instagram: "aqiraspace", tiktok: "", whatsapp: "" }, // Aqira Space
+  18: { instagram: "monocsky", tiktok: "", whatsapp: "" }, // Monocsky
+  19: { instagram: "rushbrew.coffee", tiktok: "", whatsapp: "" }, // RushBrew Coffee
+  22: { instagram: "tanakala.id", tiktok: "", whatsapp: "" }, // Tanakala Coffee
+  23: { instagram: "flings.kopitiam", tiktok: "", whatsapp: "" }, // Flings Kopitiam
+  24: { instagram: "braderkopitiam1", tiktok: "", whatsapp: "" }, // Brader Kopi Tiam
+  25: { instagram: "lacofcoffee", tiktok: "", whatsapp: "" }, // Lacof Coffee
   170: { instagram: "symphonycoffee.id", tiktok: "", whatsapp: "", always: true } // Symphony Coffee bar 2 (selalu tampil, walau tidak New)
 };
 
@@ -47,7 +69,7 @@ const CAFES = [
   { id:10, name:"Bray Kopitiam", area:"Kampung Melayu", rating:4.5, price:"Rp7k–25k", vibes:["Budget Friendly","Late Night","Nongkrong","24 Jam"], emoji:"🌙", c1:"#67E8F9", c2:"#06B6D4", open:0, close:24, menu:"Menu kopitiam modern, tenant makanan" },
   { id:11, name:"Melodi Memori", area:"Binawidya", rating:4.6, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","WFC Friendly"], emoji:"🎶", c1:"#FDBA74", c2:"#FB923C", open:7, close:22, menu:"Cappuccino, Latte, Americano, matcha, pastry" },
   { id:12, name:"Norma Cafe", area:"Binawidya", rating:4.5, price:"Rp35k–90k", vibes:["Aesthetic","WFC Friendly","Cozy"], emoji:"🍚", c1:"#BEF264", c2:"#84CC16", open:9, close:22, menu:"Rice Chicken Black Pepper, aneka kopi & camilan" },
-  { id:13, name:"Tanama Coffee & Space", area:"Bukit Raya", rating:4.7, price:"Rp18k–40k", vibes:["WFC Friendly","Outdoor","Cozy"], emoji:"🌱", c1:"#6EE7B7", c2:"#10B981", open:9, close:24, menu:"Matcha Latte, Nasi Goreng Tanama, Rice Chicken Butter" },
+  { id:13, name:"Tanama Coffee & Space", area:"Bukit Raya", rating:4.7, price:"Rp18k–40k", vibes:["WFC Friendly","Outdoor","Cozy","24 Jam"], emoji:"🌱", c1:"#6EE7B7", c2:"#10B981", open:0, close:24, menu:"Matcha Latte, Nasi Goreng Tanama, Rice Chicken Butter" },
   { id:14, name:"Pairing Coffee", area:"Sail", rating:4.5, price:"Rp20k–42k", vibes:["Cozy","Nongkrong","WFC Friendly"], emoji:"🔗", c1:"#FF5D8F", c2:"#E11D48", open:9, close:23, menu:"Sea Salt Latte, Ice Americano, Churros" },
   { id:15, name:"Local Dealer Cafe", area:"Sukajadi", rating:4.7, price:"Rp25k–40k", vibes:["Cozy","WFC Friendly","Aesthetic"], emoji:"🍜", c1:"#FCA5A5", c2:"#EF4444", open:8, close:23, menu:"Bakmi Spicy Noodle, Beef Rice, Hainan Chicken Rice" },
   { id:16, name:"Kedai Terang Bintang", area:"Rumbai", rating:4.6, price:"Rp12k–25k", vibes:["Aesthetic","WFC Friendly","Cozy"], emoji:"⭐", c1:"#FDE68A", c2:"#F59E0B", open:8, close:22, menu:"Nasi Ayam Geprek Jogja, Nasi Goreng Kecombrang" },
