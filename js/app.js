@@ -867,7 +867,7 @@ function openInfo(key, pushHistory = true){
         }).join('')}</div>`
     },
     jobs: {
-      emoji:'🍹', c1:'#FDE68A', c2:'#B45309', title:'Open Bar',
+      emoji:'🍹', c1:'#FDE68A', c2:'#B45309', title:'Space Behind the Bar',
       html:`<p class="info-text">Info lowongan kerja seputar cafe: barista, floor, kasir, dan lainnya.</p><div class="event-list event-list-modal">${upcomingJobs().map(jobCardHtml).join('')}</div>`
     },
     events: {
@@ -906,7 +906,7 @@ document.getElementById('modalInfoOnly').addEventListener('click', (e)=>{
   }, 350);
 });
 
-// ---- Open Bar (lowongan) ----
+// ---- Space Behind the Bar (lowongan) ----
 function upcomingJobs(){
   const today = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
   return (typeof JOBS === 'undefined' ? [] : JOBS).filter(j=>!j.closes || j.closes >= today);
@@ -949,7 +949,7 @@ function jobInfo(key){
   const apply = btns.length ? `<div class="job-apply">${btns.join('')}</div>` : '';
   return {
     logo:j.logo || '', emoji:j.emoji || '☕', c1:j.c1 || '#FDE68A', c2:j.c2 || '#B45309',
-    title:'Open Bar: ' + j.title,
+    title:'Space Behind the Bar: ' + j.title,
     html:`${j.soon ? '<p class="info-text"><span class="event-soon">Coming Soon</span></p>' : ''}<p class="info-text">${escapeHtml(j.desc || '')}</p>${rows.join('')}${apply}`
   };
 }

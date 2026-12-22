@@ -1,4 +1,4 @@
-// Open Bar: info lowongan kerja seputar cafe (barista, floor, kasir, dll). Kosongkan jadi [] kalau tidak ada, bagian Open Bar otomatis hilang.
+// Space Behind the Bar: info lowongan kerja seputar cafe (barista, floor, kasir, dll). Kosongkan jadi [] kalau tidak ada, bagian Space Behind the Bar otomatis hilang.
 // title   : posisi, misalnya "Barista", "Floor", "Kasir"
 // cafe/area : opsional (kosongkan "" kalau belum ada)
 // desc    : deskripsi singkat / syarat
