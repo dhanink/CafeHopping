@@ -228,7 +228,10 @@ const CAFES = [
   { id:169, name:"PADUSSY PLUS COFFEE & SPACE", area:"Marpoyan Damai", rating:4.6, price:"Rp20k–45k", vibes:["Cozy","Aesthetic","Nongkrong","Outdoor"], emoji:"☕", c1:"#FDA4AF", c2:"#E11D48", open:9, close:24, menu:"Padussy Coffee, Lemon Cheesecake, Kopi, Snack" },
   { id:170, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" },
   { id:171, name:"Samula Coffee & Eatery", area:"Binawidya", rating:4.5, price:"Rp20k–45k", vibes:["Cozy","WFC Friendly","Family"], emoji:"🛋️", c1:"#FEF3C7", c2:"#B45309", open:9, close:23, menu:"Kopi, Makanan, Minuman, Snack", placeId:"ChIJ3_rcAVap1TERTkobbnMbnDc" },
-  { id:172, name:"Aksén Coffee", area:"Marpoyan Damai", rating:4.6, price:"Rp18k–45k", vibes:["Cozy","WFC Friendly","Family","Nongkrong"], emoji:"☕", c1:"#E7E5E4", c2:"#44403C", open:9, close:24, menu:"Kopi, Non-Kopi, Nasi Goreng, Snack", placeId:"ChIJFQOC29av1TERBBKzAy9mrG8" }
+  { id:172, name:"Aksén Coffee", area:"Marpoyan Damai", rating:4.6, price:"Rp18k–45k", vibes:["Cozy","WFC Friendly","Family","Nongkrong"], emoji:"☕", c1:"#E7E5E4", c2:"#44403C", open:9, close:24, menu:"Kopi, Non-Kopi, Nasi Goreng, Snack", placeId:"ChIJFQOC29av1TERBBKzAy9mrG8" },
+  { id:173, name:"Laya.hub", area:"Bukit Raya", rating:4.2, price:"Rp15k–35k", vibes:["Cozy","Budget Friendly","Nongkrong"], emoji:"🍵", c1:"#D9F99D", c2:"#4D7C0F", open:8, close:24, menu:"Kopi, Matcha, Non-Kopi, Snack", placeId:"ChIJt87qTQCv1TERKMQUP-MoUoE" },
+  { id:174, name:"Laya.hub Sukajadi", area:"Sukajadi", rating:4.7, price:"Rp15k–35k", vibes:["Cozy","WFC Friendly","Budget Friendly","24 Jam"], emoji:"🌙", c1:"#BAE6FD", c2:"#0369A1", open:0, close:24, menu:"Kopi Susu Aren, Nasi Goreng, Snack", placeId:"ChIJMYQYZQCv1TERQ9FQU_rRF1k" },
+  { id:175, name:"Shelter Pool&Chill", area:"Duri", rating:4.4, price:"Rp15k–40k", vibes:["Nongkrong","Sunset View","Hidden Gem"], emoji:"🎱", c1:"#FDBA74", c2:"#9A3412", open:12, close:24, menu:"Kopi, Taichan, Snack, Billiard" }
 ];
 
 // Nama area asal (yang tertulis di data cafe) => nama area resmi
