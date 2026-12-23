@@ -226,7 +226,8 @@ const CAFES = [
   { id:167, name:"Bean There All Day", area:"Payung Sekaki", rating:4.6, price:"Rp25k–55k", vibes:["Cozy","Nongkrong","Aesthetic"], emoji:"🍝", c1:"#BBF7D0", c2:"#16A34A", open:7, close:23, menu:"Kopi, Pasta, Pizza, Chicken Nanban" },
   { id:168, name:"Breuu Coffee", area:"Bukit Raya", rating:4.1, price:"Rp15k–35k", vibes:["Cozy","Nongkrong","Brunch"], emoji:"☕", c1:"#FCD34D", c2:"#B45309", open:7, close:23, menu:"Mont Blanc, Kopi, Toast, Menu Sarapan" },
   { id:169, name:"PADUSSY PLUS COFFEE & SPACE", area:"Marpoyan Damai", rating:4.6, price:"Rp20k–45k", vibes:["Cozy","Aesthetic","Nongkrong","Outdoor"], emoji:"☕", c1:"#FDA4AF", c2:"#E11D48", open:9, close:24, menu:"Padussy Coffee, Lemon Cheesecake, Kopi, Snack" },
-  { id:170, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" }
+  { id:170, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" },
+  { id:171, name:"Samula Coffee & Eatery", area:"Binawidya", rating:4.5, price:"Rp20k–45k", vibes:["Cozy","WFC Friendly","Family"], emoji:"🛋️", c1:"#FEF3C7", c2:"#B45309", open:9, close:23, menu:"Kopi, Makanan, Minuman, Snack", placeId:"ChIJ3_rcAVap1TERTkobbnMbnDc" }
 ];
 
 // Nama area asal (yang tertulis di data cafe) => nama area resmi
