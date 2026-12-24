@@ -536,7 +536,9 @@ function pad(n){ return String(n).padStart(2,'0'); }
 const CARD_AREA_LABEL = { "Marpoyan Damai": "Marpoyan", "Pekanbaru Kota": "Kota" };
 
 // Urutan card: cafe terbaru, lalu 3 Promote, sisanya diacak setiap halaman dibuka
-const NEW_ID = Math.max(...CAFES.map(c=>c.id));
+// Boleh dikunci lewat NEW_ID_OVERRIDE di data/cafes.js; kalau kosong, pakai id tertinggi.
+const NEW_ID = (typeof NEW_ID_OVERRIDE === 'number' && CAFES.some(c=>c.id === NEW_ID_OVERRIDE))
+  ? NEW_ID_OVERRIDE : Math.max(...CAFES.map(c=>c.id));
 const PINNED_IDS = [...new Set([NEW_ID, ...PROMOTE_IDS, ...PARTNER_IDS])];
 
 function shuffle(list){
