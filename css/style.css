@@ -2183,3 +2183,22 @@ html[data-pattern="parang"] .chip.active {
   font-size: 0.95rem;
   line-height: 1.4;
 }
+
+/* Sapaan harian (hari biasa) */
+.daily-greet {
+  display: block;
+  width: fit-content;
+  max-width: min(560px, 100%);
+  margin: 0 auto 14px;
+  padding: 7px 14px;
+  background: var(--mint);
+  color: #111;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: center;
+}
+@media (max-width: 480px) { .daily-greet { border-radius: 18px; } }

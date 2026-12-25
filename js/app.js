@@ -445,7 +445,7 @@ function buildChips(){
   updateFilterCount();
 }
 function setArea(a){ state.area = a; buildChips(); render(); scrollChipIntoView('areaChips', a); }
-function setVibe(v){ state.vibe = v; buildChips(); render(); scrollChipIntoView('vibeChips', v); }
+function setVibe(v){ countVibe(v); state.vibe = v; buildChips(); render(); scrollChipIntoView('vibeChips', v); }
 function scrollChipIntoView(containerId, label){
   const container = document.getElementById(containerId);
   if(!container) return;
@@ -1139,4 +1139,88 @@ syncNavHeight();
     if(list.length === 1) openEvent(EVENTS.indexOf(first)); else openInfo('events');
   });
   setTimeout(()=>box.classList.add('show'), 1800);
+})();
+
+// ---------- Sapaan harian (hari biasa) ----------
+// Simpel: jam + (kalau ada) kebiasaan di web ini. Semua disimpan di HP pengunjung (localStorage), tanpa server.
+// Preview: ?jam=23  ?sapa=baru|wfc|24jam|kantong|aesthetic|signature
+function countVibe(v){
+  if(!v || v === 'Semua') return;
+  try{
+    const m = JSON.parse(localStorage.getItem('ngopiyok_vibe_counts') || '{}');
+    m[v] = (m[v] || 0) + 1;
+    localStorage.setItem('ngopiyok_vibe_counts', JSON.stringify(m));
+  }catch(e){}
+}
+(function dailyGreeting(){
+  if(typeof activeHolidays === 'function' && activeHolidays().length) return; // hari besar: pakai banner tema
+  const hero = document.querySelector('.hero');
+  if(!hero) return;
+  const qs = new URLSearchParams(location.search);
+  const forcedHour = qs.get('jam');
+  const preview = qs.get('sapa');
+  const hour = /^\d+$/.test(forcedHour || '') ? (+forcedHour % 24) : currentHourWIB();
+  const dow = (() => {
+    try{ return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(new Intl.DateTimeFormat('en-US', { weekday:'short', timeZone:'Asia/Jakarta' }).format(new Date())); }
+    catch(e){ return new Date().getDay(); }
+  })();
+
+  // Hitung kunjungan (sekali per sesi tab)
+  let visits = 1;
+  try{
+    visits = +(localStorage.getItem('ngopiyok_visits') || 0);
+    if(!sessionStorage.getItem('ngopiyok_visit_counted')){
+      visits += 1;
+      localStorage.setItem('ngopiyok_visits', String(visits));
+      sessionStorage.setItem('ngopiyok_visit_counted', '1');
+    }
+  }catch(e){}
+
+  // Vibe filter yang paling sering dipakai (minimal 2x)
+  let top = '';
+  try{
+    const m = JSON.parse(localStorage.getItem('ngopiyok_vibe_counts') || '{}');
+    const best = Object.entries(m).sort((a, b)=>b[1] - a[1])[0];
+    if(best && best[1] >= 2 && VIBE_BY_KEY[best[0]]) top = best[0];
+  }catch(e){}
+  if(preview && preview !== 'baru') top = preview;
+
+  const openNow = CAFES.filter(isOpen).length;
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const buka = ' ' + openNow + ' cafe lagi buka.';
+
+  const persona = {
+    wfc:       ['Cari spot kerja lagi? 💻 Colokan aman, kerja lancar.', 'Mode produktif on 💻 Spot WFC siap nunggu.'],
+    '24jam':   ['Burung hantu detected 🦉 Yang buka sekarang:' + buka.replace(' lagi buka.', '.'), 'Begadang lagi? 🌙 Ada yang buka 24 jam.'],
+    kantong:   ['Kopi enak nggak harus mahal 💸 Dompet aman, bro.', 'Hemat tapi tetep nongkrong 💸 Gas!'],
+    aesthetic: ['Mode feed-worthy on ✨ Siap cari spot foto?', 'Cari yang estetik lagi? ✨ Kamera siap?'],
+    signature: ['Cari yang khas lagi? ⭐ Menu andalan nunggu lo.', 'Penasaran menu andalan? ⭐ Cek yang signature.']
+  };
+
+  let text;
+  if(preview === 'baru' || (!preview && visits <= 1)){
+    text = 'Baru mampir? Selamat datang, bro 👋 Mulai dari filter di bawah ya.';
+  }else if(top && persona[top]){
+    text = pick(persona[top]);
+  }else if(dow === 5 && hour >= 15 && hour < 18){
+    text = 'Jumat sore, saatnya nongkrong ✨' + buka;
+  }else if((dow === 0 || dow === 6) && hour >= 8 && hour < 22){
+    text = pick(['Weekend vibes ☕ Mau hopping ke mana?', 'Weekend, gas cafe hopping 🛵']) + buka;
+  }else if(hour >= 4 && hour < 11){
+    text = pick(['Pagi, bro ☀️ Udah ngopi belum?', 'Pagi! ☀️ Kopi dulu biar melek.']) + buka;
+  }else if(hour >= 11 && hour < 15){
+    text = pick(['Siang bolong 🌤️ Cocok buat ngadem sambil ngopi.', 'Jam makan siang 🍽️ Sekalian ngopi, yuk.']) + buka;
+  }else if(hour >= 15 && hour < 18){
+    text = pick(['Sore-sore enaknya nongkrong ☕', 'Sore, bro 🌇 Waktunya ngopi santai.']) + buka;
+  }else if(hour >= 18 && hour < 22){
+    text = pick(['Malam, bro 🌙 Waktunya nongkrong.', 'Malam ini ngopi di mana? 🌙']) + buka;
+  }else{
+    text = pick(['Masih melek? 🦉 Ini yang masih buka.', 'Begadang ya? 🦉 Yuk cari yang masih buka.']) + buka;
+  }
+
+  const el = document.createElement('div');
+  el.className = 'daily-greet';
+  el.setAttribute('role', 'status');
+  el.textContent = text;
+  hero.insertBefore(el, hero.firstChild);
 })();
