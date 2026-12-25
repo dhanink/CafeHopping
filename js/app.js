@@ -909,9 +909,36 @@ document.getElementById('modalInfoOnly').addEventListener('click', (e)=>{
 });
 
 // ---- Space Behind the Bar (lowongan) ----
+// Tanggal acuan (WIB). Untuk preview: tambahkan ?tgl=2026-12-30 di link.
+function todayForJobs(){
+  const forced = new URLSearchParams(location.search).get('tgl');
+  return /^\d{4}-\d{2}-\d{2}$/.test(forced || '') ? forced
+    : new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
+}
+function addDaysStr(d, n){
+  const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n);
+  return t.toISOString().slice(0, 10);
+}
+// Lowongan "menua": setelah 7 hari sejak `posted`, lowongan hilang satu per hari mulai dari yang paling bawah.
+// Dihitung dari bawah ke atas: tiap lowongan hilang paling cepat posted+7, dan minimal 1 hari setelah lowongan di bawahnya.
+function jobHideDates(){
+  const map = new Map();
+  let prev = '';
+  for(let i = JOBS.length - 1; i >= 0; i--){
+    const j = JOBS[i];
+    if(!j.posted) continue;
+    let d = addDaysStr(j.posted, 7);
+    if(prev && d <= prev) d = addDaysStr(prev, 1);
+    map.set(j, d);
+    prev = d;
+  }
+  return map;
+}
 function upcomingJobs(){
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(new Date());
-  return (typeof JOBS === 'undefined' ? [] : JOBS).filter(j=>!j.closes || j.closes >= today);
+  if(typeof JOBS === 'undefined') return [];
+  const today = todayForJobs();
+  const hideOn = jobHideDates();
+  return JOBS.filter(j=>(!j.closes || j.closes >= today) && (!hideOn.has(j) || today < hideOn.get(j)));
 }
 
 function jobCardHtml(j){
@@ -1081,17 +1108,17 @@ function upcomingEvents(){
     .sort((a,b)=>(a.date || '9999').localeCompare(b.date || '9999'));
 }
 
-// Yang tampil: event bertanggal (berjalan/akan datang); kalau tidak ada, 2 event Coming Soon
+// Yang tampil: event bertanggal (berjalan/akan datang); kalau tidak ada, 1 event Coming Soon
 function shownEvents(){
   const list = upcomingEvents();
   const dated = list.filter(e=>e.date);
-  return dated.length ? dated : list.slice(0, 2);
+  return dated.length ? dated : list.slice(0, 1);
 }
 
 function renderEvents(){
   // Tanggal hari ini di WIB, format YYYY-MM-DD
   const list = upcomingEvents();
-  // Default: event yang berjalan/akan datang (punya tanggal). Kalau tidak ada, 2 event Coming Soon.
+  // Default: event yang berjalan/akan datang (punya tanggal). Kalau tidak ada, 1 event Coming Soon.
   // Klik judul "Event" membuka popup berisi semua event.
   const active = list.filter(e=>e.date);
   const shown = shownEvents();

@@ -3,6 +3,7 @@
 // cafe/area : opsional (kosongkan "" kalau belum ada)
 // desc    : deskripsi singkat
 // reqs    : daftar syarat (opsional), tiap item satu baris poin
+// posted  : "2026-12-22" tanggal lowongan ditambahkan. Setelah 7 hari, lowongan hilang satu per hari mulai dari yang paling bawah di daftar.
 // closes  : "2026-12-31" batas pendaftaran (kosongkan "" kalau belum pasti). Lowongan yang sudah lewat otomatis hilang.
 // contact : { wa, email, subject, address, form, instagram } semuanya opsional.
 //           form      -> tombol "Isi Form Pendaftaran" (link Google Form dan sejenisnya)
@@ -14,7 +15,8 @@
 const JOBS = [
   {
     title: "Barista, Cashier & Floor Crew",
-    cafe: "Caleb's Boulangerie & Eatery",
+    cafe: "Caleb's Boulangerie & Eatery",
+    posted: "2026-12-22",
     logo: "assets/logos/calebs.png",
     area: "Payung Sekaki",
     desc: "Caleb's Boulangerie & Eatery membuka lowongan untuk posisi Barista, Cashier, dan Floor Crew. Kirim CV dan portfolio terbaru kamu lewat email.",
@@ -27,6 +29,7 @@ const JOBS = [
   {
     title: "Barista, Cashier & Floor Crew",
     cafe: "Baliga House & Atelier",
+    posted: "2026-12-22",
     logo: "assets/logos/baliga.png",
     area: "Marpoyan Damai",
     desc: "Baliga House & Atelier membuka lowongan untuk posisi Barista, Cashier, dan Floor Crew. Kirim CV lewat email dengan subject format POSISI - NAMA LENGKAP (contoh: Barista - Yogi Prayoga).",
@@ -37,7 +40,8 @@ const JOBS = [
   },
   {
     title: "Barista (Batch 2)",
-    cafe: "Bean There All Day",
+    cafe: "Bean There All Day",
+    posted: "2026-12-20",
     logo: "assets/logos/beanthere.png",
     area: "Payung Sekaki",
     desc: "Bean There membuka open recruitment batch 2 untuk posisi barista. Daftar lewat form di bawah.",
@@ -48,7 +52,8 @@ const JOBS = [
   },
   {
     title: "Barista",
-    cafe: "Kopi Pao",
+    cafe: "Kopi Pao",
+    posted: "2026-12-20",
     logo: "assets/logos/kopipao.png",
     area: "Payung Sekaki",
     desc: "Kopi Pao membuka lowongan barista. Kirim CV lewat WhatsApp, atau datang langsung ke alamat di bawah.",
@@ -59,7 +64,8 @@ const JOBS = [
   },
   {
     title: "Crew",
-    cafe: "SoJus",
+    cafe: "SoJus",
+    posted: "2026-12-20",
     logo: "assets/logos/sojus.png",
     area: "Pekanbaru",
     desc: "SoJus membuka lowongan crew. Kirim CV lewat email, atau hubungi lewat WhatsApp (WA only).",
@@ -70,7 +76,8 @@ const JOBS = [
   },
   {
     title: "Barista",
-    cafe: "Virza Cafe",
+    cafe: "Virza Cafe",
+    posted: "2026-12-20",
     logo: "assets/logos/virza.png",
     area: "Pekanbaru",
     desc: "Virza Cafe membuka lowongan barista. Kirim CV lewat email dengan subjek NAMA_POSISI (contoh: BUDI_BARISTA).",
@@ -81,7 +88,8 @@ const JOBS = [
   },
   {
     title: "Barista & Steward",
-    cafe: "Warisan Uncle",
+    cafe: "Warisan Uncle",
+    posted: "2026-12-20",
     logo: "assets/logos/warisan.png",
     area: "Pekanbaru",
     desc: "Warisan Uncle membuka lowongan barista dan steward. Kirim lamaran langsung ke alamat di bawah.",
@@ -92,7 +100,8 @@ const JOBS = [
   },
   {
     title: "Barista",
-    cafe: "CSO Cafe",
+    cafe: "CSO Cafe",
+    posted: "2026-12-20",
     logo: "assets/logos/cso.png",
     area: "Senapelan",
     desc: "CSO Cafe Pekanbaru membuka lowongan barista. Kirim CV atau hubungi lewat WhatsApp.",
