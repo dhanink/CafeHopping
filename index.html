@@ -31,7 +31,7 @@
 
     <!-- Stylesheet -->
     <meta name="copyright" content="&copy; 2026 dhanink. All rights reserved." />
-    <link rel="stylesheet" href="css/style.css?v=20261225c" />
+    <link rel="stylesheet" href="css/style.css?v=20261225d" />
   </head>
   <body>
     <nav id="navbar">
@@ -71,6 +71,15 @@
           placeholder="Cari nama cafe..."
           autocomplete="off"
         />
+        <button
+          class="search-clear"
+          id="searchClear"
+          type="button"
+          aria-label="Hapus kata pencarian"
+          hidden
+        >
+          ✕
+        </button>
         <button
           class="search-btn"
           id="searchBtn"
@@ -295,13 +304,13 @@
     <div class="toast" id="toast">Mantap! 🎉</div>
 
     <!-- Load Data lalu Load App -->
-    <script src="data/cafes.js?v=20261225c"></script>
-    <script src="data/holidays.js?v=20261225c"></script>
-    <script src="data/events.js?v=20261225c"></script>
-    <script src="data/jobs.js?v=20261225c"></script>
+    <script src="data/cafes.js?v=20261225d"></script>
+    <script src="data/holidays.js?v=20261225d"></script>
+    <script src="data/events.js?v=20261225d"></script>
+    <script src="data/jobs.js?v=20261225d"></script>
     <script>
       document.getElementById("footYear").textContent = new Date().getFullYear();
     </script>
-    <script src="js/app.js?v=20261225c"></script>
+    <script src="js/app.js?v=20261225d"></script>
   </body>
 </html>

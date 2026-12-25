@@ -2202,3 +2202,28 @@ html[data-pattern="parang"] .chip.active {
   text-align: center;
 }
 @media (max-width: 480px) { .daily-greet { border-radius: 18px; } }
+
+/* Tombol hapus kata pencarian */
+.search-wrap input { padding-right: 106px; }
+.search-clear {
+  position: absolute;
+  right: 58px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--yellow);
+  color: #111;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.search-clear[hidden] { display: none; }
+.search-clear:active { transform: translateY(-50%) scale(0.92); }

@@ -489,12 +489,12 @@ function renderActiveFilters(){
 function clearFilter(type){
   if(type === 'area') state.area = 'Semua';
   if(type === 'vibe') state.vibe = 'Semua';
-  if(type === 'q'){ state.q = ''; document.getElementById('search').value = ''; }
+  if(type === 'q'){ state.q = ''; document.getElementById('search').value = ''; updateSearchClear(); }
   buildChips(); render();
 }
 function clearAllFilters(){
   state.area = 'Semua'; state.vibe = 'Semua'; state.q = '';
-  document.getElementById('search').value = '';
+  document.getElementById('search').value = ''; updateSearchClear();
   buildChips(); render();
   toast("Filter direset 🧹");
 }
@@ -1025,9 +1025,19 @@ document.addEventListener('keydown', (e)=>{
 const searchInput = document.getElementById('search');
 const searchBtn = document.getElementById('searchBtn');
 
+const searchClear = document.getElementById('searchClear');
+function updateSearchClear(){ searchClear.hidden = !document.getElementById('search').value; }
 searchInput.addEventListener('input', e=>{
   state.q = e.target.value;
+  updateSearchClear();
   render();
+});
+searchClear.addEventListener('click', ()=>{
+  searchInput.value = '';
+  state.q = '';
+  updateSearchClear();
+  buildChips(); render();
+  searchInput.focus();
 });
 
 function doSearchAndScroll(){
