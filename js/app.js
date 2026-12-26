@@ -707,7 +707,7 @@ function findNearby(){
     let st = '';
     try{ st = (await navigator.permissions.query({ name:'geolocation' })).state; }catch(e){}
     const inApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)|TikTok|musical_ly/i.test(navigator.userAgent);
-    if(st === 'denied' && !inApp) toast("Lokasi diblokir browser. Tap ikon 🔒 di address bar, izinkan Lokasi, lalu coba lagi 🙏");
+    if(st === 'denied' && !inApp) toast("Lokasi diblokir. Cek izin Lokasi di Setelan Chrome atau HP, lalu coba lagi 🙏");
     else if(inApp) toast("Browser aplikasi ini gak bisa akses lokasi. Buka lewat Chrome/Safari ya 🙏");
     else toast("Izin lokasi ditolak. Coba lagi lalu pilih Izinkan 🙏");
   }, { enableHighAccuracy:false, timeout:10000, maximumAge:300000 });
