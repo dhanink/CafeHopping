@@ -700,9 +700,16 @@ function findNearby(){
     render(); scrollToCafes();
     const first = ORDERED_CAFES.filter(c=>c.pos).sort((a, b)=>distKm(state.near, a.pos) - distKm(state.near, b.pos))[0];
     toast(first ? `Terdekat: ${first.name} (${fmtDist(distKm(state.near, first.pos))}) 📍` : "Urut dari yang terdekat 📍");
-  }, err=>{
+  }, async err=>{
     btn.disabled = false;
-    toast(err && err.code === 1 ? "Izin lokasi ditolak. Aktifin dulu di pengaturan browser 🙏" : "Lokasi gak ketemu, coba lagi bro 😅");
+    if(!err || err.code !== 1){ toast("Lokasi gak ketemu, coba lagi bro 😅"); return; }
+    // Ditolak: cari tahu apakah browser sudah menyimpan blokir, atau ini browser bawaan aplikasi
+    let st = '';
+    try{ st = (await navigator.permissions.query({ name:'geolocation' })).state; }catch(e){}
+    const inApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)|TikTok|musical_ly/i.test(navigator.userAgent);
+    if(st === 'denied' && !inApp) toast("Lokasi diblokir browser. Tap ikon 🔒 di address bar, izinkan Lokasi, lalu coba lagi 🙏");
+    else if(inApp) toast("Browser aplikasi ini gak bisa akses lokasi. Buka lewat Chrome/Safari ya 🙏");
+    else toast("Izin lokasi ditolak. Coba lagi lalu pilih Izinkan 🙏");
   }, { enableHighAccuracy:false, timeout:10000, maximumAge:300000 });
 }
 
@@ -723,7 +730,7 @@ function toast(msg){
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>t.classList.remove('show'), msg.length > 40 ? 3600 : 2200);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), msg.length > 40 ? 4500 : 2200);
 }
 
 // Buang sisa state popup kalau halaman di-reload saat popup terbuka
