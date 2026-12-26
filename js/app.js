@@ -702,7 +702,7 @@ function findNearby(){
     toast(first ? `Terdekat: ${first.name} (${fmtDist(distKm(state.near, first.pos))}) 📍` : "Urut dari yang terdekat 📍");
   }, err=>{
     btn.disabled = false;
-    toast(err && err.code === 1 ? "Izin lokasi ditolak. Aktifin dulu di pengaturan browser ya 🙏" : "Lokasi gak ketemu, coba lagi bro 😅");
+    toast(err && err.code === 1 ? "Izin lokasi ditolak. Aktifin dulu di pengaturan browser 🙏" : "Lokasi gak ketemu, coba lagi bro 😅");
   }, { enableHighAccuracy:false, timeout:10000, maximumAge:300000 });
 }
 
@@ -723,7 +723,7 @@ function toast(msg){
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), msg.length > 40 ? 3600 : 2200);
 }
 
 // Buang sisa state popup kalau halaman di-reload saat popup terbuka
