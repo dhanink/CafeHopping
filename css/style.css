@@ -2235,3 +2235,4 @@ html[data-pattern="parang"] .chip.active {
   white-space: nowrap;
 }
 #nearBtn:disabled { opacity: 0.6; cursor: wait; }
+.card .meta .dist small { font-weight: 600; opacity: 0.7; font-size: 0.85em; }

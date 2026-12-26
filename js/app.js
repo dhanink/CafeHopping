@@ -655,7 +655,7 @@ function render(){
         <div class="meta">
           <span class="price">${c.price}</span>
           <span>${formatHours(c)}</span>
-          ${state.near && c.pos ? `<span class="dist">📍 ${fmtDist(distKm(state.near, c.pos))}</span>` : ''}
+          ${state.near && c.pos ? `<span class="dist" title="Jarak garis lurus, bukan jarak tempuh">📍 ${fmtDist(distKm(state.near, c.pos))} <small>garis lurus</small></span>` : ''}
         </div>
         <div class="vibes">${c.vibes.map(v=>`<span class="vibe">${v}</span>`).join('')}</div>
         <div class="card-foot">
@@ -687,8 +687,8 @@ function distKm(a, b){
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 function fmtDist(km){
-  if(km < 1) return Math.max(50, Math.round(km * 20) * 50) + ' m';
-  return (km < 10 ? km.toFixed(1) : Math.round(km)) + ' km';
+  if(km < 1) return '± ' + Math.max(50, Math.round(km * 20) * 50) + ' m';
+  return '± ' + (km < 10 ? km.toFixed(1) : Math.round(km)) + ' km';
 }
 function findNearby(){
   if(!navigator.geolocation){ toast("Browser lo gak support lokasi 😅"); return; }
