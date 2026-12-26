@@ -713,6 +713,17 @@ function findNearby(){
   }, { enableHighAccuracy:false, timeout:10000, maximumAge:300000 });
 }
 
+// Tombol balik ke atas: muncul setelah scroll cukup jauh
+(function(){
+  const btn = document.getElementById('toTop');
+  if(!btn) return;
+  let ticking = false;
+  const update = ()=>{ btn.classList.toggle('show', window.scrollY > 600); ticking = false; };
+  window.addEventListener('scroll', ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive:true });
+  btn.addEventListener('click', ()=>window.scrollTo({ top:0, behavior:'smooth' }));
+  update();
+})();
+
 function randomPick(){
   const cards = [...document.querySelectorAll('.card')];
   if(!cards.length){ toast("Filter dulu dong 😅"); return; }
