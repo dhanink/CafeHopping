@@ -2227,3 +2227,11 @@ html[data-pattern="parang"] .chip.active {
 }
 .search-clear[hidden] { display: none; }
 .search-clear:active { transform: translateY(-50%) scale(0.92); }
+
+/* Sekitar saya */
+.card .meta .dist {
+  font-weight: 800;
+  color: var(--pink, #ff5fa2);
+  white-space: nowrap;
+}
+#nearBtn:disabled { opacity: 0.6; cursor: wait; }

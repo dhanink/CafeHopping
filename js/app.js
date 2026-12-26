@@ -428,7 +428,7 @@ function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
-let state = { area:"Semua", vibe:"Semua", q:"", favs: loadFavs() };
+let state = { area:"Semua", vibe:"Semua", q:"", favs: loadFavs(), near:null };
 
 function loadFavs(){ try{ return new Set(JSON.parse(localStorage.getItem('ngopiyok_favs')||"[]")); }catch(e){ return new Set(); } }
 function saveFavs(){ try{ localStorage.setItem('ngopiyok_favs', JSON.stringify([...state.favs])); }catch(e){} }
@@ -478,6 +478,7 @@ function renderActiveFilters(){
   if(state.area !== 'Semua') items.push({label:'📍 '+escapeHtml(state.area), type:'area'});
   if(state.vibe !== 'Semua') items.push({label:'✨ '+escapeHtml(vibeLabel(state.vibe)), type:'vibe'});
   if(state.q) items.push({label:'🔍 "'+escapeHtml(state.q)+'"', type:'q'});
+  if(state.near) items.push({label:'📍 Dekat saya', type:'near'});
 
   if(items.length === 0){ wrap.innerHTML = ''; wrap.classList.remove('has-items'); return; }
   wrap.classList.add('has-items');
@@ -489,11 +490,12 @@ function renderActiveFilters(){
 function clearFilter(type){
   if(type === 'area') state.area = 'Semua';
   if(type === 'vibe') state.vibe = 'Semua';
+  if(type === 'near') state.near = null;
   if(type === 'q'){ state.q = ''; document.getElementById('search').value = ''; updateSearchClear(); }
   buildChips(); render();
 }
 function clearAllFilters(){
-  state.area = 'Semua'; state.vibe = 'Semua'; state.q = '';
+  state.area = 'Semua'; state.vibe = 'Semua'; state.q = ''; state.near = null;
   document.getElementById('search').value = ''; updateSearchClear();
   buildChips(); render();
   toast("Filter direset 🧹");
@@ -620,6 +622,11 @@ function render(){
   // Search bar hanya mencari nama cafe (area & vibe lewat filter)
   let list = ORDERED_CAFES.filter(c=>matches(c, false));
   if(!list.length && q) list = ORDERED_CAFES.filter(c=>matches(c, true));
+  // Mode "Sekitar saya": urut dari yang terdekat, cafe tanpa koordinat di akhir
+  if(state.near){
+    list = list.map(c=>({ c, d: c.pos ? distKm(state.near, c.pos) : Infinity }))
+      .sort((a, b)=>a.d - b.d).map(x=>x.c);
+  }
 
   document.getElementById('countCafe').textContent = CAFES.length;
   document.getElementById('countArea').textContent = AREAS.filter(x=>x !== 'Semua' && x !== 'Belum Dicek').length;
@@ -648,6 +655,7 @@ function render(){
         <div class="meta">
           <span class="price">${c.price}</span>
           <span>${formatHours(c)}</span>
+          ${state.near && c.pos ? `<span class="dist">📍 ${fmtDist(distKm(state.near, c.pos))}</span>` : ''}
         </div>
         <div class="vibes">${c.vibes.map(v=>`<span class="vibe">${v}</span>`).join('')}</div>
         <div class="card-foot">
@@ -669,6 +677,33 @@ function toggleFav(e, id){
   if(state.favs.has(id)){ state.favs.delete(id); toast("Dihapus dari favorit 🗑️"); }
   else { state.favs.add(id); toast("Disimpan ke favorit ❤️"); }
   saveFavs(); render();
+}
+
+// Sekitar saya: lokasi hanya diproses di browser, tidak disimpan dan tidak dikirim ke mana pun
+function distKm(a, b){
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad, dLng = (b[1] - a[1]) * rad;
+  const h = Math.sin(dLat/2) ** 2 + Math.cos(a[0]*rad) * Math.cos(b[0]*rad) * Math.sin(dLng/2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function fmtDist(km){
+  if(km < 1) return Math.max(50, Math.round(km * 20) * 50) + ' m';
+  return (km < 10 ? km.toFixed(1) : Math.round(km)) + ' km';
+}
+function findNearby(){
+  if(!navigator.geolocation){ toast("Browser lo gak support lokasi 😅"); return; }
+  const btn = document.getElementById('nearBtn');
+  btn.disabled = true; toast("Nyari lokasi lo… 📡");
+  navigator.geolocation.getCurrentPosition(pos=>{
+    btn.disabled = false;
+    state.near = [pos.coords.latitude, pos.coords.longitude];
+    render(); scrollToCafes();
+    const first = ORDERED_CAFES.filter(c=>c.pos).sort((a, b)=>distKm(state.near, a.pos) - distKm(state.near, b.pos))[0];
+    toast(first ? `Terdekat: ${first.name} (${fmtDist(distKm(state.near, first.pos))}) 📍` : "Urut dari yang terdekat 📍");
+  }, err=>{
+    btn.disabled = false;
+    toast(err && err.code === 1 ? "Izin lokasi ditolak. Aktifin dulu di pengaturan browser ya 🙏" : "Lokasi gak ketemu, coba lagi bro 😅");
+  }, { enableHighAccuracy:false, timeout:10000, maximumAge:300000 });
 }
 
 function randomPick(){

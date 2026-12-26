@@ -31,7 +31,7 @@
 
     <!-- Stylesheet -->
     <meta name="copyright" content="&copy; 2026 dhanink. All rights reserved." />
-    <link rel="stylesheet" href="css/style.css?v=20261225e" />
+    <link rel="stylesheet" href="css/style.css?v=20261226a" />
   </head>
   <body>
     <nav id="navbar">
@@ -40,7 +40,9 @@
         <button class="btn btn-yellow" onclick="randomPick()">
           🎲 <span class="btn-label">Random</span>
         </button>
-        <button class="btn btn-pink" onclick="scrollToCafes()">Jelajahi</button>
+        <button class="btn btn-pink" id="nearBtn" onclick="findNearby()" aria-label="Cari cafe sekitar saya" title="Cari cafe sekitar saya">
+          📍 <span class="btn-label">Sekitar saya</span>
+        </button>
         <button
           class="theme-toggle"
           id="themeToggle"
@@ -304,10 +306,10 @@
     <div class="toast" id="toast">Mantap! 🎉</div>
 
     <!-- Load Data lalu Load App -->
-    <script src="data/cafes.js?v=20261225e"></script>
-    <script src="data/holidays.js?v=20261225e"></script>
-    <script src="data/events.js?v=20261225e"></script>
-    <script src="data/jobs.js?v=20261225e"></script>
+    <script src="data/cafes.js?v=20261226a"></script>
+    <script src="data/holidays.js?v=20261226a"></script>
+    <script src="data/events.js?v=20261226a"></script>
+    <script src="data/jobs.js?v=20261226a"></script>
     <script>
       document.getElementById("footYear").textContent = new Date().getFullYear();
     </script>
