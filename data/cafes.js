@@ -16,18 +16,21 @@ const PROMOTE_ROTATE_DAYS = 3;
 
 // Cafe Partner: diperlakukan seperti Promote (selalu di atas, ada deskripsi dan tombol social),
 // tapi urutannya di bawah Promote. Isi dengan id cafe, urut dari kiri.
-const PARTNER_IDS = [5, 42];
+const PARTNER_IDS = [5, 176];
+// Partner ASLI (berbayar): taruh id-nya di sini supaya kata "Sample" hilang di labelnya.
+const PARTNER_REAL_IDS = [];
 
 // Cafe Certified: hanya mendapat label "Certified", posisinya tetap diacak seperti cafe lain.
 const CERTIFIED_IDS = [166, 176];
 
-// Label Promote/Partner/Certified masih contoh, jadi diberi tambahan kata "Sample".
-// Kalau cafe sudah benar-benar Promote/Partner/Certified, taruh id-nya di sini supaya kata "Sample" hilang untuk cafe itu.
+// Label Certified masih contoh, jadi diberi tambahan kata "Sample".
+// Kalau cafe sudah benar-benar Certified, taruh id-nya di sini supaya kata "Sample" hilang.
+// (Promote asli: PROMOTE_PAID_IDS. Partner asli: PARTNER_REAL_IDS.)
 const REAL_LABEL_IDS = [176];
 
-// Cafe yang berlabel "New" dan tampil paling depan. Isi id cafe-nya untuk mengunci,
-// atau ganti jadi null supaya otomatis memakai cafe dengan id tertinggi.
-const NEW_ID_OVERRIDE = 176; // Symphony Coffee bar 2
+// Label "New": diambil acak dari N cafe yang terakhir ditambahkan (id tertinggi),
+// dan berganti setiap halaman dibuka/di-refresh. Cafe itu tampil paling depan.
+const NEW_POOL_SIZE = 10;
 
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.

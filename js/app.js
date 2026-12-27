@@ -538,9 +538,9 @@ function pad(n){ return String(n).padStart(2,'0'); }
 const CARD_AREA_LABEL = { "Marpoyan Damai": "Marpoyan", "Pekanbaru Kota": "Kota" };
 
 // Urutan card: cafe terbaru, lalu 3 Promote, sisanya diacak setiap halaman dibuka
-// Boleh dikunci lewat NEW_ID_OVERRIDE di data/cafes.js; kalau kosong, pakai id tertinggi.
-const NEW_ID = (typeof NEW_ID_OVERRIDE === 'number' && CAFES.some(c=>c.id === NEW_ID_OVERRIDE))
-  ? NEW_ID_OVERRIDE : Math.max(...CAFES.map(c=>c.id));
+// Label New: acak dari NEW_POOL_SIZE cafe terakhir yang ditambahkan, ganti tiap halaman dibuka.
+const NEW_POOL = CAFES.map(c=>c.id).sort((a, b)=>b - a).slice(0, NEW_POOL_SIZE);
+const NEW_ID = NEW_POOL[Math.floor(Math.random() * NEW_POOL.length)];
 
 // Promote: yang berbayar tetap, sisa slotnya diisi Promote Sample yang berganti tiap PROMOTE_ROTATE_DAYS hari.
 // Urutan putar dibuat stabil (berdasarkan hash id), jadi semua cafe kebagian giliran tanpa pengulangan.
@@ -548,7 +548,7 @@ function promoteRotation(){
   const paid = PROMOTE_PAID_IDS.filter(id=>CAFES.some(c=>c.id === id)).slice(0, PROMOTE_SLOTS);
   const slots = PROMOTE_SLOTS - paid.length;
   if(slots <= 0) return { paid, sample: [] };
-  const taken = new Set([NEW_ID, ...paid, ...PARTNER_IDS, ...CERTIFIED_IDS]);
+  const taken = new Set([...NEW_POOL, ...paid, ...PARTNER_IDS, ...CERTIFIED_IDS]);
   const pool = CAFES.map(c=>c.id).filter(id=>!taken.has(id))
     .sort((a, b)=>(Math.imul(a, 2654435761) >>> 0) - (Math.imul(b, 2654435761) >>> 0));
   if(!pool.length) return { paid, sample: [] };
@@ -585,7 +585,7 @@ function cardLabel(id){
   if(id === NEW_ID) labels.push('<span class="card-label new">New</span>');
   const sample = REAL_LABEL_IDS.includes(id) ? '' : ' Sample';
   if(PROMOTE_IDS.includes(id)) labels.push(`<span class="card-label promote">Promote${PROMOTE_PAID_IDS.includes(id) ? '' : ' Sample'}</span>`);
-  else if(PARTNER_IDS.includes(id)) labels.push(`<span class="card-label partner">Partner${sample}</span>`);
+  else if(PARTNER_IDS.includes(id)) labels.push(`<span class="card-label partner">Partner${PARTNER_REAL_IDS.includes(id) ? '' : ' Sample'}</span>`);
   if(CERTIFIED_IDS.includes(id)) labels.push(`<span class="card-label certified">Certified${sample}</span>`);
   return labels.length ? `<div class="card-labels">${labels.join('')}</div>` : '';
 }
