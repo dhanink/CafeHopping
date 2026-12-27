@@ -538,8 +538,9 @@ function pad(n){ return String(n).padStart(2,'0'); }
 const CARD_AREA_LABEL = { "Marpoyan Damai": "Marpoyan", "Pekanbaru Kota": "Kota" };
 
 // Urutan card: cafe terbaru, lalu 3 Promote, sisanya diacak setiap halaman dibuka
-// Label New: acak dari NEW_POOL_SIZE cafe terakhir yang ditambahkan, ganti tiap halaman dibuka.
-const NEW_POOL = CAFES.map(c=>c.id).sort((a, b)=>b - a).slice(0, NEW_POOL_SIZE);
+// Label New: acak dari NEW_CAFE_IDS (cafe yang baru ditambahkan), ganti tiap halaman dibuka.
+const NEW_POOL = NEW_CAFE_IDS.filter(id=>CAFES.some(c=>c.id === id)).slice(0, NEW_POOL_SIZE);
+if(!NEW_POOL.length) NEW_POOL.push(Math.max(...CAFES.map(c=>c.id)));
 const NEW_ID = NEW_POOL[Math.floor(Math.random() * NEW_POOL.length)];
 
 // Promote: yang berbayar tetap, sisa slotnya diisi Promote Sample yang berganti tiap PROMOTE_ROTATE_DAYS hari.

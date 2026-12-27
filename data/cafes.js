@@ -28,8 +28,11 @@ const CERTIFIED_IDS = [166, 176];
 // (Promote asli: PROMOTE_PAID_IDS. Partner asli: PARTNER_REAL_IDS.)
 const REAL_LABEL_IDS = [176];
 
-// Label "New": diambil acak dari N cafe yang terakhir ditambahkan (id tertinggi),
-// dan berganti setiap halaman dibuka/di-refresh. Cafe itu tampil paling depan.
+// Label "New": diambil acak dari cafe yang BARU DITAMBAHKAN, dan berganti setiap halaman dibuka/di-refresh.
+// Daftar ini urut dari yang paling baru; tiap menambah cafe, taruh id-nya PALING DEPAN
+// (tidak bergantung angka id, karena id kosong bisa terpakai cafe baru).
+// Yang dipakai hanya NEW_POOL_SIZE id pertama.
+const NEW_CAFE_IDS = [178, 177, 176, 175, 173, 172, 171, 96, 165, 162];
 const NEW_POOL_SIZE = 10;
 
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
