@@ -33,8 +33,8 @@ const REAL_LABEL_IDS = [176];
 // (tidak bergantung angka id, karena id kosong bisa terpakai cafe baru).
 // Yang dipakai hanya NEW_POOL_SIZE id pertama. Cafe di area Duri tidak pernah dapat label New
 // (cafenya sudah lama, hanya baru didata), jadi otomatis dilewati.
-const NEW_CAFE_IDS = [178, 177, 176, 173, 172, 171, 96, 165, 162, 150, 145, 44, 41, 50];
-const NEW_POOL_SIZE = 14;
+const NEW_CAFE_IDS = [178, 177, 176, 173, 172, 171, 96, 165, 162, 150, 145, 168, 44, 41, 50];
+const NEW_POOL_SIZE = 15;
 
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
 // Kosongkan "" kalau tidak ada, tombolnya otomatis tidak muncul.
