@@ -235,7 +235,7 @@ const CAFES = [
   { id:174, name:"Pungu Coffee", area:"Payung Sekaki", rating:4.8, price:"Rp25k–55k", vibes:["Cozy","WFC Friendly","Nongkrong"], emoji:"📚", c1:"#FED7AA", c2:"#7C2D12", open:9, close:22, menu:"Pungu Dirty Latte, Kopi, Mie, Quesadilla", placeId:"ChIJA7ZHTiqv1TERavi6cT12IMk" },
   { id:175, name:"Shelter Pool&Chill", area:"Duri", rating:4.4, price:"Rp15k–40k", vibes:["Nongkrong","Sunset View","Hidden Gem"], emoji:"🎱", c1:"#FDBA74", c2:"#9A3412", open:12, close:24, menu:"Kopi, Taichan, Snack, Billiard" },
   { id:176, name:"Symphony Coffee bar 2", area:"Bukit Raya", rating:4.5, price:"Rp25k–50k", vibes:["Food","WFC Friendly","Cozy"], emoji:"🏆", c1:"#FDE68A", c2:"#D97706", open:8, close:23, menu:"WFC Friendly, Signature, Makanan" },
-  { id:177, name:"Camus Coffee", area:"Pekanbaru Kota", rating:5.0, price:"Rp15k–30k", vibes:["Cozy","Nongkrong","WFC Friendly"], emoji:"☕", c1:"#D6B88A", c2:"#8B5E3C", open:7, close:23, menu:"Kopi, Non-Kopi, Snack" }
+  { id:177, name:"Camus Coffee", area:"Pekanbaru Kota", rating:5.0, price:"Rp15k–30k", vibes:["Cozy","Nongkrong","WFC Friendly"], emoji:"☕", c1:"#D6B88A", c2:"#8B5E3C", open:8, close:23, menu:"Kopi, Non-Kopi, Snack" }
 ];
 
 // Nama area asal (yang tertulis di data cafe) => nama area resmi
