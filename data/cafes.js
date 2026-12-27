@@ -4,10 +4,15 @@
  * "Belum Dicek" = alamat belum cukup jelas untuk menentukan area.
  */
 
-// 3 cafe berlabel "Promote" di urutan atas. Ganti angkanya dengan id cafe, urut dari kiri.
+// Slot "Promote" di urutan atas (total PROMOTE_SLOTS, default 3).
+// - Promote ASLI (berbayar): isi id cafe-nya di PROMOTE_PAID_IDS, urut dari kiri. Labelnya tanpa kata "Sample"
+//   dan tetap tampil sampai id-nya dihapus dari daftar ini.
+// - Slot yang tidak terisi Promote asli diisi Promote "Sample" yang BERGANTI otomatis tiap PROMOTE_ROTATE_DAYS hari.
 // Label "New" otomatis ke cafe dengan id paling besar (yang terakhir ditambahkan).
 // Deskripsi di popup disusun otomatis. Mau tulis sendiri? Tambahkan desc:"..." di data cafenya.
-const PROMOTE_IDS = [167, 20, 75];
+const PROMOTE_PAID_IDS = [];
+const PROMOTE_SLOTS = 3;
+const PROMOTE_ROTATE_DAYS = 3;
 
 // Cafe Partner: diperlakukan seperti Promote (selalu di atas, ada deskripsi dan tombol social),
 // tapi urutannya di bawah Promote. Isi dengan id cafe, urut dari kiri.
