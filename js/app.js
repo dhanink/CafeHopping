@@ -723,14 +723,15 @@ function findNearby(){
     toast(first ? `Terdekat: ${first.name} (${fmtDist(distKm(state.near, first.pos))}) 📍` : "Urut dari yang terdekat 📍");
   }, async err=>{
     btn.disabled = false;
-    if(!err || err.code !== 1){ toast("Lokasi gak ketemu, coba lagi bro 😅"); return; }
+    const dx = ` [kode ${err && err.code}, ${window.isSecureContext ? 'https ok' : 'BUKAN https'}, ${location.host}${window.top !== window.self ? ', iframe' : ''}]`;
+    if(!err || err.code !== 1){ toast("Lokasi gak ketemu, coba lagi bro 😅" + dx); return; }
     // Ditolak: cari tahu apakah browser sudah menyimpan blokir, atau ini browser bawaan aplikasi
     let st = '';
     try{ st = (await navigator.permissions.query({ name:'geolocation' })).state; }catch(e){}
     const inApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)|TikTok|musical_ly/i.test(navigator.userAgent);
-    if(st === 'denied' && !inApp) toast("Lokasi diblokir. Cek izin Lokasi di setelan browser atau HP, lalu coba lagi 🙏");
-    else if(inApp) toast("Browser aplikasi ini gak bisa akses lokasi. Buka lewat browser biasa ya 🙏");
-    else toast("Izin lokasi ditolak. Coba lagi lalu pilih Izinkan 🙏");
+    if(st === 'denied' && !inApp) toast("Lokasi diblokir. Cek izin Lokasi di setelan browser atau HP, lalu coba lagi 🙏" + dx);
+    else if(inApp) toast("Browser aplikasi ini gak bisa akses lokasi. Buka lewat browser biasa ya 🙏" + dx);
+    else toast("Izin lokasi ditolak. Coba lagi lalu pilih Izinkan 🙏" + dx);
   }, { enableHighAccuracy:false, timeout:10000, maximumAge:300000 });
 }
 
