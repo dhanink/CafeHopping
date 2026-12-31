@@ -89,10 +89,12 @@ function daysUntil(h){
   return started || !diffs.length ? 0 : Math.min(...diffs);
 }
 // Sapaan berbeda tiap hari menjelang hari H
+// Teks boleh satu kalimat atau daftar kalimat (dipilih acak tiap halaman dibuka)
+function pickText(t){ return Array.isArray(t) ? t[Math.floor(Math.random() * t.length)] : t; }
 function greetingFor(h){
   const n = daysUntil(h);
-  if(n > 0 && Array.isArray(h.pre)) return h.pre[n - 1] || ((n + ' hari lagi ' + h.name + '!'));
-  return h.greeting;
+  if(n > 0 && Array.isArray(h.pre)) return pickText(h.pre[n - 1]) || ((n + ' hari lagi ' + h.name + '!'));
+  return pickText(h.greeting);
 }
 
 function holidayGreeting(hs){
