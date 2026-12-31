@@ -805,15 +805,28 @@ async function shareJourney(){
   if(!visitedCount()){ toast("Tandai minimal satu cafe dulu ya ✅"); return; }
   try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
   const cv = buildShareCanvas();
-  cv.toBlob(async blob=>{
+  cv.toBlob(blob=>{
     if(!blob){ toast("Gagal bikin gambar 😅"); return; }
+    const url = URL.createObjectURL(blob);
     const file = new File([blob], 'ngopi-yok-progres.png', { type:'image/png' });
-    try{
-      if(navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], text:`Aku sudah ke ${visitedCount()} cafe di Pekanbaru! ☕` }); return; }
-    }catch(e){ if(e && e.name === 'AbortError') return; }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ngopi-yok-progres.png';
-    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
-    toast("Gambar tersimpan, tinggal dipamerkan 📸");
+    const canShareFile = !!(navigator.canShare && navigator.canShare({ files:[file] }));
+    const old = document.getElementById('shareOverlay'); if(old) old.remove();
+    const ov = document.createElement('div');
+    ov.id = 'shareOverlay'; ov.className = 'share-overlay';
+    ov.innerHTML = `<div class="share-box" role="dialog" aria-label="Kartu progres ngopi">
+      <img src="${url}" alt="Kartu progres ngopi kamu" />
+      <p>Tahan gambar lalu pilih Simpan, atau pakai tombol di bawah.</p>
+      <div class="share-btns">
+        <a class="chip" href="${url}" download="ngopi-yok-progres.png">⬇️ Unduh</a>
+        ${canShareFile ? '<button class="chip" type="button" id="shareSend">📤 Bagikan</button>' : ''}
+        <button class="chip" type="button" id="shareClose">Tutup</button>
+      </div></div>`;
+    const close = ()=>{ ov.remove(); URL.revokeObjectURL(url); };
+    ov.addEventListener('click', e=>{ if(e.target === ov) close(); });
+    document.body.appendChild(ov);
+    document.getElementById('shareClose').onclick = close;
+    const send = document.getElementById('shareSend');
+    if(send) send.onclick = async ()=>{ try{ await navigator.share({ files:[file], text:`Aku sudah ke ${visitedCount()} cafe di Pekanbaru! ☕` }); }catch(e){} };
   }, 'image/png');
 }
 
