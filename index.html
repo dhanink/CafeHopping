@@ -31,7 +31,7 @@
 
     <!-- Stylesheet -->
     <meta name="copyright" content="&copy; 2026 dhanink. All rights reserved." />
-    <link rel="stylesheet" href="css/style.css?v=20261231a" />
+    <link rel="stylesheet" href="css/style.css?v=20261231b" />
   </head>
   <body>
     <nav id="navbar">
@@ -106,6 +106,26 @@
     <section class="events" id="jobs" hidden>
       <h2 class="events-head" id="jobsHead" onclick="openInfo('jobs')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openInfo('jobs');}">🍹 Space Behind the Bar <span class="events-toggle" id="jobsToggle" hidden>· <span id="jobsToggleText"></span> ›</span></h2>
       <div class="event-list" id="jobList"></div>
+    </section>
+
+    <section class="journey" id="journey">
+      <div class="journey-card">
+        <div class="journey-top">
+          <div class="journey-text" id="journeyText"></div>
+          <div class="journey-btns">
+            <button class="chip" type="button" data-vis="yes" onclick="setVisFilter('yes')">✅ Sudah</button>
+            <button class="chip" type="button" data-vis="no" onclick="setVisFilter('no')">⬜ Belum</button>
+            <button class="chip" type="button" id="journeyShare" onclick="shareJourney()">📸 Bagikan</button>
+            <button class="chip" type="button" onclick="toggleJourneyBackup()">💾 Cadangan</button>
+          </div>
+        </div>
+        <div class="journey-track"><div class="journey-bar" id="journeyBar"></div></div>
+        <div class="journey-backup" id="journeyBackup" hidden>
+          <p>Data ini tersimpan di browser ini saja. Salin kode untuk pindah HP atau jaga-jaga kalau data browser terhapus.</p>
+          <div class="journey-row"><input type="text" id="journeyCode" readonly aria-label="Kode cadangan" /><button class="chip" type="button" onclick="copyJourneyCode()">📋 Salin</button></div>
+          <div class="journey-row"><input type="text" id="journeyImport" placeholder="Tempel kode NY1-… di sini" autocomplete="off" aria-label="Tempel kode" /><button class="chip" type="button" onclick="importVisited()">⬇️ Pulihkan</button></div>
+        </div>
+      </div>
     </section>
 
     <section class="filters">
@@ -272,6 +292,9 @@
                 <button class="modal-btn btn-fav" id="modalFavBtn" type="button">
                   🤍 Favorit
                 </button>
+                <button class="modal-btn btn-visit" id="modalVisitBtn" type="button">
+                  ☑️ Sudah ke sini?
+                </button>
               </div>
             </div>
             <div id="modalInfoOnly" hidden></div>
@@ -307,10 +330,10 @@
     <div class="toast" id="toast">Mantap! 🎉</div>
 
     <!-- Load Data lalu Load App -->
-    <script src="data/cafes.js?v=20261231a"></script>
-    <script src="data/holidays.js?v=20261231a"></script>
-    <script src="data/events.js?v=20261231a"></script>
-    <script src="data/jobs.js?v=20261231a"></script>
+    <script src="data/cafes.js?v=20261231b"></script>
+    <script src="data/holidays.js?v=20261231b"></script>
+    <script src="data/events.js?v=20261231b"></script>
+    <script src="data/jobs.js?v=20261231b"></script>
     <script>
       document.getElementById("footYear").textContent = new Date().getFullYear();
     </script>

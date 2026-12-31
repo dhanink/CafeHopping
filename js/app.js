@@ -430,10 +430,12 @@ function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
-let state = { area:"Semua", vibe:"Semua", q:"", favs: loadFavs(), near:null };
+let state = { area:"Semua", vibe:"Semua", q:"", favs: loadFavs(), near:null, visited: loadVisited(), vis:"all" };
 
 function loadFavs(){ try{ return new Set(JSON.parse(localStorage.getItem('ngopiyok_favs')||"[]")); }catch(e){ return new Set(); } }
 function saveFavs(){ try{ localStorage.setItem('ngopiyok_favs', JSON.stringify([...state.favs])); }catch(e){} }
+function loadVisited(){ try{ return new Set(JSON.parse(localStorage.getItem('ngopiyok_visited')||"[]")); }catch(e){ return new Set(); } }
+function saveVisited(){ try{ localStorage.setItem('ngopiyok_visited', JSON.stringify([...state.visited])); }catch(e){} }
 
 function buildChips(){
   document.getElementById('areaChips').innerHTML = AREAS.map(a=>
@@ -481,6 +483,7 @@ function renderActiveFilters(){
   if(state.vibe !== 'Semua') items.push({label:'✨ '+escapeHtml(vibeLabel(state.vibe)), type:'vibe'});
   if(state.q) items.push({label:'🔍 "'+escapeHtml(state.q)+'"', type:'q'});
   if(state.near) items.push({label:'📍 Dekat saya', type:'near'});
+  if(state.vis !== 'all') items.push({label: state.vis === 'yes' ? '✅ Sudah dikunjungi' : '⬜ Belum dikunjungi', type:'vis'});
 
   if(items.length === 0){ wrap.innerHTML = ''; wrap.classList.remove('has-items'); return; }
   wrap.classList.add('has-items');
@@ -493,11 +496,12 @@ function clearFilter(type){
   if(type === 'area') state.area = 'Semua';
   if(type === 'vibe') state.vibe = 'Semua';
   if(type === 'near') state.near = null;
+  if(type === 'vis') state.vis = 'all';
   if(type === 'q'){ state.q = ''; document.getElementById('search').value = ''; updateSearchClear(); }
   buildChips(); render();
 }
 function clearAllFilters(){
-  state.area = 'Semua'; state.vibe = 'Semua'; state.q = ''; state.near = null;
+  state.area = 'Semua'; state.vibe = 'Semua'; state.q = ''; state.near = null; state.vis = 'all';
   document.getElementById('search').value = ''; updateSearchClear();
   buildChips(); render();
   toast("Filter direset 🧹");
@@ -640,7 +644,8 @@ function render(){
     const okQ = !q || (fuzzy
       ? fuzzyMatch(normalizeText(c.name), fq)
       : c.name.toLowerCase().includes(q));
-    return okArea && okVibe && okQ;
+    const okVis = state.vis === 'all' || (state.vis === 'yes') === state.visited.has(c.id);
+    return okArea && okVibe && okQ && okVis;
   };
   // Search bar hanya mencari nama cafe (area & vibe lewat filter)
   let list = ORDERED_CAFES.filter(c=>matches(c, false));
@@ -654,6 +659,7 @@ function render(){
   document.getElementById('countCafe').textContent = CAFES.length;
   document.getElementById('countArea').textContent = AREAS.filter(x=>x !== 'Semua' && x !== 'Belum Dicek').length;
   renderActiveFilters();
+  renderJourney();
 
   if(!list.length){
     grid.innerHTML = `<div class="empty"><h3>Yah, kosong 😭</h3><p>Coba ubah filter atau kata kunci pencarianmu, bro.</p></div>`;
@@ -663,6 +669,7 @@ function render(){
   grid.innerHTML = list.map((c,i)=>{
     const open = isOpen(c);
     const fav = state.favs.has(c.id);
+    const vis = state.visited.has(c.id);
     return `
     <article class="card" style="animation-delay:${Math.min(i,20)*35}ms" data-id="${c.id}" onclick="openModal(${c.id})">
       <div class="card-top" style="background:linear-gradient(135deg,${c.c1},${c.c2})">
@@ -674,7 +681,7 @@ function render(){
         ${cardLabel(c.id)}
       </div>
       <div class="card-body">
-        <h3>${c.name}</h3>
+        <h3>${c.name}${vis ? ' <span class="visited-dot" title="Sudah dikunjungi">✅</span>' : ''}</h3>
         <div class="meta">
           <span class="price">${c.price}</span>
           <span>${formatHours(c)}</span>
@@ -687,12 +694,127 @@ function render(){
           </div>
           <div class="card-actions">
             <a class="map-btn" href="${getMapUrl(c)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Lihat di Peta" aria-label="Lihat ${c.name} di peta">🗺️</a>
+            <button class="fav visit ${vis?'on':''}" onclick="toggleVisited(event,${c.id})" title="${vis?'Sudah dikunjungi':'Tandai sudah dikunjungi'}" aria-pressed="${vis}">${vis?'✅':'☑️'}</button>
             <button class="fav ${fav?'on':''}" onclick="toggleFav(event,${c.id})" title="Simpan ke favorit">${fav?'❤️':'🤍'}</button>
           </div>
         </div>
       </div>
     </article>`;
   }).join('');
+}
+
+function visitedCount(){ return CAFES.filter(c=>state.visited.has(c.id)).length; }
+function toggleVisited(e, id){
+  e.stopPropagation();
+  if(state.visited.has(id)){ state.visited.delete(id); toast("Tanda dikunjungi dihapus"); }
+  else {
+    state.visited.add(id);
+    const n = visitedCount();
+    toast(n === 1 ? "Cafe pertama tercatat! ✅ Lanjut hopping 🛵" : `Tercatat! Sudah ${n} cafe ✅`);
+  }
+  saveVisited(); render();
+}
+
+// ---- Perjalanan ngopi: progres, filter, cadangan kode, kartu bagikan ----
+function renderJourney(){
+  const box = document.getElementById('journey');
+  if(!box) return;
+  const total = CAFES.length, n = visitedCount();
+  const pct = total ? Math.round(n * 100 / total) : 0;
+  document.getElementById('journeyText').innerHTML = n
+    ? `Kamu sudah ke <b>${n}</b> dari <b>${total}</b> cafe <span class="journey-pct">${pct}%</span>`
+    : `Tandai cafe yang sudah kamu datangi dengan tombol <b>☑️</b> di kartu cafe`;
+  document.getElementById('journeyBar').style.width = Math.max(n ? 2 : 0, pct) + '%';
+  box.querySelectorAll('[data-vis]').forEach(b=>b.classList.toggle('active', b.dataset.vis === state.vis));
+  document.getElementById('journeyShare').disabled = !n;
+}
+function setVisFilter(v){
+  state.vis = state.vis === v ? 'all' : v;
+  render(); scrollToCafes();
+}
+function toggleJourneyBackup(){
+  const p = document.getElementById('journeyBackup');
+  p.hidden = !p.hidden;
+  if(!p.hidden) document.getElementById('journeyCode').value = exportVisited();
+}
+function exportVisited(){
+  const ids = [...state.visited].filter(id=>CAFES.some(c=>c.id === id)).sort((a, b)=>a - b);
+  return 'NY1-' + ids.map(i=>i.toString(36)).join('.');
+}
+function copyJourneyCode(){
+  const el = document.getElementById('journeyCode');
+  el.value = exportVisited(); el.select();
+  const done = ()=>toast("Kode disalin 📋 Simpan di tempat aman");
+  const fail = ()=>toast("Salin manual ya: tahan kodenya lalu pilih Salin");
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(el.value).then(done, ()=>{ try{ document.execCommand('copy') ? done() : fail(); }catch(e){ fail(); } }); }
+  else { try{ document.execCommand('copy') ? done() : fail(); }catch(e){ fail(); } }
+}
+function importVisited(){
+  const raw = document.getElementById('journeyImport').value.trim();
+  const m = /^NY1-([0-9a-z.]*)$/i.exec(raw);
+  if(!m){ toast("Kode tidak dikenali. Pastikan diawali NY1-"); return; }
+  const valid = new Set(CAFES.map(c=>c.id));
+  const ids = m[1] ? m[1].split('.').map(x=>parseInt(x, 36)).filter(id=>valid.has(id)) : [];
+  if(!ids.length){ toast("Tidak ada cafe valid di kode itu"); return; }
+  const before = visitedCount();
+  ids.forEach(id=>state.visited.add(id));
+  saveVisited(); render();
+  document.getElementById('journeyImport').value = '';
+  document.getElementById('journeyCode').value = exportVisited();
+  toast(`Dipulihkan! +${visitedCount() - before} cafe baru, total ${visitedCount()} ✅`);
+}
+
+// Kartu gambar "progres ngopi" untuk dipamerkan (story / status)
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function buildShareCanvas(){
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d'), F = '"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif';
+  const list = CAFES.filter(c=>state.visited.has(c.id)), n = list.length, total = CAFES.length;
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ffd93d'); g.addColorStop(1, '#ff8fab');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 6;
+  roundRect(ctx, 60, 60, W - 120, H - 120, 44); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#111'; ctx.textAlign = 'center';
+  ctx.font = `800 44px ${F}`; ctx.fillText('☕ Ngopi Yok! Cafe Hopping', W/2, 150);
+  ctx.font = `600 34px ${F}`; ctx.fillStyle = '#555'; ctx.fillText('Perjalanan ngopiku di Pekanbaru', W/2, 205);
+  ctx.fillStyle = '#111'; ctx.font = `800 220px ${F}`; ctx.fillText(String(n), W/2, 440);
+  ctx.font = `700 44px ${F}`; ctx.fillText(`dari ${total} cafe sudah dikunjungi`, W/2, 510);
+  const bx = 150, bw = W - 300, by = 545;
+  ctx.fillStyle = '#eee'; roundRect(ctx, bx, by, bw, 38, 19); ctx.fill(); ctx.lineWidth = 4; ctx.stroke();
+  const fw = Math.max(38, bw * n / total);
+  ctx.fillStyle = '#ff5c8a'; roundRect(ctx, bx, by, fw, 38, 19); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#111'; ctx.font = `800 34px ${F}`; ctx.fillText(Math.round(n * 100 / total) + '%', W/2, 640);
+  // daftar cafe: urut rating tertinggi, maksimal 10
+  const top = list.slice().sort((a, b)=>b.rating - a.rating).slice(0, 10);
+  ctx.textAlign = 'left'; ctx.font = `700 32px ${F}`; ctx.fillStyle = '#111';
+  top.forEach((c, i)=>{
+    const col = i % 2, row = Math.floor(i / 2);
+    let name = c.emoji + ' ' + c.name; while(name.length > 4 && ctx.measureText(name).width > 440) name = name.slice(0, -2).trimEnd() + '…';
+    ctx.fillText(name, 105 + col * 470, 720 + row * 66);
+  });
+  if(n > top.length){ ctx.textAlign = 'center'; ctx.fillStyle = '#555'; ctx.font = `700 32px ${F}`; ctx.fillText(`+ ${n - top.length} cafe lainnya`, W/2, 720 + 5 * 66 + 20); }
+  ctx.textAlign = 'center'; ctx.fillStyle = '#111'; ctx.font = `800 36px ${F}`;
+  ctx.fillText('Yuk ikut cafe hopping 🛵', W/2, H - 170);
+  ctx.font = `700 32px ${F}`; ctx.fillStyle = '#e11d74'; ctx.fillText(location.host || 'ngopi yok', W/2, H - 115);
+  return cv;
+}
+async function shareJourney(){
+  if(!visitedCount()){ toast("Tandai minimal satu cafe dulu ya ✅"); return; }
+  try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
+  const cv = buildShareCanvas();
+  cv.toBlob(async blob=>{
+    if(!blob){ toast("Gagal bikin gambar 😅"); return; }
+    const file = new File([blob], 'ngopi-yok-progres.png', { type:'image/png' });
+    try{
+      if(navigator.canShare && navigator.canShare({ files:[file] })){ await navigator.share({ files:[file], text:`Aku sudah ke ${visitedCount()} cafe di Pekanbaru! ☕` }); return; }
+    }catch(e){ if(e && e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ngopi-yok-progres.png';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    toast("Gambar tersimpan, tinggal dipamerkan 📸");
+  }, 'image/png');
 }
 
 function toggleFav(e, id){
@@ -859,6 +981,11 @@ function openModal(id, pushHistory = true){
     favBtn.classList.toggle('on', nowFav);
     favBtn.innerHTML = nowFav ? '❤️ Tersimpan' : '🤍 Favorit';
   };
+
+  const visBtn = document.getElementById('modalVisitBtn');
+  const paintVis = ()=>{ const v = state.visited.has(cafe.id); visBtn.classList.toggle('on', v); visBtn.innerHTML = v ? '✅ Sudah ke sini' : '☑️ Sudah ke sini?'; };
+  paintVis();
+  visBtn.onclick = (e)=>{ toggleVisited(e, cafe.id); paintVis(); };
 
   showModal({type:'cafe', id}, pushHistory);
 }

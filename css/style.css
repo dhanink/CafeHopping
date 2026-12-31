@@ -2269,3 +2269,23 @@ html[data-pattern="parang"] .chip.active {
   pointer-events: auto;
 }
 .to-top:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+/* ---- Sudah dikunjungi + perjalanan ngopi ---- */
+.fav.visit.on { background: var(--mint); }
+.fav.visit:hover { background: var(--mint); }
+.visited-dot { font-size: 0.85em; white-space: nowrap; }
+.btn-visit { background: var(--card); color: var(--ink); }
+.btn-visit.on { background: var(--mint); color: #111; }
+.journey { max-width: 1200px; margin: 0 auto; padding: 0 5vw 14px; }
+.journey-card { background: var(--card); border: 2px solid var(--ink); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 16px; }
+.journey-top { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.journey-text { font-weight: 600; font-size: 0.95rem; }
+.journey-pct { display: inline-block; margin-left: 6px; padding: 2px 8px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); color: #111; font-weight: 800; font-size: 0.75rem; }
+.journey-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.journey-btns .chip:disabled { opacity: 0.45; cursor: not-allowed; }
+.journey-track { margin-top: 12px; height: 14px; background: rgba(128, 128, 128, 0.2); border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.journey-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--mint), var(--pink)); transition: width 0.5s ease; }
+.journey-backup { margin-top: 12px; font-size: 0.85rem; }
+.journey-backup p { margin: 0 0 8px; opacity: 0.8; }
+.journey-row { display: flex; gap: 8px; margin-top: 8px; }
+.journey-row input { flex: 1; min-width: 0; padding: 9px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.85rem; }
+@media (max-width: 640px) { .journey-btns { width: 100%; } }
