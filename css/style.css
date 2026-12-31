@@ -2295,3 +2295,15 @@ html[data-pattern="parang"] .chip.active {
 .share-box p { margin: 10px 0; font-size: 0.85rem; opacity: 0.8; }
 .share-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .share-btns a.chip { text-decoration: none; }
+/* ikon centang sendiri (seragam di semua perangkat) */
+.ck { width: 1em; height: 1em; display: block; }
+.fav.visit { color: var(--ink); }
+.fav.visit .ck { width: 17px; height: 17px; opacity: 0.35; transition: opacity 0.15s; }
+.fav.visit:hover .ck, .fav.visit.on .ck { opacity: 1; }
+.visited-dot { display: inline-grid; place-items: center; vertical-align: 2px; width: 19px; height: 19px; margin-left: 4px; border: 2px solid var(--ink); border-radius: 50%; background: var(--mint); color: #111; }
+.visited-dot .ck { width: 11px; height: 11px; }
+.btn-visit { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-visit .ck { width: 18px; height: 18px; opacity: 0.4; }
+.btn-visit.on .ck { opacity: 1; }
+.ck-hint { display: inline-grid; place-items: center; vertical-align: -3px; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 50%; background: var(--mint); color: #111; }
+.ck-hint .ck { width: 10px; height: 10px; }

@@ -483,7 +483,7 @@ function renderActiveFilters(){
   if(state.vibe !== 'Semua') items.push({label:'✨ '+escapeHtml(vibeLabel(state.vibe)), type:'vibe'});
   if(state.q) items.push({label:'🔍 "'+escapeHtml(state.q)+'"', type:'q'});
   if(state.near) items.push({label:'📍 Dekat saya', type:'near'});
-  if(state.vis !== 'all') items.push({label: state.vis === 'yes' ? '✅ Sudah dikunjungi' : '⬜ Belum dikunjungi', type:'vis'});
+  if(state.vis !== 'all') items.push({label: state.vis === 'yes' ? '✔ Sudah dikunjungi' : '○ Belum dikunjungi', type:'vis'});
 
   if(items.length === 0){ wrap.innerHTML = ''; wrap.classList.remove('has-items'); return; }
   wrap.classList.add('has-items');
@@ -681,7 +681,7 @@ function render(){
         ${cardLabel(c.id)}
       </div>
       <div class="card-body">
-        <h3>${c.name}${vis ? ' <span class="visited-dot" title="Sudah dikunjungi">✅</span>' : ''}</h3>
+        <h3>${c.name}${vis ? ' <span class="visited-dot" title="Sudah dikunjungi">' + CHECK_SVG + '</span>' : ''}</h3>
         <div class="meta">
           <span class="price">${c.price}</span>
           <span>${formatHours(c)}</span>
@@ -694,7 +694,7 @@ function render(){
           </div>
           <div class="card-actions">
             <a class="map-btn" href="${getMapUrl(c)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Lihat di Peta" aria-label="Lihat ${c.name} di peta">🗺️</a>
-            <button class="fav visit ${vis?'on':''}" onclick="toggleVisited(event,${c.id})" title="${vis?'Sudah dikunjungi':'Tandai sudah dikunjungi'}" aria-pressed="${vis}">${vis?'✅':'☑️'}</button>
+            <button class="fav visit ${vis?'on':''}" onclick="toggleVisited(event,${c.id})" title="${vis?'Sudah dikunjungi':'Tandai sudah dikunjungi'}" aria-pressed="${vis}">${CHECK_SVG}</button>
             <button class="fav ${fav?'on':''}" onclick="toggleFav(event,${c.id})" title="Simpan ke favorit">${fav?'❤️':'🤍'}</button>
           </div>
         </div>
@@ -703,6 +703,7 @@ function render(){
   }).join('');
 }
 
+const CHECK_SVG = '<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function visitedCount(){ return CAFES.filter(c=>state.visited.has(c.id)).length; }
 function toggleVisited(e, id){
   e.stopPropagation();
@@ -710,7 +711,7 @@ function toggleVisited(e, id){
   else {
     state.visited.add(id);
     const n = visitedCount();
-    toast(n === 1 ? "Cafe pertama tercatat! ✅ Lanjut hopping 🛵" : `Tercatat! Sudah ${n} cafe ✅`);
+    toast(n === 1 ? "Cafe pertama tercatat! Lanjut hopping 🛵" : `Tercatat! Sudah ${n} cafe 🎉`);
   }
   saveVisited(); render();
 }
@@ -723,7 +724,7 @@ function renderJourney(){
   const pct = total ? Math.round(n * 100 / total) : 0;
   document.getElementById('journeyText').innerHTML = n
     ? `Kamu sudah ke <b>${n}</b> dari <b>${total}</b> cafe <span class="journey-pct">${pct}%</span>`
-    : `Tandai cafe yang sudah kamu datangi dengan tombol <b>☑️</b> di kartu cafe`;
+    : `Tandai cafe yang sudah kamu datangi dengan tombol <b class="ck-hint">${CHECK_SVG}</b> di kartu cafe`;
   document.getElementById('journeyBar').style.width = Math.max(n ? 2 : 0, pct) + '%';
   box.querySelectorAll('[data-vis]').forEach(b=>b.classList.toggle('active', b.dataset.vis === state.vis));
   document.getElementById('journeyShare').disabled = !n;
@@ -761,7 +762,7 @@ function importVisited(){
   saveVisited(); render();
   document.getElementById('journeyImport').value = '';
   document.getElementById('journeyCode').value = exportVisited();
-  toast(`Dipulihkan! +${visitedCount() - before} cafe baru, total ${visitedCount()} ✅`);
+  toast(`Dipulihkan! +${visitedCount() - before} cafe baru, total ${visitedCount()} 🎉`);
 }
 
 // Kartu gambar "progres ngopi" untuk dipamerkan (story / status)
@@ -802,7 +803,7 @@ function buildShareCanvas(){
   return cv;
 }
 async function shareJourney(){
-  if(!visitedCount()){ toast("Tandai minimal satu cafe dulu ya ✅"); return; }
+  if(!visitedCount()){ toast("Tandai minimal satu cafe dulu ya"); return; }
   try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
   const cv = buildShareCanvas();
   cv.toBlob(blob=>{
@@ -996,7 +997,7 @@ function openModal(id, pushHistory = true){
   };
 
   const visBtn = document.getElementById('modalVisitBtn');
-  const paintVis = ()=>{ const v = state.visited.has(cafe.id); visBtn.classList.toggle('on', v); visBtn.innerHTML = v ? '✅ Sudah ke sini' : '☑️ Sudah ke sini?'; };
+  const paintVis = ()=>{ const v = state.visited.has(cafe.id); visBtn.classList.toggle('on', v); visBtn.innerHTML = CHECK_SVG + (v ? ' Sudah ke sini' : ' Sudah ke sini?'); };
   paintVis();
   visBtn.onclick = (e)=>{ toggleVisited(e, cafe.id); paintVis(); };
 
