@@ -790,7 +790,10 @@ function toggleJourneyBackup(){
 }
 function exportVisited(){
   const ids = [...state.visited].filter(id=>CAFES.some(c=>c.id === id)).sort((a, b)=>a - b);
-  return 'NY1-' + ids.map(i=>i.toString(36)).join('.');
+  let code = 'NY1-' + ids.map(i=>i.toString(36)).join('.');
+  const pin = getPin(), nm = getVisitorName().trim();
+  if(pin || nm) code += '~' + (pin || '') + '~' + encodeURIComponent(nm).replace(/~/g, '%7E');
+  return code;
 }
 function copyJourneyCode(){
   const el = document.getElementById('journeyCode');
@@ -802,14 +805,18 @@ function copyJourneyCode(){
 }
 function importVisited(){
   const raw = document.getElementById('journeyImport').value.trim();
-  const m = /^NY1-([0-9a-z.]*)$/i.exec(raw);
+  const m = /^NY1-([0-9a-z.]*)(?:~(\d*)~([^~]*))?$/i.exec(raw);
   if(!m){ toast("Kode tidak dikenali. Pastikan diawali NY1-"); return; }
   const valid = new Set(CAFES.map(c=>c.id));
   const ids = m[1] ? m[1].split('.').map(x=>parseInt(x, 36)).filter(id=>valid.has(id)) : [];
   if(!ids.length){ toast("Tidak ada cafe valid di kode itu"); return; }
   const before = visitedCount();
+  try{
+    if(m[2]) localStorage.setItem('ngopiyok_pin', m[2]);
+    if(m[3]) setVisitorName(decodeURIComponent(m[3]).slice(0, 24));
+  }catch(e){}
   ids.forEach(id=>state.visited.add(id));
-  saveVisited(); render();
+  saveVisited(); render(); renderAchv();
   document.getElementById('journeyImport').value = '';
   document.getElementById('journeyCode').value = exportVisited();
   toast(`Dipulihkan! +${visitedCount() - before} cafe baru, total ${visitedCount()} 🎉`);
@@ -859,7 +866,7 @@ function buildShareCanvas(name){
   ctx.textAlign = 'left'; ctx.font = `700 32px ${F}`; ctx.fillStyle = '#111';
   top.forEach((c, i)=>{
     const col = i % 2, row = Math.floor(i / 2);
-    let name = c.emoji + ' ' + c.name; while(name.length > 4 && ctx.measureText(name).width > 410) name = name.slice(0, -2).trimEnd() + '…';
+    const w = c.name.trim().split(/\s+/); let name = c.emoji + ' ' + (w.length > 3 ? w.slice(0, 2).join(' ') : c.name); while(name.length > 4 && ctx.measureText(name).width > 410) name = name.slice(0, -2).trimEnd() + '…';
     ctx.fillText(name, 105 + col * 470, 890 + row * 58);
   });
   if(n > top.length){ ctx.textAlign = 'center'; ctx.fillStyle = '#555'; ctx.font = `700 32px ${F}`; ctx.fillText(`+ ${n - top.length} cafe lainnya`, W/2, 890 + 3 * 58 + 62); }
