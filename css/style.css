@@ -2311,3 +2311,5 @@ html[data-pattern="parang"] .chip.active {
 .to-top { color: #111; }
 [data-theme="dark"] .to-top { box-shadow: 3px 3px 0 #000; }
 [data-theme="dark"] .to-top:active { box-shadow: 1px 1px 0 #000; }
+.share-name { display: block; margin-top: 10px; font-size: 0.8rem; font-weight: 700; text-align: left; }
+.share-name input { display: block; width: 100%; margin-top: 4px; padding: 9px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 0.9rem; font-weight: 500; box-sizing: border-box; }

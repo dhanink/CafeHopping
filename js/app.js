@@ -771,7 +771,7 @@ function roundRect(ctx, x, y, w, h, r){
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
-function buildShareCanvas(){
+function buildShareCanvas(name){
   const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d'), F = '"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif';
   const list = CAFES.filter(c=>state.visited.has(c.id)), n = list.length, total = CAFES.length;
@@ -781,7 +781,10 @@ function buildShareCanvas(){
   roundRect(ctx, 60, 60, W - 120, H - 120, 44); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#111'; ctx.textAlign = 'center';
   ctx.font = `800 44px ${F}`; ctx.fillText('☕ Ngopi Yok! Cafe Hopping', W/2, 150);
-  ctx.font = `600 34px ${F}`; ctx.fillStyle = '#555'; ctx.fillText('Perjalanan ngopiku di Pekanbaru', W/2, 205);
+  const who = (name || '').trim();
+  ctx.fillStyle = '#555'; let fs = 34; const sub = who ? `Perjalanan ngopi ${who} di Pekanbaru` : 'Perjalanan ngopiku di Pekanbaru';
+  do { ctx.font = `600 ${fs}px ${F}`; fs -= 2; } while(ctx.measureText(sub).width > W - 220 && fs > 18);
+  ctx.fillText(sub, W/2, 205);
   ctx.fillStyle = '#111'; ctx.font = `800 220px ${F}`; ctx.fillText(String(n), W/2, 440);
   ctx.font = `700 44px ${F}`; ctx.fillText(`dari ${total} cafe sudah dikunjungi`, W/2, 510);
   const bx = 150, bw = W - 300, by = 545;
@@ -794,7 +797,7 @@ function buildShareCanvas(){
   ctx.textAlign = 'left'; ctx.font = `700 32px ${F}`; ctx.fillStyle = '#111';
   top.forEach((c, i)=>{
     const col = i % 2, row = Math.floor(i / 2);
-    let name = c.emoji + ' ' + c.name; while(name.length > 4 && ctx.measureText(name).width > 440) name = name.slice(0, -2).trimEnd() + '…';
+    let name = c.emoji + ' ' + c.name; while(name.length > 4 && ctx.measureText(name).width > 410) name = name.slice(0, -2).trimEnd() + '…';
     ctx.fillText(name, 105 + col * 470, 720 + row * 66);
   });
   if(n > top.length){ ctx.textAlign = 'center'; ctx.fillStyle = '#555'; ctx.font = `700 32px ${F}`; ctx.fillText(`+ ${n - top.length} cafe lainnya`, W/2, 720 + 5 * 66 + 20); }
@@ -803,33 +806,44 @@ function buildShareCanvas(){
   ctx.font = `700 32px ${F}`; ctx.fillStyle = '#e11d74'; ctx.fillText(location.host || 'ngopi yok', W/2, H - 115);
   return cv;
 }
+function getVisitorName(){ try{ return localStorage.getItem('ngopiyok_name') || ''; }catch(e){ return ''; } }
+function setVisitorName(v){ try{ localStorage.setItem('ngopiyok_name', v); }catch(e){} }
 async function shareJourney(){
   if(!visitedCount()){ toast("Tandai minimal satu cafe dulu ya"); return; }
   try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
-  const cv = buildShareCanvas();
-  cv.toBlob(blob=>{
-    if(!blob){ toast("Gagal bikin gambar 😅"); return; }
-    const url = URL.createObjectURL(blob);
-    const file = new File([blob], 'ngopi-yok-progres.png', { type:'image/png' });
-    const canShareFile = !!(navigator.canShare && navigator.canShare({ files:[file] }));
-    const old = document.getElementById('shareOverlay'); if(old) old.remove();
-    const ov = document.createElement('div');
-    ov.id = 'shareOverlay'; ov.className = 'share-overlay';
-    ov.innerHTML = `<div class="share-box" role="dialog" aria-label="Kartu progres ngopi">
-      <img src="${url}" alt="Kartu progres ngopi kamu" />
-      <p>Tahan gambar lalu pilih Simpan, atau pakai tombol di bawah.</p>
-      <div class="share-btns">
-        <a class="chip" href="${url}" download="ngopi-yok-progres.png">⬇️ Unduh</a>
-        ${canShareFile ? '<button class="chip" type="button" id="shareSend">📤 Bagikan</button>' : ''}
-        <button class="chip" type="button" id="shareClose">Tutup</button>
-      </div></div>`;
-    const close = ()=>{ ov.remove(); URL.revokeObjectURL(url); };
-    ov.addEventListener('click', e=>{ if(e.target === ov) close(); });
-    document.body.appendChild(ov);
-    document.getElementById('shareClose').onclick = close;
-    const send = document.getElementById('shareSend');
-    if(send) send.onclick = async ()=>{ try{ await navigator.share({ files:[file], text:`Aku sudah ke ${visitedCount()} cafe di Pekanbaru! ☕` }); }catch(e){} };
-  }, 'image/png');
+  const old = document.getElementById('shareOverlay'); if(old) old.remove();
+  let url = '', file = null;
+  const ov = document.createElement('div');
+  ov.id = 'shareOverlay'; ov.className = 'share-overlay';
+  ov.innerHTML = `<div class="share-box" role="dialog" aria-label="Kartu progres ngopi">
+    <img id="shareImg" alt="Kartu progres ngopi kamu" />
+    <label class="share-name">Nama di kartu <input type="text" id="shareName" maxlength="24" placeholder="Nama atau @username (boleh kosong)" autocomplete="off" /></label>
+    <p>Tahan gambar lalu pilih Simpan, atau pakai tombol di bawah.</p>
+    <div class="share-btns">
+      <a class="chip" id="shareDl" href="#" download="ngopi-yok-progres.png">⬇️ Unduh</a>
+      <button class="chip" type="button" id="shareSend" hidden>📤 Bagikan</button>
+      <button class="chip" type="button" id="shareClose">Tutup</button>
+    </div></div>`;
+  document.body.appendChild(ov);
+  const img = ov.querySelector('#shareImg'), inp = ov.querySelector('#shareName'), dl = ov.querySelector('#shareDl'), send = ov.querySelector('#shareSend');
+  inp.value = getVisitorName();
+  const draw = ()=>{
+    buildShareCanvas(inp.value).toBlob(blob=>{
+      if(!blob || !document.body.contains(ov)) return;
+      if(url) URL.revokeObjectURL(url);
+      url = URL.createObjectURL(blob);
+      file = new File([blob], 'ngopi-yok-progres.png', { type:'image/png' });
+      img.src = url; dl.href = url;
+      send.hidden = !(navigator.canShare && navigator.canShare({ files:[file] }));
+    }, 'image/png');
+  };
+  let t = null;
+  inp.addEventListener('input', ()=>{ setVisitorName(inp.value.trim()); clearTimeout(t); t = setTimeout(draw, 200); });
+  const close = ()=>{ ov.remove(); if(url) URL.revokeObjectURL(url); };
+  ov.addEventListener('click', e=>{ if(e.target === ov) close(); });
+  ov.querySelector('#shareClose').onclick = close;
+  send.onclick = async ()=>{ try{ await navigator.share({ files:[file], text:`Aku sudah ke ${visitedCount()} cafe di Pekanbaru! ☕` }); }catch(e){} };
+  draw();
 }
 
 function toggleFav(e, id){
