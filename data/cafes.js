@@ -33,7 +33,7 @@ const REAL_LABEL_IDS = [176];
 // (tidak bergantung angka id, karena id kosong bisa terpakai cafe baru).
 // Yang dipakai hanya NEW_POOL_SIZE id pertama. Cafe di area Duri tidak pernah dapat label New
 // (cafenya sudah lama, hanya baru didata), jadi otomatis dilewati.
-const NEW_CAFE_IDS = [183, 182, 181, 180, 179, 178, 177, 176, 162, 145, 168, 44, 79];
+const NEW_CAFE_IDS = [184, 183, 182, 181, 180, 179, 178, 177, 176, 162, 145, 168, 44, 79];
 const NEW_POOL_SIZE = 15;
 
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
@@ -253,7 +253,8 @@ const CAFES = [
   { id:180, name:"Kala Bersua Coffee", area:"Payung Sekaki", rating:4.1, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","WFC Friendly"], emoji:"☕", c1:"#E7E5E4", c2:"#78716C", open:10, close:23, menu:"Kopi, Makanan, Snack" },
   { id:181, name:"KAMARIE Coffee & Eatery", area:"Marpoyan Damai", rating:4.5, price:"Rp15k–40k", vibes:["Cozy","WFC Friendly","Nongkrong","Aesthetic"], emoji:"🍋", c1:"#FEF3C7", c2:"#65A30D", open:10, close:22, menu:"Kopi Gayo, Lime Mojito Coffee, Matcha Velvet, Donat, Nasi & Ayam", placeId:"ChIJ9xovCACv1TERi-oxzbdkCd0", warn:"Area indoor non-smoking, outdoor smoking" },
   { id:182, name:"Sehasta Specialty Coffee", area:"Marpoyan Damai", rating:4.5, price:"Rp25k–60k", vibes:["Aesthetic","Cozy","Nongkrong","Family"], emoji:"🫖", c1:"#FCE7F3", c2:"#9F1239", open:8, close:22, menu:"Specialty Coffee, Kombucha, Teh Bunga Mawar, Pastry & Croissant, Nasi Goreng", placeId:"ChIJvUeXYxqv1TER67zLb7rtkNY" },
-  { id:183, name:"Basua Coffee", area:"Marpoyan Damai", rating:4.4, price:"Rp15k–35k", vibes:["Nongkrong","Outdoor","Late Night","Budget Friendly"], emoji:"🥛", c1:"#E7E5E4", c2:"#57534E", open:15, close:4, menu:"White Basua, Caramel Latte, Dimsum Udang", placeId:"ChIJFzdrsA2v1TERqkQqd7RD2IM", warn:"Banyak pengunjung merokok • Parkir di bahu jalan" }
+  { id:183, name:"Basua Coffee", area:"Marpoyan Damai", rating:4.4, price:"Rp15k–35k", vibes:["Nongkrong","Outdoor","Late Night","Budget Friendly"], emoji:"🥛", c1:"#E7E5E4", c2:"#57534E", open:15, close:4, menu:"White Basua, Caramel Latte, Dimsum Udang", placeId:"ChIJFzdrsA2v1TERqkQqd7RD2IM", warn:"Banyak pengunjung merokok • Parkir di bahu jalan" },
+  { id:184, name:"DaaZ Coffee & Resto", area:"Marpoyan Damai", rating:4.3, price:"Rp15k–35k", vibes:["Cozy","Nongkrong","Family","Budget Friendly"], emoji:"🍜", c1:"#FED7AA", c2:"#9A3412", open:8, close:23, menu:"Kopi, Mie Goreng, Makanan, Minuman", placeId:"ChIJx3Z-8rup1TERWW5sRdmUqMA", warn:"Tempat tidak terlalu luas" }
 ];
 
 // Nama area asal (yang tertulis di data cafe) => nama area resmi
@@ -498,7 +499,8 @@ const COORDS = {
   180:[0.52122,101.42248],
   181:[0.4854967,101.4367023],
   182:[0.480654,101.442238],
-  183:[0.4814543,101.4363224]
+  183:[0.4814543,101.4363224],
+  184:[0.4785404,101.4302505]
 };
 CAFES.forEach(c=>{ const p = COORDS[c.id]; if(p) c.pos = p; });
 
