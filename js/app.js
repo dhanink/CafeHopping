@@ -710,8 +710,11 @@ function toggleVisited(e, id){
   e.stopPropagation();
   if(state.visited.has(id)){ state.visited.delete(id); toast("Tanda dikunjungi dihapus"); }
   else {
+    const before = visitTitle(visitedCount()).cur;
     state.visited.add(id);
     const n = visitedCount();
+    const after = visitTitle(n).cur;
+    if(after && after !== before){ try{ localStorage.setItem('ngopiyok_pin', String(after.at)); }catch(e){} setTimeout(()=>showAchvPop(after), 600); }
     toast(n === 1 ? "Cafe pertama tercatat! Lanjut hopping 🛵" : `Tercatat! Sudah ${n} cafe 🎉`);
   }
   saveVisited(); render();
@@ -724,6 +727,39 @@ const VISIT_TITLES = [
   {at:40,name:'Sepuh Kopi',emoji:'🧙'},{at:60,name:'Raja Nongkrong',emoji:'👑'},{at:90,name:'Sultan Kopi Pekanbaru',emoji:'💎'},{at:130,name:'GOAT Cafe Hopping',emoji:'🐐'}
 ];
 function visitTitle(n){ let cur=null,next=null; for(const t of VISIT_TITLES){ if(n>=t.at) cur=t; else {next=t;break;} } return {cur,next}; }
+function getPin(){ try{ return parseInt(localStorage.getItem('ngopiyok_pin'),10) || 0; }catch(e){ return 0; } }
+function pinnedTitle(n){
+  const p = getPin(), t = VISIT_TITLES.find(x=>x.at === p);
+  return (t && n >= t.at) ? t : visitTitle(n).cur;
+}
+function pinTitle(at){
+  const n = visitedCount(), t = VISIT_TITLES.find(x=>x.at === at);
+  if(!t || n < t.at){ toast('Masih terkunci, kunjungi ' + (t ? t.at : '') + ' cafe dulu ya 🔒'); return; }
+  try{ localStorage.setItem('ngopiyok_pin', String(at)); }catch(e){}
+  renderJourney(); toast(`${t.emoji} ${t.name} disematkan di namamu`);
+}
+function toggleAchv(){ const p = document.getElementById('achvPanel'); p.hidden = !p.hidden; if(!p.hidden) renderAchv(); }
+function setAchvName(v){ setVisitorName(v); renderJourney(); }
+function renderAchv(){
+  const n = visitedCount(), pin = pinnedTitle(n), box = document.getElementById('achvGrid');
+  if(!box) return;
+  box.innerHTML = VISIT_TITLES.map(t=>{
+    const ok = n >= t.at, on = ok && pin && pin.at === t.at;
+    return `<button type="button" class="achv${ok ? ' got' : ''}${on ? ' pinned' : ''}" onclick="pinTitle(${t.at})" aria-label="${t.name}${ok ? '' : ' (terkunci)'}">
+      <span class="achv-ic">${ok ? t.emoji : '🔒'}</span><span class="achv-nm">${ok ? t.name : '???'}</span>
+      <span class="achv-sub">${on ? '📌 Disematkan' : ok ? 'Tap untuk sematkan' : t.at + ' cafe'}</span></button>`;
+  }).join('');
+  const nm = document.getElementById('achvName'); if(nm && document.activeElement !== nm) nm.value = getVisitorName();
+  const c = document.getElementById('achvCount'); if(c) c.textContent = VISIT_TITLES.filter(t=>n >= t.at).length + '/' + VISIT_TITLES.length;
+}
+function showAchvPop(t){
+  const old = document.getElementById('achvPop'); if(old) old.remove();
+  const el = document.createElement('div'); el.id = 'achvPop'; el.className = 'achv-pop'; el.setAttribute('role','status');
+  el.innerHTML = `<div class="achv-pop-ic">${t.emoji}</div><div><div class="achv-pop-k">🏆 Achievement terbuka!</div><div class="achv-pop-n">${t.name}</div>
+    <button type="button" class="chip" onclick="pinTitle(${t.at});this.closest('.achv-pop').remove()">📌 Sematkan di namaku</button></div>`;
+  document.body.appendChild(el);
+  setTimeout(()=>{ if(el.isConnected) el.remove(); }, 7000);
+}
 function renderJourney(){
   const box = document.getElementById('journey');
   if(!box) return;
@@ -732,11 +768,13 @@ function renderJourney(){
   document.getElementById('journeyText').innerHTML = n
     ? `Kamu sudah ke <b>${n}</b> dari <b>${total}</b> cafe <span class="journey-pct">${pct}%</span>`
     : `Tandai cafe yang sudah kamu datangi dengan tombol <b class="ck-hint">${CHECK_SVG}</b> di kartu cafe`;
-  const tt = visitTitle(n), tl = document.getElementById('journeyTitle');
+  const tt = visitTitle(n), pin = pinnedTitle(n), tl = document.getElementById('journeyTitle');
   if(tl){
     tl.hidden = !n;
-    if(n && tt.cur) tl.innerHTML = `<span class="journey-badge">${tt.cur.emoji} ${tt.cur.name}</span> <span class="journey-next">${tt.next ? (tt.next.at - n) + ' cafe lagi jadi ' + tt.next.emoji + ' ' + tt.next.name : 'Gelar tertinggi, respect! 🫡'}</span>`;
+    const who = getVisitorName().trim().replace(/[<>&"]/g, '');
+    if(n && pin) tl.innerHTML = (who ? `<span class="journey-who">${who}</span>` : '') + `<span class="journey-badge">${pin.emoji} ${pin.name}</span> <span class="journey-next">${tt.next ? (tt.next.at - n) + ' cafe lagi buka ' + tt.next.emoji + ' ' + tt.next.name : 'Semua achievement terbuka, respect! 🫡'}</span>`;
   }
+  renderAchv();
   document.getElementById('journeyBar').style.width = Math.max(n ? 2 : 0, pct) + '%';
   box.querySelectorAll('[data-vis]').forEach(b=>b.classList.toggle('active', b.dataset.vis === state.vis));
   document.getElementById('journeyShare').disabled = !n;
@@ -803,22 +841,28 @@ function buildShareCanvas(name){
   const fw = Math.max(38, bw * n / total);
   ctx.fillStyle = '#ff5c8a'; roundRect(ctx, bx, by, fw, 38, 19); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#111'; ctx.font = `800 34px ${F}`; ctx.fillText(Math.round(n * 100 / total) + '%', W/2, 640);
-  const tt = visitTitle(n).cur;
+  const tt = pinnedTitle(n);
   if(tt){
     const label = tt.emoji + ' ' + tt.name; ctx.font = `800 40px ${F}`;
     const pw = Math.min(W - 200, ctx.measureText(label).width + 70), px = (W - pw) / 2;
     ctx.fillStyle = '#ffd93d'; ctx.strokeStyle = '#111'; ctx.lineWidth = 4; roundRect(ctx, px, 672, pw, 72, 36); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#111'; ctx.fillText(label, W/2, 722);
   }
-  // daftar cafe: urut rating tertinggi, maksimal 10
-  const top = list.slice().sort((a, b)=>b.rating - a.rating).slice(0, 10);
+  // rak achievement
+  const sw = 86, sx = (W - sw * VISIT_TITLES.length) / 2 + sw / 2; ctx.font = `44px ${F}`;
+  VISIT_TITLES.forEach((t, i)=>{ ctx.globalAlpha = n >= t.at ? 1 : 0.18; ctx.fillText(n >= t.at ? t.emoji : '🔒', sx + i * sw, 800); });
+  ctx.globalAlpha = 1; ctx.fillStyle = '#777'; ctx.font = `700 24px ${F}`;
+  ctx.fillText(`${VISIT_TITLES.filter(t=>n >= t.at).length}/${VISIT_TITLES.length} achievement terbuka`, W/2, 842);
+  ctx.fillStyle = '#111';
+  // daftar cafe: urut rating tertinggi, maksimal 8
+  const top = list.slice().sort((a, b)=>b.rating - a.rating).slice(0, 8);
   ctx.textAlign = 'left'; ctx.font = `700 32px ${F}`; ctx.fillStyle = '#111';
   top.forEach((c, i)=>{
     const col = i % 2, row = Math.floor(i / 2);
     let name = c.emoji + ' ' + c.name; while(name.length > 4 && ctx.measureText(name).width > 410) name = name.slice(0, -2).trimEnd() + '…';
-    ctx.fillText(name, 105 + col * 470, 800 + row * 62);
+    ctx.fillText(name, 105 + col * 470, 890 + row * 58);
   });
-  if(n > top.length){ ctx.textAlign = 'center'; ctx.fillStyle = '#555'; ctx.font = `700 32px ${F}`; ctx.fillText(`+ ${n - top.length} cafe lainnya`, W/2, 800 + 5 * 62 + 10); }
+  if(n > top.length){ ctx.textAlign = 'center'; ctx.fillStyle = '#555'; ctx.font = `700 32px ${F}`; ctx.fillText(`+ ${n - top.length} cafe lainnya`, W/2, 890 + 3 * 58 + 62); }
   ctx.textAlign = 'center'; ctx.fillStyle = '#111'; ctx.font = `800 36px ${F}`;
   ctx.fillText('Yuk ikut cafe hopping 🛵', W/2, H - 170);
   ctx.font = `700 32px ${F}`; ctx.fillStyle = '#e11d74'; ctx.fillText(location.host || 'ngopi yok', W/2, H - 115);

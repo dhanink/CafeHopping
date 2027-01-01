@@ -44,7 +44,7 @@
 
     <!-- Stylesheet -->
     <meta name="copyright" content="&copy; 2026 dhanink. All rights reserved." />
-    <link rel="stylesheet" href="css/style.css?v=20270102d" />
+    <link rel="stylesheet" href="css/style.css?v=20270102e" />
   </head>
   <body>
     <nav id="navbar">
@@ -130,10 +130,15 @@
             <button class="chip" type="button" data-vis="yes" onclick="setVisFilter('yes')">✔ Sudah</button>
             <button class="chip" type="button" data-vis="no" onclick="setVisFilter('no')">○ Belum</button>
             <button class="chip" type="button" id="journeyShare" onclick="shareJourney()">📸 Bagikan</button>
+            <button class="chip" type="button" onclick="toggleAchv()">🏆 Achievement <b id="achvCount">0/10</b></button>
             <button class="chip" type="button" onclick="toggleJourneyBackup()">💾 Cadangan</button>
           </div>
         </div>
         <div class="journey-track"><div class="journey-bar" id="journeyBar"></div></div>
+        <div class="achv-panel" id="achvPanel" hidden>
+          <label class="share-name">Nama / username kamu <input type="text" id="achvName" maxlength="24" placeholder="@username (boleh kosong)" autocomplete="off" oninput="setAchvName(this.value)" /></label>
+          <div class="achv-grid" id="achvGrid"></div>
+        </div>
         <div class="journey-backup" id="journeyBackup" hidden>
           <p>Data ini tersimpan di browser ini saja. Salin kode untuk pindah HP atau jaga-jaga kalau data browser terhapus.</p>
           <div class="journey-row"><input type="text" id="journeyCode" readonly aria-label="Kode cadangan" /><button class="chip" type="button" onclick="copyJourneyCode()">📋 Salin</button></div>
@@ -344,10 +349,10 @@
     <div class="toast" id="toast">Mantap! 🎉</div>
 
     <!-- Load Data lalu Load App -->
-    <script src="data/cafes.js?v=20270102d"></script>
-    <script src="data/holidays.js?v=20270102d"></script>
-    <script src="data/events.js?v=20270102d"></script>
-    <script src="data/jobs.js?v=20270102d"></script>
+    <script src="data/cafes.js?v=20270102e"></script>
+    <script src="data/holidays.js?v=20270102e"></script>
+    <script src="data/events.js?v=20270102e"></script>
+    <script src="data/jobs.js?v=20270102e"></script>
     <script>
       document.getElementById("footYear").textContent = new Date().getFullYear();
     </script>
