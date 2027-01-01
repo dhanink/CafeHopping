@@ -512,8 +512,9 @@ function getMapUrl(cafe){
   if(cafe.placeId){
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cafe.name)}&query_place_id=${encodeURIComponent(cafe.placeId)}`;
   }
-  if(cafe.lat && cafe.lng){
-    return `https://www.google.com/maps/search/?api=1&query=${cafe.lat},${cafe.lng}`;
+  const ll = cafe.pos || (cafe.lat && cafe.lng ? [cafe.lat, cafe.lng] : null);
+  if(ll){
+    return `https://www.google.com/maps/search/?api=1&query=${ll[0]},${ll[1]}`;
   }
   const kel = (cafe.kelurahan || '').trim();
   const area = (cafe.area || '').trim();
