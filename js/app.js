@@ -718,6 +718,12 @@ function toggleVisited(e, id){
 }
 
 // ---- Perjalanan ngopi: progres, filter, cadangan kode, kartu bagikan ----
+const VISIT_TITLES = [
+  {at:1,name:'Newbie Ngopi',emoji:'🐣'},{at:3,name:'Mulai Healing Kopi',emoji:'🌱'},{at:6,name:'Anak Nongkrong',emoji:'🛋️'},
+  {at:10,name:'Kopi Enjoyer',emoji:'😎'},{at:15,name:'Cafe Hopper Sejati',emoji:'🛵'},{at:25,name:'Penghuni Tetap Cafe',emoji:'🏠'},
+  {at:40,name:'Sepuh Kopi',emoji:'🧙'},{at:60,name:'Raja Nongkrong',emoji:'👑'},{at:90,name:'Sultan Kopi Pekanbaru',emoji:'💎'},{at:130,name:'GOAT Cafe Hopping',emoji:'🐐'}
+];
+function visitTitle(n){ let cur=null,next=null; for(const t of VISIT_TITLES){ if(n>=t.at) cur=t; else {next=t;break;} } return {cur,next}; }
 function renderJourney(){
   const box = document.getElementById('journey');
   if(!box) return;
@@ -726,6 +732,11 @@ function renderJourney(){
   document.getElementById('journeyText').innerHTML = n
     ? `Kamu sudah ke <b>${n}</b> dari <b>${total}</b> cafe <span class="journey-pct">${pct}%</span>`
     : `Tandai cafe yang sudah kamu datangi dengan tombol <b class="ck-hint">${CHECK_SVG}</b> di kartu cafe`;
+  const tt = visitTitle(n), tl = document.getElementById('journeyTitle');
+  if(tl){
+    tl.hidden = !n;
+    if(n && tt.cur) tl.innerHTML = `<span class="journey-badge">${tt.cur.emoji} ${tt.cur.name}</span> <span class="journey-next">${tt.next ? (tt.next.at - n) + ' cafe lagi jadi ' + tt.next.emoji + ' ' + tt.next.name : 'Gelar tertinggi, respect! 🫡'}</span>`;
+  }
   document.getElementById('journeyBar').style.width = Math.max(n ? 2 : 0, pct) + '%';
   box.querySelectorAll('[data-vis]').forEach(b=>b.classList.toggle('active', b.dataset.vis === state.vis));
   document.getElementById('journeyShare').disabled = !n;
@@ -792,15 +803,22 @@ function buildShareCanvas(name){
   const fw = Math.max(38, bw * n / total);
   ctx.fillStyle = '#ff5c8a'; roundRect(ctx, bx, by, fw, 38, 19); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#111'; ctx.font = `800 34px ${F}`; ctx.fillText(Math.round(n * 100 / total) + '%', W/2, 640);
+  const tt = visitTitle(n).cur;
+  if(tt){
+    const label = tt.emoji + ' ' + tt.name; ctx.font = `800 40px ${F}`;
+    const pw = Math.min(W - 200, ctx.measureText(label).width + 70), px = (W - pw) / 2;
+    ctx.fillStyle = '#ffd93d'; ctx.strokeStyle = '#111'; ctx.lineWidth = 4; roundRect(ctx, px, 672, pw, 72, 36); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#111'; ctx.fillText(label, W/2, 722);
+  }
   // daftar cafe: urut rating tertinggi, maksimal 10
   const top = list.slice().sort((a, b)=>b.rating - a.rating).slice(0, 10);
   ctx.textAlign = 'left'; ctx.font = `700 32px ${F}`; ctx.fillStyle = '#111';
   top.forEach((c, i)=>{
     const col = i % 2, row = Math.floor(i / 2);
     let name = c.emoji + ' ' + c.name; while(name.length > 4 && ctx.measureText(name).width > 410) name = name.slice(0, -2).trimEnd() + '…';
-    ctx.fillText(name, 105 + col * 470, 720 + row * 66);
+    ctx.fillText(name, 105 + col * 470, 800 + row * 62);
   });
-  if(n > top.length){ ctx.textAlign = 'center'; ctx.fillStyle = '#555'; ctx.font = `700 32px ${F}`; ctx.fillText(`+ ${n - top.length} cafe lainnya`, W/2, 720 + 5 * 66 + 20); }
+  if(n > top.length){ ctx.textAlign = 'center'; ctx.fillStyle = '#555'; ctx.font = `700 32px ${F}`; ctx.fillText(`+ ${n - top.length} cafe lainnya`, W/2, 800 + 5 * 62 + 10); }
   ctx.textAlign = 'center'; ctx.fillStyle = '#111'; ctx.font = `800 36px ${F}`;
   ctx.fillText('Yuk ikut cafe hopping 🛵', W/2, H - 170);
   ctx.font = `700 32px ${F}`; ctx.fillStyle = '#e11d74'; ctx.fillText(location.host || 'ngopi yok', W/2, H - 115);

@@ -2279,6 +2279,9 @@ html[data-pattern="parang"] .chip.active {
 .journey-card { background: var(--card); border: 2px solid var(--ink); border-radius: 20px; box-shadow: var(--shadow); padding: 14px 16px; }
 .journey-top { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .journey-text { font-weight: 600; font-size: 0.95rem; }
+.journey-title { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.journey-badge { display: inline-block; padding: 3px 12px; border: 2px solid var(--ink); border-radius: 999px; background: #ff8fab; color: #111; font-weight: 800; font-size: 0.82rem; }
+.journey-next { font-size: 0.75rem; opacity: .75; font-weight: 600; }
 .journey-pct { display: inline-block; margin-left: 6px; padding: 2px 8px; border: 2px solid var(--ink); border-radius: 999px; background: var(--yellow); color: #111; font-weight: 800; font-size: 0.75rem; }
 .journey-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .journey-btns .chip:disabled { opacity: 0.45; cursor: not-allowed; }
