@@ -33,7 +33,7 @@ const REAL_LABEL_IDS = [176];
 // (tidak bergantung angka id, karena id kosong bisa terpakai cafe baru).
 // Yang dipakai hanya NEW_POOL_SIZE id pertama. Cafe di area Duri tidak pernah dapat label New
 // (cafenya sudah lama, hanya baru didata), jadi otomatis dilewati.
-const NEW_CAFE_IDS = [187, 186, 185, 184, 183, 182, 181, 180, 179, 178, 177, 176, 162, 145, 168, 44, 79];
+const NEW_CAFE_IDS = [188, 187, 186, 185, 184, 183, 182, 181, 180, 179, 178, 177, 176, 162, 145, 168, 44, 79];
 const NEW_POOL_SIZE = 15;
 
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
@@ -257,7 +257,8 @@ const CAFES = [
   { id:184, name:"DaaZ Coffee & Resto", area:"Marpoyan Damai", rating:4.3, price:"Rp15k–35k", vibes:["Cozy","Nongkrong","Family","Budget Friendly"], emoji:"🍜", c1:"#FED7AA", c2:"#9A3412", open:8, close:23, menu:"Kopi, Mie Goreng, Makanan, Minuman", placeId:"ChIJx3Z-8rup1TERWW5sRdmUqMA", warn:"Tempat tidak terlalu luas" },
   { id:185, name:"Savour Coffee", area:"Sukajadi", rating:3.8, price:"Rp15k–35k", vibes:["WFC Friendly","Cozy","Nongkrong","Budget Friendly"], emoji:"🍗", c1:"#FDE68A", c2:"#92400E", open:10, close:23, menu:"Kopi, Chicken Wings, Snack, Minuman", placeId:"ChIJXa2wbACr1TERo8xlIH2VpDU" },
   { id:186, name:"Ampalu Kopi", area:"Binawidya", rating:4.9, price:"Rp15k–35k", vibes:["Nongkrong","Late Night","Budget Friendly","Cozy"], emoji:"🍮", c1:"#FDE68A", c2:"#B45309", open:9, close:3, menu:"Butterscotch, Kopi, Minuman, Snack", placeId:"ChIJfwpQN3Op1TERiJijGAVe7zQ" },
-  { id:187, name:"RUTEE KOPI", area:"Payung Sekaki", rating:4.3, price:"Rp20k–50k", vibes:["Aesthetic","Cozy","WFC Friendly","Live Music"], emoji:"🎤", c1:"#DDD6FE", c2:"#5B21B6", open:8, close:24, menu:"Kopi, Makanan, Minuman", placeId:"ChIJU0lRTACp1TERIsDSkri8bRw", warn:"Ada karaoke & live music, bisa cukup bising" }
+  { id:187, name:"RUTEE KOPI", area:"Payung Sekaki", rating:4.3, price:"Rp20k–50k", vibes:["Aesthetic","Cozy","WFC Friendly","Live Music"], emoji:"🎤", c1:"#DDD6FE", c2:"#5B21B6", open:8, close:24, menu:"Kopi, Makanan, Minuman", placeId:"ChIJU0lRTACp1TERIsDSkri8bRw", warn:"Ada karaoke & live music, bisa cukup bising" },
+  { id:188, name:"Langit Biru Coffee & Eatery", area:"Sail", rating:4.4, price:"Rp15k–40k", vibes:["WFC Friendly","Cozy","Nongkrong","Budget Friendly"], emoji:"🌤️", c1:"#BAE6FD", c2:"#0369A1", open:8, close:23, menu:"Kopi Susu Salted Caramel, Butterscotch, Dimsum Ayam, Nasi Goreng, Fettuccine, Waffle", placeId:"ChIJK6CpfUWt1TERoUsNQuaCJRU" }
 ];
 
 // Nama area asal (yang tertulis di data cafe) => nama area resmi
@@ -506,7 +507,8 @@ const COORDS = {
   184:[0.4785404,101.4302505],
   185:[0.5154312,101.4324105],
   186:[0.4806844,101.3756913],
-  187:[0.5128316,101.4199072]
+  187:[0.5128316,101.4199072],
+  188:[0.5171415,101.4650848]
 };
 CAFES.forEach(c=>{ const p = COORDS[c.id]; if(p) c.pos = p; });
 
