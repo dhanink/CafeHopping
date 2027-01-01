@@ -760,21 +760,27 @@ function showAchvPop(t){
   document.body.appendChild(el);
   setTimeout(()=>{ if(el.isConnected) el.remove(); }, 7000);
 }
+let journeyOpen = false;
+function toggleJourneyMore(){ journeyOpen = !journeyOpen; renderJourney(); }
 function renderJourney(){
   const box = document.getElementById('journey');
   if(!box) return;
   const total = CAFES.length, n = visitedCount();
   const pct = total ? Math.round(n * 100 / total) : 0;
   document.getElementById('journeyText').innerHTML = n
-    ? `Kamu sudah ke <b>${n}</b> dari <b>${total}</b> cafe <span class="journey-pct">${pct}%</span>`
+    ? `<b>${n}</b>/<b>${total}</b> cafe <span class="journey-pct">${pct}%</span>`
     : `Tandai cafe yang sudah kamu datangi dengan tombol <b class="ck-hint">${CHECK_SVG}</b> di kartu cafe`;
   const tt = visitTitle(n), pin = pinnedTitle(n), tl = document.getElementById('journeyTitle');
   if(tl){
     tl.hidden = !n;
     const who = getVisitorName().trim().replace(/[<>&"]/g, '');
-    if(n && pin) tl.innerHTML = (who ? `<span class="journey-who">${who}</span>` : '') + `<span class="journey-badge">${pin.emoji} ${pin.name}</span> <span class="journey-next">${tt.next ? (tt.next.at - n) + ' cafe lagi buka ' + tt.next.emoji + ' ' + tt.next.name : 'Semua achievement terbuka, respect! 🫡'}</span>`;
+    if(n && pin) tl.innerHTML = `<span class="journey-badge">${pin.emoji} ${pin.name}</span>`;
+    const nx = document.getElementById('journeyNext');
+    if(nx) nx.innerHTML = n ? ((who ? `<b>${who}</b> · ` : '') + (tt.next ? (tt.next.at - n) + ' cafe lagi buka ' + tt.next.emoji + ' ' + tt.next.name : 'Semua achievement terbuka, respect! 🫡')) : '';
   }
   renderAchv();
+  const more = document.getElementById('journeyMore'), hd = document.getElementById('journeyHead');
+  if(more){ const open = journeyOpen || state.vis !== 'all'; more.hidden = !open; if(hd) hd.setAttribute('aria-expanded', open ? 'true' : 'false'); box.classList.toggle('open', open); }
   document.getElementById('journeyBar').style.width = Math.max(n ? 2 : 0, pct) + '%';
   box.querySelectorAll('[data-vis]').forEach(b=>b.classList.toggle('active', b.dataset.vis === state.vis));
   document.getElementById('journeyShare').disabled = !n;

@@ -2331,3 +2331,21 @@ html[data-pattern="parang"] .chip.active {
 .achv-pop-k { font-size: 0.72rem; font-weight: 700; }
 .achv-pop-n { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
 @keyframes achvIn { from { transform: translate(-50%, 40px) scale(.8); opacity: 0; } to { transform: translate(-50%, 0) scale(1); opacity: 1; } }
+
+/* kartu perjalanan versi ringkas */
+.journey { padding-bottom: 8px; }
+.journey-card { padding: 8px 12px; border-radius: 16px; }
+.journey-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 2px 0; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; flex-wrap: wrap; }
+.journey-head .journey-text { font-size: 0.85rem; flex: 1 1 auto; min-width: 0; }
+.journey-head .journey-title { margin: 0; display: inline-flex; }
+.journey-head .journey-badge { font-size: 0.72rem; padding: 2px 9px; }
+.journey-chev { margin-left: auto; font-size: 0.9rem; transition: transform .2s; }
+.journey.open .journey-chev { transform: rotate(180deg); }
+.journey-track { margin-top: 6px; height: 8px; border-width: 2px; }
+.journey-more { margin-top: 10px; }
+.journey-more > .journey-next { margin: 0 0 8px; font-size: 0.8rem; opacity: .85; }
+.journey-more > .journey-next:empty { display: none; }
+.journey-head .journey-text { flex: 0 1 auto; }
+.achv-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+.achv { padding: 8px 4px; }
+.achv-ic { font-size: 1.4rem; }
