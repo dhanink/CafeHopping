@@ -769,7 +769,7 @@ function renderJourney(){
   const pct = total ? Math.round(n * 100 / total) : 0;
   document.getElementById('journeyText').innerHTML = n
     ? `<b>${n}</b>/<b>${total}</b> cafe <span class="journey-pct">${pct}%</span>`
-    : `Tandai cafe yang sudah kamu datangi dengan tombol <b class="ck-hint">${CHECK_SVG}</b> di kartu cafe`;
+    : `Tandai cafe yang sudah didatangi: tap <b class="ck-hint">${CHECK_SVG}</b>`;
   const tt = visitTitle(n), pin = pinnedTitle(n), tl = document.getElementById('journeyTitle');
   if(tl){
     tl.hidden = !n;
@@ -781,6 +781,7 @@ function renderJourney(){
   renderAchv();
   const more = document.getElementById('journeyMore'), hd = document.getElementById('journeyHead');
   if(more){ const open = journeyOpen || state.vis !== 'all'; more.hidden = !open; if(hd) hd.setAttribute('aria-expanded', open ? 'true' : 'false'); box.classList.toggle('open', open); }
+  box.classList.toggle('j-empty', !n);
   document.getElementById('journeyBar').style.width = Math.max(n ? 2 : 0, pct) + '%';
   box.querySelectorAll('[data-vis]').forEach(b=>b.classList.toggle('active', b.dataset.vis === state.vis));
   document.getElementById('journeyShare').disabled = !n;

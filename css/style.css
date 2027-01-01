@@ -2349,3 +2349,6 @@ html[data-pattern="parang"] .chip.active {
 .achv-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
 .achv { padding: 8px 4px; }
 .achv-ic { font-size: 1.4rem; }
+.journey.j-empty .journey-track, .journey.j-empty .journey-chev { display: none; }
+.journey.j-empty .journey-head { cursor: default; pointer-events: none; }
+.journey.j-empty .journey-card { padding: 6px 12px; }
