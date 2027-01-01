@@ -33,7 +33,7 @@ const REAL_LABEL_IDS = [176];
 // (tidak bergantung angka id, karena id kosong bisa terpakai cafe baru).
 // Yang dipakai hanya NEW_POOL_SIZE id pertama. Cafe di area Duri tidak pernah dapat label New
 // (cafenya sudah lama, hanya baru didata), jadi otomatis dilewati.
-const NEW_CAFE_IDS = [180, 179, 178, 177, 176, 162, 145, 168, 44, 79];
+const NEW_CAFE_IDS = [181, 180, 179, 178, 177, 176, 162, 145, 168, 44, 79];
 const NEW_POOL_SIZE = 15;
 
 // Social media cafe Promote. Isi username tanpa @ (WhatsApp pakai nomor 62812xxxx).
@@ -250,7 +250,8 @@ const CAFES = [
   { id:177, name:"Camus Coffee", area:"Pekanbaru Kota", rating:5.0, price:"Rp15k–30k", vibes:["Cozy","Nongkrong","WFC Friendly"], emoji:"☕", c1:"#D6B88A", c2:"#8B5E3C", open:8, close:23, menu:"Kopi, Non-Kopi, Snack" },
   { id:178, name:"Cloudnine Space", area:"Bukit Raya", rating:4.6, price:"Rp20k–45k", vibes:["Cozy","Aesthetic","WFC Friendly"], emoji:"☁️", c1:"#BAE6FD", c2:"#0EA5E9", open:9, close:24, menu:"Kopi, Makanan Berat, Snack" },
   { id:179, name:"The Royal Cafe and Resto", area:"Payung Sekaki", rating:5.0, price:"Rp15k–40k", vibes:["Cozy","Family","Nongkrong"], emoji:"👑", c1:"#FDE68A", c2:"#B45309", open:9, close:22, menu:"Makanan Berat, Kopi, Minuman" },
-  { id:180, name:"Kala Bersua Coffee", area:"Payung Sekaki", rating:4.1, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","WFC Friendly"], emoji:"☕", c1:"#E7E5E4", c2:"#78716C", open:10, close:23, menu:"Kopi, Makanan, Snack" }
+  { id:180, name:"Kala Bersua Coffee", area:"Payung Sekaki", rating:4.1, price:"Rp15k–35k", vibes:["Aesthetic","Cozy","WFC Friendly"], emoji:"☕", c1:"#E7E5E4", c2:"#78716C", open:10, close:23, menu:"Kopi, Makanan, Snack" },
+  { id:181, name:"KAMARIE Coffee & Eatery", area:"Marpoyan Damai", rating:4.5, price:"Rp15k–40k", vibes:["Cozy","WFC Friendly","Nongkrong","Aesthetic"], emoji:"🍋", c1:"#FEF3C7", c2:"#65A30D", open:10, close:22, menu:"Kopi Gayo, Lime Mojito Coffee, Matcha Velvet, Donat, Nasi & Ayam", placeId:"ChIJ9xovCACv1TERi-oxzbdkCd0", warn:"Area indoor non-smoking, outdoor smoking" }
 ];
 
 // Nama area asal (yang tertulis di data cafe) => nama area resmi
@@ -492,7 +493,8 @@ const COORDS = {
   177:[0.51842,101.44931],
   178:[0.50716,101.46194],
   179:[0.52172,101.42303],
-  180:[0.52122,101.42248]
+  180:[0.52122,101.42248],
+  181:[0.4854967,101.4367023]
 };
 CAFES.forEach(c=>{ const p = COORDS[c.id]; if(p) c.pos = p; });
 
