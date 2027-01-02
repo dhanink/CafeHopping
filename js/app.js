@@ -708,6 +708,7 @@ const CHECK_SVG = '<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path 
 function visitedCount(){ return CAFES.filter(c=>state.visited.has(c.id)).length; }
 function toggleVisited(e, id){
   e.stopPropagation();
+  if(e.currentTarget && e.currentTarget.blur) e.currentTarget.blur();
   if(state.visited.has(id)){ state.visited.delete(id); toast("Tanda dikunjungi dihapus"); }
   else {
     const before = visitTitle(visitedCount()).cur;

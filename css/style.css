@@ -2271,7 +2271,8 @@ html[data-pattern="parang"] .chip.active {
 .to-top:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 /* ---- Sudah dikunjungi + perjalanan ngopi ---- */
 .fav.visit.on { background: var(--mint); }
-.fav.visit:hover { background: var(--mint); }
+.fav.visit.on { background: var(--mint); }
+@media (hover: hover) { .fav.visit:hover { background: var(--mint); } }
 .visited-dot { font-size: 0.85em; white-space: nowrap; }
 .btn-visit { background: var(--card); color: var(--ink); }
 .btn-visit.on { background: var(--mint); color: #111; }
@@ -2302,7 +2303,10 @@ html[data-pattern="parang"] .chip.active {
 .ck { width: 1em; height: 1em; display: block; }
 .fav.visit { color: var(--ink); }
 .fav.visit .ck { width: 17px; height: 17px; opacity: 0.35; transition: opacity 0.15s; }
-.fav.visit:hover .ck, .fav.visit.on .ck { opacity: 1; }
+.fav.visit.on .ck { opacity: 1; }
+@media (hover: hover) { .fav.visit:hover .ck { opacity: 1; } }
+.fav.visit:not(.on):focus { background: var(--card); }
+.fav.visit:not(.on):focus .ck { opacity: 0.35; }
 .visited-dot { display: inline-grid; place-items: center; vertical-align: 2px; width: 19px; height: 19px; margin-left: 4px; border: 2px solid var(--ink); border-radius: 50%; background: var(--mint); color: #111; }
 .visited-dot .ck { width: 11px; height: 11px; }
 .btn-visit { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
