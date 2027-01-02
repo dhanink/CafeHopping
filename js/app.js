@@ -717,7 +717,17 @@ function toggleVisited(e, id){
     if(after && after !== before){ try{ localStorage.setItem('ngopiyok_pin', String(after.at)); }catch(e){} setTimeout(()=>showAchvPop(after), 600); }
     toast(n === 1 ? "Cafe pertama tercatat! Lanjut hopping 🛵" : `Tercatat! Sudah ${n} cafe 🎉`);
   }
-  saveVisited(); render();
+  saveVisited();
+  // update di tempat, tanpa render ulang grid (biar tidak kedip / loncat scroll)
+  const vis = state.visited.has(id);
+  document.querySelectorAll(`.card[data-id="${id}"]`).forEach(card=>{
+    const b = card.querySelector('.fav.visit'), h = card.querySelector('h3');
+    if(b){ b.classList.toggle('on', vis); b.setAttribute('aria-pressed', vis); b.title = vis ? 'Sudah dikunjungi' : 'Tandai sudah dikunjungi'; }
+    const dot = h && h.querySelector('.visited-dot');
+    if(h && vis && !dot) h.insertAdjacentHTML('beforeend', ' <span class="visited-dot" title="Sudah dikunjungi">' + CHECK_SVG + '</span>');
+    else if(dot && !vis) dot.previousSibling && dot.previousSibling.nodeType === 3 && /\s$/.test(dot.previousSibling.textContent) ? (dot.previousSibling.textContent = dot.previousSibling.textContent.trimEnd(), dot.remove()) : dot && dot.remove();
+  });
+  renderJourney();
 }
 
 // ---- Perjalanan ngopi: progres, filter, cadangan kode, kartu bagikan ----
